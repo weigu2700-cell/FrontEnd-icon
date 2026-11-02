@@ -1,8 +1,8 @@
 {
   "name": "forge-frontend-erp-icons",
   "displayName": "Forge Icons · Frontend & ERP",
-  "description": "Rounded frontend file icons and semantic manufacturing ERP folders. Blue and yellow folder variants. 前端与制造业 ERP 图标主题。",
-  "version": "1.4.3",
+  "description": "Transparent language file icons and semantic manufacturing ERP folders. Blue and yellow folder variants. 前端与制造业 ERP 图标主题。",
+  "version": "1.7.1",
   "publisher": "guwei-local",
   "engines": {
     "vscode": "^1.80.0"
@@ -19,8 +19,15 @@
     "arkts",
     "flutter"
   ],
-  "license": "(MIT AND Apache-2.0)",
+  "license": "SEE LICENSE IN THIRD-PARTY-NOTICES.txt",
   "contributes": {
+    "themes": [
+      {
+        "label": "Forge One Dark Refined",
+        "uiTheme": "vs-dark",
+        "path": "./themes/forge-one-dark-refined-color-theme.json"
+      }
+    ],
     "iconThemes": [
       {
         "id": "forge-icons-blue",

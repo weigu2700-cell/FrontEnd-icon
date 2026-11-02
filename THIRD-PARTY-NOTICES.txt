@@ -41,3 +41,58 @@ paths are recorded in scripts/brand-art.json. These are adapted icons, not
 unmodified official logo assets. Huawei brand rights remain with Huawei;
 the project's MIT license does not grant rights to Huawei trademarks or artwork.
 No affiliation or endorsement is implied.
+
+Language file icons and lettering (VS Code 1.5.0)
+------------------------------------------------
+Python logos: Python Software Foundation. Official original artwork, uniformly
+scaled with an accompanying TM. Used only to identify Python source files.
+https://www.python.org/community/logos/
+https://www.python.org/psf/trademarks/
+Python and the Python logos are trademarks or registered trademarks of the
+Python Software Foundation. No affiliation or endorsement is implied.
+
+Kotlin icon: JetBrains / Kotlin Foundation; used only as a source-file language
+identifier under section III of the Kotlin brand assets usage guidelines.
+Not the Forge extension's product/plugin icon. Unmodified geometry and colors.
+https://kotlinfoundation.org/guidelines/
+https://resources.jetbrains.com/storage/products/kotlin/docs/kotlin-logos.zip
+
+Ferris the Rustacean (Flat), by Karen Rustad Tölva. The author waives copyright
+and related or neighboring rights to Ferris to the extent possible under law.
+https://rustacean.net/
+https://rustacean.net/assets/rustacean-flat-noshadow.svg
+Uniformly scaled, no recoloring. Unofficial Rust mascot, not the Rust gear logo.
+
+Barlow Bold: Copyright 2017 The Barlow Project Authors
+https://github.com/jpt/barlow
+https://github.com/google/fonts/tree/main/ofl/barlow
+SIL Open Font License 1.1; full notice and license: LICENSE-OFL-Barlow.txt.
+Used to generate filled vector letter labels; replaces previous system-font
+outlines. Generated SVG documents are not themselves font software.
+
+These assets are not relicensed under the project MIT license. Review
+ICON-LICENSE-AUDIT.md for scope, trademark restrictions and pending older
+brand assets before public distribution.
+
+VS Code 1.6.0 personal language/tooling update (2026-11-02)
+-------------------------------------------------------
+Devicon SVG exports: https://github.com/devicons/devicon
+MIT license and copyright notice: LICENSE-devicon.txt. Brand trademarks remain
+with their respective owners. Used only as file-type identifiers, no endorsement.
+Official upstream asset URLs and SHA256: assets/sources.json (source project).
+Python: cast shadow omitted. Java: project-drawn simplified filled coffee cup.
+Astro / Ruff / Nuxt / pnpm: contrast variants, geometry unchanged.
+Python project/build/dependency and selected tool glyphs: project-drawn symbols.
+Local personal build; no marketplace or GitHub release was published.
+
+1.7.0: Forge Focus Dark is an original project color scheme; it is not a copy
+of One Dark Pro. Python role symbols reuse the existing Apache-2.0 MDI paths.
+YAML hierarchy and dotenv key are project-drawn filled vectors.
+
+1.7.1: Forge One Dark Refined is derived from One Dark Pro 3.20.6.
+Copyright (c) 2013-2022 Binaryify; MIT license: LICENSE-OneDark-Pro.txt.
+https://github.com/Binaryify/OneDark-Pro
+Retains upstream scope rules and language-specific semantic settings. Local
+changes: brighter text/comments/field red, selected states, consistent popup
+backgrounds, and explicit Python semantic role colors. Replaces the original
+Focus scheme described in the historical 1.7.0 note above.

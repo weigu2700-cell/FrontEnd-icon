@@ -1,665 +1,228 @@
-# Forge Icons · Frontend & ERP
+# Forge Icons · Frontend, Python & ERP
 
-> 为前端开发与制造业 ERP 项目设计的 VS Code 文件图标主题。
->
-> 采用圆角文件徽标、统一文件夹轮廓与 Layered 叠层业务图形，提供蓝色和黄色两套文件夹主题。
+为 VS Code 提供透明语言图标、Python 后端职责图标、Layered 业务目录，以及基于 One Dark Pro 改良的代码配色。
 
-[![Version](https://img.shields.io/badge/version-1.4.3-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.7.1-blue.svg)](package.json)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.80.0-007ACC.svg)](https://code.visualstudio.com/)
-[![Icons](https://img.shields.io/badge/icons-235%20SVG-orange.svg)](icons)
-[![Mappings](https://img.shields.io/badge/mappings-7600%2B-purple.svg)](associations.json)
+[![Icons](https://img.shields.io/badge/icons-295%20SVG-orange.svg)](icons)
+[![License](https://img.shields.io/badge/license-see%20notices-lightgrey.svg)](THIRD-PARTY-NOTICES.txt)
 
-## 项目说明
+> **独立第三方项目，非任何技术品牌的官方产品。** 原创代码、第三方图形、商标、字体与衍生配色分别适用各自条件。下载、个人使用或免责声明本身均不构成第三方授权；使用和再分发前请阅读[完整免责声明](#免责声明)、[第三方声明](THIRD-PARTY-NOTICES.txt)与[素材检查记录](ICON-LICENSE-AUDIT.md)。
 
-Forge Icons 是一个独立开发、维护的第三方 VS Code 文件图标主题，主要面向前端开发、跨端开发及制造业 ERP 项目。
+## 新版预览
 
-本项目并非 Microsoft、Vue、华为或其他技术品牌的官方产品，也不代表与相关品牌方存在合作、关联、赞助或认可关系。
+### Python 后端与 One Dark Pro 改良配色
 
-项目包含自行设计的图标元素，以及依据相应许可条件使用或适配的第三方图形资源。相关资源的权利归属与许可条件请参阅本文的[许可证与第三方资源](#许可证与第三方资源)章节。
+![Python 后端图标与 One Dark Pro 改良配色设计预览](previewIcon/backend-refined-1.7.1.png)
 
-**重要说明：**
+[查看 SVG](previewIcon/backend-refined-1.7.1.svg)。这是用于展示配色与图标的设计预览，不是 IDE 截图；真实高亮取决于语言服务、项目解析结果及编辑器设置。
 
-- 项目代码与原创图形的开源许可，不自动适用于第三方图形、商标或品牌资产。
-- 技术名称及相关品牌标识的权利归各自权利人所有。
-- 第三方资源的来源说明不代表已经取得其权利人的额外授权。
-- 本项目目前通过 GitHub 提供源代码及 VSIX 安装包，尚未发布至 VS Code Marketplace。
-- 如发现具体资源存在授权、归属或使用方面的问题，欢迎通过 GitHub Issues 联系维护者核实处理。
+### 语言、前端与 Python 工具链
 
-本主题仅提供文件与目录图标，不读取项目业务代码，也不运行后台服务。
+![透明语言图标、前端框架及 Python 工具链的深浅背景预览](previewIcon/languages-1.6.png)
 
----
+[查看 SVG](previewIcon/languages-1.6.svg)。大图标旁附 16px 实际尺寸示意。语言 Logo 采用透明底；TS / JS 等标志本身的色块保留，不再额外套圆角底板。
 
-## 目录
+### 文件夹与制造业业务图标
 
-- [预览](#预览)
-- [特性](#特性)
-- [安装](#安装)
-- [图标覆盖范围](#图标覆盖范围)
-- [匹配规则](#匹配规则)
-- [设计规范](#设计规范)
-- [本地开发](#本地开发)
-- [更新日志](#更新日志)
-- [设计参考](#设计参考)
-- [许可证与第三方资源](#许可证与第三方资源)
-- [问题反馈](#问题反馈)
+![前端、跨端及制造业 ERP 的 Layered 文件夹图标预览](previewIcon/forge-icons-preview.png)
 
----
+上图保留早期目录设计示例，部分语言图标以本页新版预览为准。所有目录保留文件夹页签及外轮廓，普通目录有蓝色、黄色两套主题。
 
-## 预览
+完整可搜索目录：[下载并打开 preview.html](https://raw.githubusercontent.com/weigu2700-cell/FrontEnd-icon/main/preview.html)。页面内嵌 SVG，可离线查看并切换深浅背景。
 
-![Forge Icons 图标预览](previewIcon/forge-icons-preview.png)
+## 覆盖范围
 
-上图展示前端文件、ArkTS / HarmonyOS、ERP 业务文件及 Layered 业务目录图标。
-
-预览图包含高清 PNG 与可缩放 SVG 版本，并展示图标在 16px 尺寸下的实际效果。
-
-### 在线预览
-
-| 方式 | 链接 | 说明 |
-| --- | --- | --- |
-| 在线预览 | [打开预览页](https://weigu2700-cell.github.io/FrontEnd-icon/preview.html) | GitHub Pages |
-| 下载查看 | [下载 preview.html](https://raw.githubusercontent.com/weigu2700-cell/FrontEnd-icon/main/preview.html) | 支持离线查看 |
-| 源码浏览 | [GitHub 源码](https://github.com/weigu2700-cell/FrontEnd-icon/blob/main/preview.html) | 查看 HTML 源文件 |
-
-`preview.html` 为自包含的 HTML 文件，使用内嵌 SVG 展示图标，无需额外依赖。
-
----
-
-## 特性
-
-### 圆角文件徽标
-
-文件图标采用统一的圆角徽标设计。
-
-- 22.8 × 22.8 基础画布
-- 统一安全区
-- 图形按可见边界居中
-- 保持原始宽高比
-- 针对 16px 小尺寸优化
-
-### 统一文件夹轮廓
-
-所有目录使用统一的文件夹页签与外轮廓。
-
-普通目录提供蓝色和黄色两套主题，业务目录在统一外壳基础上叠加对应图形。
-
-### Layered 业务图形
-
-采购、库存、生产、设备等 ERP 业务目录采用 Layered 设计。
-
-业务图形叠放于文件夹右下区域，以提高不同业务模块之间的辨识度。
-
-### 双配色主题
-
-提供两套文件夹主题：
-
-- **Forge Icons · Blue Folders**
-- **Forge Icons · Yellow Folders**
-
-两套主题共用文件图标及业务分类规则。
-
-### 静态资源
-
-- 图标采用 SVG 矢量格式
-- 不依赖系统字体进行实时渲染
-- 不执行后台代码
-- 不收集用户信息
-- 不读取项目文件内容
-
-### 轻量构建
-
-项目使用 Python 脚本生成主题配置及图标资源。
-
-构建环境要求 Python 3.9 或更高版本，无需安装 npm 依赖。
-
----
-
-## 安装
-
-### 第 1 步：下载安装包
-
-**[下载 Forge Icons v1.4.3](https://github.com/weigu2700-cell/FrontEnd-icon/releases/download/v1.4.3/forge-frontend-erp-icons-1.4.3.vsix)**
-
-如果下载链接不可用，请前往：
-
-[GitHub Releases](https://github.com/weigu2700-cell/FrontEnd-icon/releases)
-
-下载对应版本的 `.vsix` 文件。
-
-> VSIX 是 VS Code 扩展安装包，无需手动解压。
-
-### 第 2 步：安装扩展
-
-1. 打开 VS Code。
-2. 进入扩展面板。
-3. 点击右上角的 `…`。
-4. 选择 **Install from VSIX... / 从 VSIX 安装…**。
-5. 选择下载的 `.vsix` 文件。
-6. 等待安装完成。
-
-也可以使用命令面板：
-
-- macOS：`⌘⇧P`
-- Windows / Linux：`Ctrl+Shift+P`
-
-搜索并执行：
-
-`Extensions: Install from VSIX...`
-
-### 第 3 步：启用图标主题
-
-打开 VS Code 命令面板，搜索：
-
-`Preferences: File Icon Theme`
-
-选择：
-
-- `Forge Icons · Blue Folders`
-- `Forge Icons · Yellow Folders`
-
-图标主题通常会立即生效，无需重启 VS Code。
-
-### 手动配置
-
-也可以在 `settings.json` 中设置：
-
-```json
-{
-  "workbench.iconTheme": "forge-icons-blue"
-}
-```
-
-黄色文件夹主题：
-
-```json
-{
-  "workbench.iconTheme": "forge-icons-yellow"
-}
-```
-
-### 常见问题
-
-| 问题 | 解决方法 |
+| 分类 | 代表内容 |
 | --- | --- |
-| 找不到 VSIX 安装入口 | 使用命令面板执行 `Install from VSIX` |
-| 安装后图标没有变化 | 检查是否已选择 Forge Icons 主题 |
-| 部分图标没有匹配 | 检查文件名或扩展名是否已配置 |
-| 主题没有生效 | 检查工作区 `.vscode/settings.json` |
-| 想恢复原来的图标 | 在文件图标主题菜单中重新选择原主题 |
+| 语言与前端 | Python、Go、Java、Kotlin、Rust / Ferris、Swift、C / C++ / C#、TS / JS、Vue / index.vue、JSX / TSX、HTML、CSS、Sass、Less |
+| 前端工具 | Vite、Vitest、Nuxt、Next、Svelte、Astro、Angular、Tailwind、ESLint、Prettier、npm / pnpm / Yarn / Bun、Docker、Prisma |
+| 跨端 | ArkTS / ETS、HarmonyOS 工程配置、Dart、Flutter、uni-app |
+| Python 工具链 | uv、Poetry、Ruff、pytest、tox、mypy、Jupyter、Hatch、PDM、pip、Cookiecutter / Copier、Conda、Django、FastAPI |
+| 配置 | YAML / YML 层级键值图形；`.env` 及常见环境变体的密钥图形；pyproject、requirements、constraints、setup、.python-version |
+| 后端职责 | service、repository / DAO、model / entity、schema / DTO / serializer、router / controller、dependency、auth、task / worker、migration、CRUD、config、exception、test、entry、package、utility |
+| 后端目录 | repositories、routers、tasks、alembic、core / domain、CRUD、依赖注入、`.venv`、`__pycache__` 与工具缓存 |
+| 制造业 ERP | 采购、销售、库存、仓库、生产、BOM、MRP、工单、工艺、质检、设备、维护、供应商、财务、物流、追溯等中英文名称 |
 
-如果修改配置后仍未生效，可以执行：
+当前生成：**295 个 SVG、994 条扩展名 / 父目录规则、65,446 条精确文件名规则、679 个目录别名**。大量名称由有限的职责模板组合生成，不代表人工设计了同等数量的独立图标。
 
-`Developer: Reload Window`
+文件图标保持 24 × 24 画布、等比缩放和安全留白。文件夹继续采用 Layered 结构；语言标志的长宽比保持原样，不强行拉伸成方形。
 
----
+## 安装与选择主题
 
-## 图标覆盖范围
+### 从源码生成最新安装包
 
-Forge Icons 主要面向前端开发、跨端开发与制造业 ERP 项目。
+需要 Python 3.9+。静态主题的构建、校验和打包不需要安装 npm 依赖。
 
-### 前端开发
-
-支持常见文件类型：
-
-- TypeScript / JavaScript
-- JSX / TSX
-- Vue
-- HTML / CSS
-- Sass / Less
-- JSON / JSONC / JSON5
-- SVG
-- 图片及其他静态资源
-
-### 开发工具
-
-支持常见工具链与配置文件：
-
-- Vite / Vitest
-- Webpack
-- ESLint / Prettier
-- Tailwind CSS / PostCSS
-- npm / pnpm / Yarn / Bun
-- Git
-- Docker
-- Prisma
-- GraphQL
-
-### 跨端开发
-
-支持相关文件类型与配置：
-
-- ArkTS / `.ets`
-- HarmonyOS 工程配置
-- HAP / HAR / HSP 相关文件
-- Dart
-- Flutter
-- uni-app
-- `.uvue` / `.uts`
-
-> 文件类型的支持仅表示主题能够识别对应文件或目录，不代表相关技术品牌对本项目的授权、认可或合作。
-
-### 通用开发
-
-支持：
-
-- Markdown
-- YAML
-- SQL
-- XML
-- Python
-- Java
-- Kotlin
-- Swift
-- Go
-- Rust
-- C / C++ / C#
-- Shell 脚本
-- 压缩文件
-- 字体、音频与视频文件
-
-### ERP 业务
-
-覆盖常见制造业 ERP 业务领域：
-
-- 采购管理
-- 销售管理
-- 库存管理
-- 仓库管理
-- 入库 / 出库
-- 库存调拨
-- 生产管理
-- BOM
-- MRP / MPS / APS
-- 工单管理
-- 工艺管理
-- 质量检验
-- 设备管理
-- 维修维护
-- 物料管理
-- 产品管理
-- 供应商管理
-- 客户管理
-- 财务管理
-- 发票管理
-- 物流管理
-- 批次追溯
-- 委外加工
-- 报废管理
-- 人事管理
-
-### 统计
-
-当前版本：**1.4.3**
-
-| 项目 | 数量 |
-| --- | ---: |
-| SVG 图标（含展开状态） | 235 |
-| 扩展名映射 | 429 |
-| 精确文件名映射 | 6544 |
-| 目录名称映射 | 627 |
-| 语言 ID 映射 | 46 |
-
-完整映射清单：
-
-[`associations.json`](associations.json)
-
----
-
-## 匹配规则
-
-Forge Icons 使用 VS Code 原生文件图标主题机制。
-
-主题根据文件名、扩展名、语言 ID 和目录名称选择图标，不读取文件内容，也不根据业务代码推断文件类型。
-
-### 业务名称
-
-例如：
-
-```text
-purchase
-purchaseOrder
-purchase-order
-purchase_order
-采购
-```
-
-可以匹配预置的采购业务图标。
-
-### 文件后缀
-
-支持常见复合后缀：
-
-```text
-service.ts
-api.ts
-store.ts
-dto.ts
-guard.ts
-```
-
-以及对应的 JavaScript、ArkTS 和 Dart 等文件类型。
-
-### 匹配优先级
-
-显式业务名称优先于通用文件类型。
-
-例如：
-
-```text
-purchase.service.ts
-```
-
-优先显示采购业务图标。
-
-```text
-session.service.ts
-```
-
-使用通用服务图标。
-
-### 特殊规则
-
-- `index.vue` 使用入口文件图标。
-- 测试文件使用测试图标。
-- `.d.ts` 使用声明文件图标。
-- `vendor` 默认识别为依赖目录。
-- 供应商目录建议使用 `supplier`、`suppliers` 或 `供应商`。
-- Flutter 源代码文件仍使用 Dart 图标。
-- 自定义业务前缀需要在映射规则中添加对应别名。
-
----
-
-## 设计规范
-
-所有 SVG 使用统一的 24 × 24 画布。
-
-### 文件图标
-
-- 基础徽标尺寸：22.8 × 22.8
-- 保留统一安全区
-- 主体按照实际可见边界居中
-- 保持图形原始宽高比
-- 不进行独立 X/Y 拉伸
-
-### 文件夹图标
-
-- 使用统一文件夹外壳
-- 保留页签及前后夹面结构
-- 前景业务图形保持原始宽高比
-- Layered 图形位于右下区域
-- 前景图形与画布边缘保留适当间距
-
-### 小尺寸适配
-
-主题针对 VS Code 文件资源管理器中的小尺寸显示进行优化。
-
-对于不同来源的图形资源，可能采用缩放、位置调整、颜色适配或其他符合适用许可条件的处理方式。
-
-**上述设计规范仅描述图标在本项目中的呈现方式，不代表项目对第三方原始图形或品牌标识拥有知识产权。**
-
----
-
-## 本地开发
-
-### 环境要求
-
-Python 3.9+
-
-### 构建命令
-
-```bash
+```sh
+git clone https://github.com/weigu2700-cell/FrontEnd-icon.git
+cd FrontEnd-icon
 python3 scripts/build.py
-```
-
-生成图标和主题配置。
-
-### 校验图标
-
-```bash
 python3 scripts/validate.py
-```
-
-检查生成结果与映射关系。
-
-### 检查比例
-
-```bash
 python3 scripts/check_proportions.py
-```
-
-检查图标比例及安全区。
-
-### 打包 VSIX
-
-```bash
 python3 scripts/package.py
 ```
 
-在仓库上一级目录生成 VSIX 安装包。
+最后一条命令会输出 VSIX 的实际位置。安装包生成在项目目录的上一级：
 
-### 修改映射
-
-主要配置位于：
-
-[`scripts/build.py`](scripts/build.py)
-
-可以根据需要调整：
-
-- `FILES`
-- `FOLDERS`
-- `ROLE_SUFFIXES`
-
-修改后重新执行构建命令。
-
-### 字形资源
-
-[`scripts/lettering.json`](scripts/lettering.json) 保存已转曲的字形路径。
-
-如需重新生成字形，可在支持的 macOS 环境下执行：
-
-```bash
-swift scripts/export-lettering.swift scripts/lettering.json
+```sh
+code --install-extension ../forge-frontend-erp-icons-1.7.1.vsix --force
 ```
 
-常规构建不依赖 Swift 或系统字体。
+也可以在 VS Code 命令面板执行 **Extensions: Install from VSIX… / 扩展：从 VSIX 安装…**。若没有 `code` 命令，可先执行 **Shell Command: Install 'code' command in PATH**。
 
-### 项目结构
+[GitHub Releases](https://github.com/weigu2700-cell/FrontEnd-icon/releases) 中的历史安装包不一定等于仓库最新版本；本次源码更新不等同于创建新 Release 或发布 Marketplace。
 
-```text
-forge-icons/
-├── icons/                  # SVG 图标
-├── themes/                 # 蓝色 / 黄色主题
-├── scripts/                # 构建与校验脚本
-├── previewIcon/            # 预览图片
-├── preview.html            # 图标预览页
-├── associations.json       # 文件与目录映射
-├── THIRD-PARTY-NOTICES.txt # 第三方资源声明
-├── LICENSE                 # 项目代码许可证
-├── LICENSE-APACHE-2.0.txt  # Apache 2.0 许可证
-└── package.json            # VS Code 扩展配置
+### 图标与代码配色分别选择
+
+1. 执行 **Preferences: File Icon Theme / 首选项：文件图标主题**，选择 **Forge Icons · Blue Folders** 或 **Forge Icons · Yellow Folders**。
+2. 执行 **Preferences: Color Theme / 首选项：颜色主题**，选择 **Forge One Dark Refined**。
+3. 安装更新后若菜单或资源仍未刷新，执行 **Developer: Reload Window / 开发人员：重新加载窗口**。
+
+```json
+{
+  "workbench.iconTheme": "forge-icons-blue",
+  "workbench.colorTheme": "Forge One Dark Refined"
+}
 ```
 
----
+图标和颜色主题互不依赖，可以只使用其中之一。恢复原有外观时，在相应主题菜单中重新选择原主题即可。
 
-## 更新日志
+## One Dark Pro 改良配色
 
-### 1.4.3 — ArkTS / HarmonyOS 图标更新
+基于 [One Dark Pro](https://github.com/Binaryify/OneDark-Pro) 3.20.6，保留其 275 条 TextMate 语法 scope 规则与既有语言专用语义覆盖。改良集中在正文 / 注释可读性、字段红色、选择区域和提示框，而不是整体降低饱和度。
 
-- 更新 `.ets` 文件图标。
-- 调整 HarmonyOS 相关文件及目录图标。
-- 优化小尺寸显示效果。
-- 保持原有文件匹配规则。
-- 同步更新蓝色和黄色文件夹主题。
-- 将相关图形的参考信息记录于 `scripts/brand-art.json`。
+| 角色 | 颜色 |
+| --- | --- |
+| 编辑器背景 | `#282C34` |
+| 正文 / 普通变量 | `#BFC7D5` |
+| 注释，不强制斜体 | `#8D95A3` |
+| 函数 / 方法 | `#61AFEF` |
+| 关键字 | `#C678DD` |
+| 字符串 | `#98C379` |
+| 类型 / 枚举类型 | `#E5C07B` |
+| 参数 / 数字 | `#D19A66` |
+| 枚举成员 / 装饰器 | `#56B6C2` |
+| 字段 / 属性 | `#E57C85` |
 
-相关图形涉及的品牌标识及视觉元素，其权利归属与使用条件以对应权利人的规定为准。
+Python 语义规则兼顾 Pylance；未提供语义信息时由 TextMate 规则回退。语义前景色对背景通过 4.5:1 对比度检查，但这不等于所有 UI 状态都达到同一数值，也不保证所有显示器、环境光或个人视觉条件下的舒适度。
 
-### 1.4.2 — 留白修正
+建议从 14px 字号、1.7 行高开始体验，字体保持自己熟悉的等宽字体。**安装插件本身不会强制修改字号或其他个人设置。**
 
-- 统一文件徽标安全区。
-- 调整图形缩放比例。
-- 优化图标居中方式。
-- 改善 16px 尺寸下的视觉表现。
-- 统一 Layered 文件夹前景图形的位置。
+已经使用 One Dark Pro 且暂不想重新加载窗口时，可将 [限定于该主题的设置片段](assets/one-dark-refinements.settings.json)合并进用户设置。不要直接覆盖整个 `settings.json`。该片段只对 `[One Dark Pro]` 生效；恢复时删除相应主题专用覆盖即可。
 
-### 1.4.1 — 配色调整
+## Python 命名匹配与扩展
 
-- 调整 Vue 相关图标的背景配色。
-- 优化深色编辑器中的视觉协调性。
-- 保持原有图标匹配规则。
+VS Code 原生图标主题按文件名、扩展名、语言 ID 和单级父目录匹配，**不支持 `*_service.py` 这样的通配符**。[官方规则](https://code.visualstudio.com/api/extension-guides/file-icon-theme)
 
-### 1.4.0 — Layered 文件夹
+项目通过常见名称组合与父目录规则覆盖，例如：
 
-- 引入 Layered 文件夹设计。
-- 新增 ERP 业务文件图标。
-- 扩展复合后缀匹配规则。
-- 优化文件类型与业务名称的匹配优先级。
-- 调整 Vue 相关图标的视觉呈现。
-- 优化通用图形在小尺寸下的显示效果。
+| 名称 / 路径 | 图标职责 |
+| --- | --- |
+| `user_service.py`、`order_service.py` | 服务 |
+| `user_repository.py`、`tools_repos.py` | 数据访问 |
+| `tools_model.py` | 模型 |
+| `user_schema.py` | Schema / DTO |
+| `user_router.py` | 路由 |
+| `dependencies.py` | 依赖注入 |
+| `test_user_service.py` | 测试 |
+| `services/custom_name.py` | 由直接父目录识别为服务 |
+| `__init__.py` | 包入口，精确文件名优先 |
 
----
+自定义业务前缀未覆盖时，运行文件名索引脚本，然后重新构建并安装：
 
-## 设计参考
+```sh
+python3 scripts/sync_python_names.py /path/to/your/backend
+python3 scripts/build.py
+python3 scripts/validate.py
+python3 scripts/package.py
+```
 
-本项目在图标分类、文件类型覆盖及小尺寸视觉呈现方面参考了部分开源项目和公开技术文档。
+脚本只枚举文件名，忽略虚拟环境和缓存，不读取、解析或执行 Python 源码。它不会后台监听项目；新建或重命名自定义文件后需要再次运行。索引结果保存在 `assets/python-local-names.json`，提交前请确认其中没有不希望公开的文件名。
 
-相关参考项目包括：
+`requirements-自定义名称.txt`、深层目录与其他新命名也可能需要显式补充。文件名匹配仅为显示用途，不表示插件理解了业务代码的真实含义。
 
-- [Material Icon Theme](https://marketplace.visualstudio.com/items?itemName=PKief.material-icon-theme)
-- [vscode-icons](https://marketplace.visualstudio.com/items?itemName=vscode-icons-team.vscode-icons)
-- [File Icons](https://marketplace.visualstudio.com/items?itemName=file-icons.file-icons)
-- [VS Code 官方文件图标主题文档](https://code.visualstudio.com/api/extension-guides/file-icon-theme)
+## 开发与校验
 
-这些项目的名称仅用于说明设计参考与技术背景，不表示其作者参与了 Forge Icons 的开发或认可本项目。
+| 文件 | 用途 |
+| --- | --- |
+| `scripts/build.py` | 生成 SVG、文件映射、预览目录及扩展清单 |
+| `scripts/flat_icons.py` | 透明语言与工具图形 |
+| `scripts/python_backend.py` | Python 职责与命名规则 |
+| `scripts/generate_focus_theme.py` | 从上游 One Dark Pro 生成改良主题 |
+| `scripts/validate.py` | 资源、名称匹配、语义区分及对比度校验 |
+| `scripts/check_proportions.py` | 等比变换与文件夹轮廓校验 |
+| `scripts/preview_backend.py` | 生成代码区与后端图标的设计预览 SVG |
+| `assets/sources.json` | 图形来源与 SHA-256 |
+| `assets/upstream/` | One Dark Pro 源文件、版本和校验记录 |
 
-第三方图形资源的实际使用情况另见下方说明。
+扩展仅贡献静态图标和颜色主题，没有 `main`、激活事件或后台扫描程序。单独运行的开发脚本具有各自的文件读写行为；例如构建会写入生成资源，文件名索引会读取指定项目的目录清单。此说明不覆盖 VS Code、语言服务及其他已安装扩展的行为。
 
----
+## 免责声明
 
-## 许可证与第三方资源
+以下说明用于阐明项目定位、风险和许可边界，**不是法律意见，不是第三方授权书，也不保证在所有司法辖区均产生相同法律效果**。任何免责均以适用法律允许的范围为限；不能通过本声明排除法律不允许排除的义务或责任。
 
-### 1. 项目代码
+### 1. 项目身份与非关联
 
-本项目中由维护者原创并有权授权的代码，采用 [MIT License](LICENSE)。
+Forge Icons 是独立第三方社区项目。除另有明确、可核实的书面声明外，与 Microsoft、Python Software Foundation、Google、Oracle、JetBrains、Kotlin Foundation、Rust Foundation、Huawei、各前端框架、工具及品牌权利人不存在官方隶属、赞助、合作、认证或认可关系。技术名称、Logo 和相关视觉元素仅用于描述文件类型、兼容场景或记录参考来源，不代表官方产品或官方推荐。
 
-该许可仅适用于维护者有权以 MIT 许可证发布的内容。
+### 2. 版权、商标与素材授权
 
-**MIT 许可证不自动涵盖仓库中的全部 SVG、第三方图形资源、商标或品牌资产。**
+代码许可、字体许可、图形版权和商标使用政策是不同的权利体系。项目不主张取得第三方名称、Logo、字体或品牌资产的所有权；项目自身许可证也不授予任何第三方商标、专利、品牌或其他知识产权的使用权。
 
-### 2. Material Design Icons
+**公开可访问、提供下载、注明来源、个人使用、非营利、重新绘制、改变配色、缩放或适配图标尺寸，均不当然等于已经获得复制、修改、商用或再分发授权。免责声明不能补足缺失的授权。** 已记录来源或已附开源许可证，也不应被理解为维护者已对所有素材、所有国家或所有使用场景完成权利审查。
 
-本项目部分通用图形及 ERP 业务图形使用或适配了 Material Design Icons（MDI）资源。
+部分既有品牌适配素材仍有待核实的使用条件，详见 [ICON-LICENSE-AUDIT.md](ICON-LICENSE-AUDIT.md)。仓库公开不构成对这些待确认事项的消除或对所有素材合法性的保证。计划商用、嵌入其他产品、重新打包、发布插件市场、制作宣传品或再分发时，应逐项确认适用条件，必要时取得权利人授权或替换素材。
 
-项目地址：
+### 3. 按现状提供，不作担保
 
-https://github.com/Templarian/MaterialDesign-SVG
+在适用法律允许的最大范围内，项目按现状与现有可用性提供，不作任何明示、默示或法定担保，包括但不限于适销性、特定用途适用性、权属、不侵权、准确性、完整性、兼容性、安全性、可靠性、持续可用性、无错误或不中断。维护者不保证始终适配新版本 IDE、语言服务、框架、操作系统或显示环境，也不承诺固定更新、响应或支持时限。
 
-使用版本：
+### 4. 使用、配置与业务判断风险
 
-`@mdi/svg` 7.4.47
+使用者应自行判断是否适合其设备、项目和用途，在安装、合并设置、运行开发脚本、更新或回退前保存必要备份。文件和目录图标依据名称规则匹配，可能存在误匹配、漏匹配、优先级差异或过时配置；图标、颜色和预览均不能替代源码审查、真实文件类型验证、安全检查或业务判断。预览只是示意，实际显示可能受缩放、字体、语言服务和其他设置影响。
 
-适用资源按照其对应的 Apache License 2.0 许可条件使用。
+### 5. 显示舒适度与无障碍边界
 
-许可证全文：
+配色、字号、亮度、对比度与长时间使用感受具有个体及环境差异。项目不是医疗产品，不提供改善视力、预防疲劳或其他健康结果的承诺；数值对比度检查也不等于整套界面已获得无障碍认证。使用者应根据个人需要调整外观，并可随时恢复原主题。
 
-[`LICENSE-APACHE-2.0.txt`](LICENSE-APACHE-2.0.txt)
+### 6. 责任限制
 
-第三方来源及说明：
+在适用法律允许的最大范围内，作者、维护者及贡献者不对因使用、无法使用、安装、更新、配置、修改、分发或依赖本项目而产生的索赔、直接或间接损失、附带、特殊、后果性或惩罚性损害承担责任，包括但不限于数据或配置丢失、业务中断、利润或机会损失、替代成本、兼容性问题及第三方权利争议，无论基于合同、侵权或其他责任理论，亦无论是否已获知此类损害的可能性。**本条不排除适用法律不允许排除或限制的责任**；具体边界以适用法律和有效许可条款为准。
 
-[`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt)
+### 7. 外部链接与第三方变化
 
-对于 MDI 资源中可能涉及的第三方品牌标识，其使用还应考虑相应权利人的商标政策及其他适用条件。
+外部网站、下载入口、政策、许可证和商标规则由相应第三方控制，可能变化、失效或存在不同版本。提供链接不代表对其内容、持续可用性或全部使用条件作出保证。项目说明不覆盖用户设备中的其他扩展、语言服务、网站或软件。
 
-### 3. 技术品牌与标识
+### 8. 许可优先与权利反馈
 
-本主题为了帮助开发者识别文件类型，可能使用以下技术名称及相关视觉元素：
+本声明不改变项目和第三方资源原有的许可证，不撤回已有许可证有效授予的权利，也不替代许可证要求的署名、版权、NOTICE 或其他义务。若本声明与具有约束力的适用许可证或强制性法律规则不一致，依相应有效条款和法律规则处理，而不是理解为本声明可凌驾于其上。
 
-- TypeScript
-- JavaScript
-- Vue
-- React
-- ArkTS
-- HarmonyOS
-- Flutter
-- Dart
-- 其他相关开发技术
+如果您认为某项素材涉及您的合法权益，请通过 [GitHub Issues](https://github.com/weigu2700-cell/FrontEnd-icon/issues)提供具体文件路径、权利依据及问题说明。请不要在公开 Issue 中披露密钥或其他敏感信息。维护者将在核实后根据实际情况更正说明、补充许可、替换或移除相关内容；受理反馈本身不构成对争议事实或法律责任的预先承认。
 
-上述名称、标识及品牌资产的权利归各自权利人所有。
+## 许可证与来源
 
-部分图形可能参考公开的品牌视觉资料，并根据 IDE 文件图标的尺寸和展示需求进行适配。
+| 内容 | 说明 |
+| --- | --- |
+| 本项目原创代码与原创资源 | [LICENSE](LICENSE)，仅覆盖项目有权许可的相应内容 |
+| MDI 语义图形 | [Apache-2.0](LICENSE-APACHE-2.0.txt) 与 [第三方声明](THIRD-PARTY-NOTICES.txt) |
+| Devicon 品牌 SVG 导出 | [MIT 许可及版权声明](LICENSE-devicon.txt)，不替代品牌商标条件 |
+| Barlow Bold 字体 | [SIL OFL 1.1](LICENSE-OFL-Barlow.txt) |
+| One Dark Pro 配色基线 | [Binaryify 的 MIT 许可](LICENSE-OneDark-Pro.txt) |
+| Python、Kotlin、Ferris 及其他品牌素材 | [素材检查记录](ICON-LICENSE-AUDIT.md)、[第三方声明](THIRD-PARTY-NOTICES.txt)、[来源校验表](assets/sources.json)；分别适用其条件 |
 
-**图形经过重新绘制、缩放、裁剪或配色调整，并不必然改变原始素材的权利归属，也不代表相关使用已获得授权。**
+项目包含混合来源内容，不能把整个仓库中的全部素材一概视为本项目原创或仅受 MIT 约束。
 
-涉及第三方品牌资产时，其使用与再分发应遵守适用的版权许可、商标政策及其他使用条件。
+## 更新记录
 
-本项目不主张对第三方原始品牌标识享有所有权，也不通过项目许可证授予任何第三方商标的使用权。
+- **1.7.1**：以 One Dark Pro 为基础改良正文、注释、字段、选中状态与提示框，保留上游语言规则；补齐来源和许可。
+- **1.7.0**：增加 Python 后端职责与目录规则，重构 YAML / dotenv 图标。
+- **1.6.0**：透明语言与前端图形；补齐 Python 工具链及深浅背景适配。
+- **1.5.0**：语言素材和 Barlow 字形来源记录。
+- **1.4.3 及更早版本**：ArkTS / HarmonyOS、前端与 ERP 文件夹图标及双配色目录。
 
-### 4. 第三方资源清单
+## 反馈与致谢
 
-项目维护第三方资源来源信息，相关文件包括：
+[提交问题或建议](https://github.com/weigu2700-cell/FrontEnd-icon/issues)。感谢 Visual Studio Code、One Dark Pro / Binaryify、Material Design Icons、Devicon、Barlow 及相关语言与框架社区提供的开放工具、文档和素材。
 
-- [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt)
-- [`scripts/brand-art.json`](scripts/brand-art.json)
-- [`scripts/solid-art.json`](scripts/solid-art.json)
-
-这些文件用于记录资源来源、参考信息及适用的许可说明。
-
-**来源记录不等于授权证明。**
-
-如果某项资源没有明确的可再分发授权，仍需要进一步核实其使用条件，必要时取得授权或替换对应资源。
-
-### 5. 商标与非关联声明
-
-Forge Icons 是独立开发的第三方图标主题。
-
-本项目与 Microsoft、Vue、Huawei 及其他技术品牌的权利人不存在已声明的官方合作、赞助、授权或认可关系。
-
-相关技术名称仅用于描述文件类型、开发工具或兼容场景。
-
-所有第三方商标及品牌标识均归其各自权利人所有。
-
-### 6. 公开分发
-
-本项目通过 GitHub 仓库及 GitHub Releases 提供源代码和安装包。
-
-公开提供下载不改变任何第三方资源的权利归属，也不代表所有仓库内容均可按照 MIT 许可证自由复制、修改或再分发。
-
-使用、修改或再分发本项目时，应分别遵守相关资源适用的许可条件。
-
----
-
-## 问题反馈
-
-欢迎通过 GitHub Issues 提交：
-
-- 文件类型适配建议
-- 图标显示问题
-- 目录匹配问题
-- 图标设计建议
-- 第三方资源来源或授权问题
-
-**[提交 Issue](https://github.com/weigu2700-cell/FrontEnd-icon/issues)**
-
-如果认为项目中的某项图形、标识或其他内容涉及您的合法权益，请在 Issue 中说明具体文件路径、权利依据及相关问题。
-
-维护者将在核实后，根据实际情况采取更正来源说明、补充许可信息、替换资源或移除相关内容等措施。
-
----
-
-## 致谢
-
-感谢开源社区提供的工具、技术文档与图形资源。
-
-特别感谢：
-
-- Visual Studio Code
-- Material Design Icons
-- 相关开源项目的维护者与贡献者
-
-Forge Icons 是独立社区项目，不代表上述项目或组织的官方立场。
-
----
-
-**Forge Icons · Frontend & ERP**
-
-为前端开发与制造业 ERP 项目提供统一、清晰的文件图标体验。
+致谢与文件类型支持不代表上述项目或组织为 Forge Icons 背书。

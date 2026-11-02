@@ -72,11 +72,12 @@ with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as z:
     for name in [
         'package.json', 'README.md', 'LICENSE',
         'THIRD-PARTY-NOTICES.txt', 'LICENSE-APACHE-2.0.txt',
+        'LICENSE-OFL-Barlow.txt', 'LICENSE-devicon.txt', 'LICENSE-OneDark-Pro.txt', 'ICON-LICENSE-AUDIT.md',
     ]:
         z.write(ROOT / name, 'extension/' + name)
 
     # 写入图标和主题目录
-    for folder in ['icons', 'themes']:
+    for folder in ['icons', 'themes', 'previewIcon']:
         for f in sorted((ROOT / folder).iterdir()):
             z.write(f, 'extension/' + str(f.relative_to(ROOT)))
 

@@ -1,0 +1,215 @@
+{
+  "checked": "2026-11-02",
+  "assets": [
+    {
+      "file": "logos/python.svg",
+      "source": "https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg",
+      "terms": "PSF trademark policy",
+      "sha256": "baec8662a1461c2cacc326b54d2727cb2f1ce07ba02d00f5b826d035104f649f"
+    },
+    {
+      "file": "logos/kotlin.svg",
+      "source": "https://resources.jetbrains.com/storage/products/kotlin/docs/kotlin-logos.zip",
+      "terms": "Kotlin Foundation guidelines III: source-file identifier",
+      "sha256": "d8028c48b8e1d20a6ebe7c19354dd1b48945e8721316cbacfd763bdc8decd7c2"
+    },
+    {
+      "file": "logos/ferris.svg",
+      "source": "https://rustacean.net/assets/rustacean-flat-noshadow.svg",
+      "terms": "Author public-domain dedication",
+      "sha256": "2bb0ad704e8c7a97bd54a1da2ad9a6feac46048762475888ddad5cc41e3b49b8"
+    },
+    {
+      "file": "fonts/Barlow-Bold.ttf",
+      "source": "https://github.com/google/fonts/blob/main/ofl/barlow/Barlow-Bold.ttf",
+      "terms": "SIL OFL 1.1",
+      "sha256": "84e6a4d61e7c3e21f3c50ea6a4f7e5303a3467864c038be6ea3759bab8d547f9"
+    },
+    {
+      "file": "logos/go.svg",
+      "source": "https://go.dev/blog/go-brand/Go-Logo/SVG/Go-Logo_Blue.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "17a5ebb9fccb8f707c65418c913d282d02b3b2774ce9613bc52236f983b8fa12"
+    },
+    {
+      "file": "logos/vue.svg",
+      "source": "https://raw.githubusercontent.com/vuejs/art/master/logo.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "2367ae20c4a1fe95fea9b03def3b11097bcebaf60ebb744eb96667990599153a"
+    },
+    {
+      "file": "logos/vite.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "f84e50febcb3a2a81399c9a1ae76d96dc235428202f91610b6f36bfb5b62051a"
+    },
+    {
+      "file": "logos/svelte.svg",
+      "source": "https://raw.githubusercontent.com/sveltejs/branding/master/svelte-logo.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "87df40b8fbb4afb4d720b517c369f7e5f23fb818efc62ad581cb734765c54e1a"
+    },
+    {
+      "file": "logos/java.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d"
+    },
+    {
+      "file": "logos/html.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "34826e5b3315daadf4fa15f723a3c1d5ba4a89277bfd94e22ac4d7d3d54338c5"
+    },
+    {
+      "file": "logos/css.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "36b7d94b657d571d3f94042acbf6a4c86a5301a222f83f4b4583ad2acf6e297d"
+    },
+    {
+      "file": "logos/scss.svg",
+      "source": "https://raw.githubusercontent.com/sass/sass-site/main/source/assets/img/logos/logo.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "7127f41aeee8e4d75e30afb2572122d4b58846ab9277ad75d12c8a76c8071087"
+    },
+    {
+      "file": "logos/react.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "5825b649c8c04dec13ecf01d0182401bd0ec71789d2fa06224866d882cd1515f"
+    },
+    {
+      "file": "logos/typescript.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "c9191199f4049920c2fc19035b8a6664f37f4689fcd9e8434e786097e78863f0"
+    },
+    {
+      "file": "logos/javascript.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "0656ff65fc8eeacda5c78d7f9ffe91ec1eb919db64f56e0b7dcd460af4bbd36c"
+    },
+    {
+      "file": "logos/dart.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/dart/dart-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "8dec3d6f6d92d5c8db294baf7ea89cbad5c3dd0f7fde5ca972ffc6cebf9b2d40"
+    },
+    {
+      "file": "logos/flutter.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/flutter/flutter-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "c188249043aecad16b31eaa230474643270a8d8200b897af54a97949cb88e4ae"
+    },
+    {
+      "file": "logos/nuxtjs.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nuxtjs/nuxtjs-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "607ae21caf3008c8fad200d017b4fca95aae42eca4c41d69cdc83cd8a9322800"
+    },
+    {
+      "file": "logos/nextjs.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "d9435c4ede7133b376c0173a80226bb3856729366707cd96e9a66e39448d0288"
+    },
+    {
+      "file": "logos/astro.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/astro/astro-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "f48e027603ad5d9823b86bd94fb77a499b0fae27e91649d5f9290fc9c92cecae"
+    },
+    {
+      "file": "logos/angular.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/angular/angular-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "9666f86466e1175ba5e0c685fb423123e93a544732fd7b241e92a192cbb613ab"
+    },
+    {
+      "file": "logos/npm.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/npm/npm-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "348709a9c0ed8fc6663413bfb9984360ec12d747183177d1a78eb795f89c5cc3"
+    },
+    {
+      "file": "logos/pnpm.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/pnpm/pnpm-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "92032f79684805a7ee223dfc833a13e903632c1ca259fe39b6e69e0e4b3c38b4"
+    },
+    {
+      "file": "logos/yarn.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/yarn/yarn-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "98f289573da1bdde48ed718babc1fb2ca8bbdeef66b56cd60d64dba72b20d7f6"
+    },
+    {
+      "file": "logos/webpack.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/webpack/webpack-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "5e0a1544a06b2314e780a59ee0e4fcb833101f42ac8ef3cbb3f206d1f3f8e8da"
+    },
+    {
+      "file": "logos/eslint.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/eslint/eslint-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "1f741970d43244e73c581907c6ea96347bceb1732e9f77ed14c51ef1fcdf407d"
+    },
+    {
+      "file": "logos/tailwindcss.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "f8cec54589553807eb603bcaf4e056aa090196211698b056542e3cc62a2f3448"
+    },
+    {
+      "file": "logos/pytest.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/pytest/pytest-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "e3073e7f520866f93a40e76b633efc29715539150423178cdb2e33f7077e4be1"
+    },
+    {
+      "file": "logos/poetry.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/poetry/poetry-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "014e1db92df39365d0d5fe93b9928d2e82793cbb7f05886c0b7a422dca771456"
+    },
+    {
+      "file": "logos/swift.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "46b6e4abd3ab12c589b8e276295f9439e2869bc4788d918efbc6e76147e8a06e"
+    },
+    {
+      "file": "logos/c.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "8cce48da91084256f15653e02bfd7046ccb34489d030cb1aa34dee766daad6b7"
+    },
+    {
+      "file": "logos/cplusplus.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "7ff8253551235e3a6b002a7c2bd6e3190d85113a64fcb40f2254473caeb025d4"
+    },
+    {
+      "file": "logos/csharp.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "7093478d0888e22a224b6fa832da6c9ffd14c433de8bd14aab0c1cb50925f3ee"
+    },
+    {
+      "file": "logos/uv.svg",
+      "source": "https://raw.githubusercontent.com/astral-sh/uv/main/docs/assets/logo-letter.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "fc5aeabf925cbdaba99f4e86635eeef2d47a5ecd715d7994490ef9082fd12bfb"
+    },
+    {
+      "file": "logos/ruff.svg",
+      "source": "https://raw.githubusercontent.com/astral-sh/ruff/main/docs/assets/bolt.svg",
+      "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
+      "sha256": "16198727691c2f4f90c81dab0cf6d4e84924ffeec7a0642e7abcd7f8a595cf38"
+    }
+  ]
+}

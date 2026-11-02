@@ -4,9 +4,14 @@ import Foundation
 import CoreText
 import CoreGraphics
 
-let font = CTFontCreateWithName("HelveticaNeue-Bold" as CFString, 1000, nil)
-let labels = ["A","C","CS","ET","ETS","F","GO","H","J","JS","K","LS","M","N","PY","R","S","TS","U","V","Y"]
+let fontURL = URL(fileURLWithPath: CommandLine.arguments[2])
+let provider = CGDataProvider(url: fontURL as CFURL)!
+let graphicsFont = CGFont(provider)!
+let font = CTFontCreateWithGraphicsFont(graphicsFont, 1000, nil, nil)
+precondition(CTFontCopyPostScriptName(font) as String == "Barlow-Bold")
+let labels = ["A","C","CS","ET","ETS","F","GO","H","J","JS","K","LS","M","N","PY","R","S","TS","TM","U","V","Y"]
 var result: [String:String] = [:]
+var measured: [String:[Double]] = [:]
 func n(_ x: CGFloat) -> String { String(format: "%.3f", Double(x)) }
 for label in labels {
     let characters = Array(label.utf16)
@@ -27,6 +32,8 @@ for label in labels {
     var transform = CGAffineTransform(a: scale, b: 0, c: 0, d: -scale,
         tx: 12-bounds.midX*scale, ty: 12+bounds.midY*scale)
     let normalized = compound.copy(using: &transform)!
+    let b = normalized.boundingBoxOfPath
+    measured[label] = [b.minX,b.minY,b.width,b.height].map { Double($0) }
     var d = ""
     normalized.applyWithBlock { pointer in
         let e = pointer.pointee
@@ -44,4 +51,8 @@ for label in labels {
 }
 let data = try JSONSerialization.data(withJSONObject: result, options: [.prettyPrinted,.sortedKeys])
 try data.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
-print("Exported \(result.count) Helvetica Neue Bold vector labels.")
+let boundsURL = URL(fileURLWithPath: CommandLine.arguments[3])
+var existing = try JSONSerialization.jsonObject(with: Data(contentsOf: boundsURL)) as! [String:Any]
+for (label,bounds) in measured { existing[label] = bounds }
+try JSONSerialization.data(withJSONObject: existing, options: [.prettyPrinted,.sortedKeys]).write(to: boundsURL)
+print("Exported \(result.count) Barlow Bold vector labels (SIL OFL 1.1).")

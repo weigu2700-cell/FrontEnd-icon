@@ -34,6 +34,12 @@ for variant in ['blue', 'yellow']:
             assert icon in definitions, (field, alias, icon)
             assert alias == alias.lower() and '*' not in alias, alias
 
+    for field, aliases in theme['light'].items():
+        for alias, icon in aliases.items():
+            assert icon in definitions and icon.endswith('-light'), (field, alias)
+    assert theme['light']['fileNames']['.ruff.toml'] == 'file-ruff-light'
+    assert theme['light']['fileExtensions']['astro'] == 'file-astro-light'
+
     # ---- 验证默认图标 ----
     for field in [
         'file', 'folder', 'folderExpanded',
@@ -61,6 +67,31 @@ for variant in ['blue', 'yellow']:
         'App.tsx': 'react-ts',
         'App.jsx': 'react',
         'App.vue': 'vue',
+        'main.py': 'python-entry', 'types.pyi': 'python',
+        'pyproject.toml': 'python-project', 'requirements.txt':'python-deps',
+        'requirements-dev.in':'python-deps', 'constraints.txt':'python-deps',
+        'user_service.py':'python-service', 'order_service.py':'python-service',
+        'user_repository.py':'python-repository', 'repository.py':'python-repository',
+        'tools_model.py':'python-model', 'user_schema.py':'python-schema',
+        'user_router.py':'python-router', 'dependencies.py':'python-dependency',
+        'jwt_auth.py':'python-auth', 'celery_app.py':'python-task',
+        'test_user_service.py':'python-test', '__init__.py':'python-package',
+        'settings.py':'python-config', 'exceptions.py':'python-exception',
+        'asgi.py':'python-entry', 'wsgi.py':'python-entry',
+        'script.py':'python', 'config.yaml':'yaml', '.env.local':'env',
+        'setup.py':'python-build', 'setup.cfg':'python-build',
+        '.python-version':'python-version', 'uv.lock':'uv', 'uv.toml':'uv',
+        'poetry.lock':'poetry', 'poetry.toml':'poetry', 'ruff.toml':'ruff',
+        '.ruff.toml':'ruff', 'pytest.ini':'pytest', 'conftest.py':'python-test',
+        'tox.ini':'tox', 'mypy.ini':'mypy', 'Pipfile.lock':'pip',
+        'notebook.ipynb':'jupyter', 'manage.py':'django',
+        'hatch.toml':'hatch', 'pdm.lock':'pdm', 'cookiecutter.json':'cookiecutter',
+        'copier.yml':'cookiecutter', 'environment.yml':'conda',
+        'main.java':'java', 'src.go':'go', 'nuxt.config.ts':'nuxt',
+        'eslint.config.ts':'eslint', 'prettier.config.js':'prettier',
+
+        'Main.kt': 'kotlin', 'build.kts': 'kotlin',
+        'main.rs': 'rust', 'Cargo.toml': 'rust', 'main.go': 'go',
         'data.json': 'json',
         '.env': 'env',
         '.env.production': 'env',
@@ -132,6 +163,15 @@ for variant in ['blue', 'yellow']:
         )
         count += 1
 
+    # Native parent-aware extension matching supplements common exact names.
+    for directory, role in [('services','service'), ('repositories','repository'),
+                            ('schemas','schema'), ('routers','router'),
+                            ('dependencies','dependency'), ('workers','task')]:
+        assert theme['fileExtensions'][directory+'/py'] == 'file-python-'+role
+    assert theme['folderNames']['.venv'] == 'folder-py-env'
+    assert theme['folderNames']['__pycache__'] == 'folder-py-cache'
+    assert theme['folderNames']['repositories'] == 'folder-py-repositories'
+
     # ---- 主题级默认值 ----
     assert theme['folder'] == 'folder-' + variant
     assert theme['folderExpanded'] == 'folder-' + variant + '-open'
@@ -146,3 +186,32 @@ print(
     f'PASS: {count} file/folder matching checks; '
     f'all {len(definitions)} SVGs and both themes validated.'
 )
+# Role separation and readable comment contrast against the actual editor surface.
+theme = json.loads((ROOT/'themes/forge-one-dark-refined-color-theme.json').read_text())
+def luminance(color):
+    rgb=[int(color[i:i+2],16)/255 for i in (1,3,5)]
+    linear=[v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4 for v in rgb]
+    return sum(v*w for v,w in zip(linear,[.2126,.7152,.0722]))
+def contrast(a,b):
+    values=sorted([luminance(a),luminance(b)])
+    return (values[1]+.05)/(values[0]+.05)
+bg=theme['colors']['editor.background']
+for role, spec in theme['semanticTokenColors'].items():
+    assert contrast(spec['foreground'],bg)>=4.5, (role,spec)
+assert theme['semanticHighlighting'] is True
+for left,right in [('enum','comment'),('enumMember','variable'),('function','parameter'),('class','function'),('property','variable')]:
+    assert theme['semanticTokenColors'][left] != theme['semanticTokenColors'][right],(left,right)
+assert package['contributes']['themes'][0]['path']=='./themes/forge-one-dark-refined-color-theme.json'
+print('PASS: semantic roles remain distinct; all semantic foregrounds meet 4.5:1 contrast against editor background.')
+
+upstream=json.loads((ROOT/'assets/upstream/OneDark-Pro.json').read_text())
+assert len(theme['tokenColors'])>=len(upstream['tokenColors'])
+for baseline, current in zip(upstream['tokenColors'],theme['tokenColors']):
+    assert baseline.get('scope')==current.get('scope'), baseline.get('name')
+for key,value in upstream['semanticTokenColors'].items():
+    if key!='enumMember':assert theme['semanticTokenColors'][key]==value,key
+assert theme['colors']['editor.background'].lower()=='#282c34'
+assert theme['semanticTokenColors']['function']['foreground']=='#61AFEF'
+assert theme['semanticTokenColors']['enumMember']['foreground']=='#56B6C2'
+assert theme['name']=='Forge One Dark Refined'
+print('PASS: all 275 upstream One Dark Pro scope rules and language-specific semantic overrides retained.')

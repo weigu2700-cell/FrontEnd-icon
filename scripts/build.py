@@ -10,6 +10,10 @@ import zipfile
 import colorsys
 
 from folder_design import render_folder
+from language_logos import LOGOS, artwork
+from flat_icons import render as render_flat
+from python_backend import configure as configure_python, associations as python_associations, ROLES as PYTHON_ROLES
+from generate_focus_theme import generate as generate_focus_theme
 
 ROOT = Path(__file__).resolve().parents[1]
 ICONS = ROOT / 'icons'
@@ -19,7 +23,7 @@ THEMES.mkdir(exist_ok=True)
 
 # ---- 路径数据加载 ----
 
-# 预导出的 Helvetica Neue Bold 字形轮廓，保留原始字体轮廓。
+# 预导出的 Barlow Bold 实心字形，随源码保留 SIL OFL 1.1 许可。
 LETTERING = json.loads((ROOT / 'scripts' / 'lettering.json').read_text())
 FOLDER_ART = json.loads((ROOT / 'scripts' / 'folder-art.json').read_text())
 # 与 DevEco 图标库共享：实测墨迹边界可保留一致的留白。
@@ -143,6 +147,29 @@ def badge(name, color, symbol, fg='#FFFFFF'):
     优先使用品牌图形数据（BRAND_ART），其次使用 Vue 徽标，
     最后使用通用字形（SOLID_ART 或 LETTERING）。
     """
+    if name.startswith('python-') and name[7:] in PYTHON_ROLES:
+        role = name[7:]
+        motif, role_color, _ = PYTHON_ROLES[role]
+        art = FOLDER_ART[motif]
+        body = ''.join(f'<path d="{d}" fill="{role_color}"/>' for d in art['paths'])
+        write_icon('file-' + name, '<g data-role="file-glyph" data-safe-box="2 2 20 20">' + fit_glyph(body, art['bounds'], (2,2,20,20)) + '</g>')
+        return
+    flat = render_flat(name, fit_glyph, SHAPES, letters, GLYPH_BOUNDS)
+    if flat is not None:
+        write_icon('file-' + name, flat)
+        return
+    if name in LOGOS:
+        art = LOGOS[name]
+        glyph = fit_glyph(artwork(art.get('source', name)), art['bounds'])
+        if name == 'python':
+            # PSF 要求附带 TM；放在标志外，不修改双蛇原始路径或配色。
+            glyph += '<g color="#AEBBD0">' + fit_glyph(
+                letters('TM'), GLYPH_BOUNDS['TM'], (17.8, 4, 2.2, 1.5)) + '</g>'
+        write_icon('file-' + name,
+            f'<rect x=".6" y=".6" width="22.8" height="22.8" rx="4.5" fill="{art["color"]}"/>'
+            f'<g data-role="file-glyph" data-safe-box="4 4 16 16">{glyph}</g>')
+        return
+
     if name in BRAND_ART:
         art = BRAND_ART[name]
         paths = ''.join(
@@ -299,7 +326,7 @@ FILES = [
     ('shell', '#68946C', 'terminal', 'sh zsh bash fish ps1 bat cmd', '',
      'shellscript powershell bat'),
     ('python', '#577FA7', 'PY', 'py pyi pyc',
-     'requirements.txt pyproject.toml', 'python'),
+     '', 'python'),
     ('java', '#C98150', 'J', 'java jar', '', 'java'),
     ('kotlin', '#9A68BC', 'K', 'kt kts', '', 'kotlin'),
     ('swift', '#D8784D', 'S', 'swift', '', 'swift'),
@@ -325,6 +352,28 @@ FILES = [
     ('lock', '#8C8198', 'lock', 'lock', '', ''),
     ('default', '#7C8CA0', 'document', '', '', ''),
 ]
+
+# Exact Python tool names override generic TOML / INI / lock / Python icons.
+FILES.extend([
+ ('hatch','#49A88D','cube','', 'hatch.toml', ''),
+ ('pdm','#73BF43','cube','', 'pdm.lock pdm.toml .pdm-python', ''),
+ ('cookiecutter','#D7A36C','gear','', 'cookiecutter.json .cookiecutterrc copier.yml copier.yaml .copier-answers.yml', ''),
+ ('conda','#44A833','cube','', 'environment.yml environment.yaml conda-lock.yml .condarc', ''),
+ ('python-project','#3776AB','gear','', 'pyproject.toml .pypirc', ''),
+ ('python-deps','#3776AB','cube','', 'requirements.txt requirements.in constraints.txt constraints.in requirements-dev.txt requirements-test.txt requirements-prod.txt requirements-ci.txt requirements-docs.txt requirements-local.txt requirements-base.txt requirements-dev.in requirements-test.in requirements-prod.in', ''),
+ ('python-build','#3776AB','cube','', 'setup.py setup.cfg MANIFEST.in', ''),
+ ('python-version','#3776AB','PY','', '.python-version .python-versions runtime.txt', ''),
+ ('uv','#DE5FE9','bolt','', 'uv.lock uv.toml .uvrc', ''),
+ ('poetry','#5A5AE6','cube','', 'poetry.lock poetry.toml', ''),
+ ('pip','#3776AB','cube','', 'Pipfile Pipfile.lock pip.conf pip.ini .pip.conf', ''),
+ ('ruff','#D7FF64','bolt','', 'ruff.toml .ruff.toml', ''),
+ ('pytest','#009FE3','test','', 'pytest.ini .pytest.ini conftest.py', ''),
+ ('tox','#B6D957','test','', 'tox.ini tox.toml', ''),
+ ('mypy','#2A80B9','PY','', 'mypy.ini .mypy.ini .dmypy.json pyrightconfig.json', ''),
+ ('jupyter','#F37726','PY','ipynb', 'jupyter_config.py jupyter_notebook_config.py jupyter_server_config.py', 'jupyter'),
+ ('django','#44B78B','PY','', 'manage.py', ''),
+ ('fastapi','#009688','bolt','', 'fastapi.toml', ''),
+])
 
 # ============================================================
 # 文件夹别名定义
@@ -484,6 +533,11 @@ FOLDERS = [
 # 业务名称是显式定义的，可审计查阅，而非基于源代码的推测匹配。
 # ============================================================
 
+# Supply the backend's additional filled motifs without changing existing folders.
+for motif, solid in {'link':'link','bolt':'bolt','layers':'layers','clipboard':'clipboard','terminal':'terminal','clock':'clock','lock':'lock','shield':'shield'}.items():
+    if motif not in FOLDER_ART: FOLDER_ART[motif]={**SOLID_ART[solid], 'color':'#95AEC5'}
+configure_python(FILES, FOLDERS, FOLDER_ART)
+
 BUSINESS_CATEGORIES = 'api services hooks utils store router types config auth users dashboard reports workflow messages business sales purchase inventory warehouse inbound outbound transfer production bom planning workorder routing quality equipment maintenance materials products supplier customer finance invoice orders logistics traceability'.split()
 
 CODE_EXTS = 'ts js mts cts mjs cjs tsx jsx ets dart vue'.split()
@@ -573,6 +627,15 @@ for name, color in [('blue', '#70A8D8'), ('yellow', '#D9B76E')]:
         folder(name, color, None, opened)
         folder('root-' + name, color, 'code', opened)
 
+# Contrast variants retain the same geometry and transparent canvas.
+for name, swaps in {'astro': {'#F4F5FA':'#000014','#DCE3F0':'#150426'},
+                    'ruff': {'#D7FF64':'#526A00'},
+                    'pnpm': {'#A4ACB8':'#4E4E4E'},
+                    'nuxt': {'#7CBAAD':'#2F495E'}}.items():
+    content = (ICONS / ('file-' + name + '.svg')).read_text()
+    for old,new in swaps.items(): content=content.replace(old,new)
+    (ICONS / ('file-' + name + '-light.svg')).write_text(content)
+
 # 收集所有图标定义
 for p in sorted(ICONS.glob('*.svg')):
     definitions[p.stem] = {'iconPath': '../icons/' + p.name}
@@ -611,6 +674,12 @@ for name, _, _, exts, names, langs in FILES:
     ]:
         assign(base[field], aliases, 'file-' + name)
 
+# Exact Python names override generic Python / TOML icons; parent-aware suffixes
+# also cover arbitrary module names directly within backend role directories.
+python_names, python_suffixes = python_associations()
+base['fileNames'].update(python_names)
+base['fileExtensions'].update(python_suffixes)
+
 # 多阶段 .env 文件别名
 env_stages = [
     'local', 'development', 'production', 'test', 'testing', 'staging',
@@ -625,6 +694,12 @@ for stage in env_stages:
 for name, _, _, aliases in FOLDERS:
     assign(base['folderNames'], aliases, 'folder-' + name)
     assign(base['folderNamesExpanded'], aliases, 'folder-' + name + '-open')
+
+# Native light overrides cover every exact name and extension, including configs.
+light_names = {'file-'+n for n in ['astro','ruff','pnpm','nuxt']}
+base['light'] = {field: {alias: icon+'-light' for alias,icon in base[field].items()
+                        if icon in light_names}
+                 for field in ['fileNames','fileExtensions','languageIds']}
 
 # 输出蓝色和黄色两个主题变体
 for color in ['blue', 'yellow']:
@@ -648,18 +723,19 @@ package = {
     'name': 'forge-frontend-erp-icons',
     'displayName': 'Forge Icons · Frontend & ERP',
     'description': (
-        'Rounded frontend file icons and semantic manufacturing ERP folders. '
+        'Transparent language file icons and semantic manufacturing ERP folders. '
         'Blue and yellow folder variants. 前端与制造业 ERP 图标主题。'
     ),
-    'version': '1.4.3',
+    'version': '1.7.1',
     'publisher': 'guwei-local',
     'engines': {'vscode': '^1.80.0'},
     'categories': ['Themes'],
     'keywords': [
         'icons', 'frontend', 'erp', 'vue', 'react', 'arkts', 'flutter',
     ],
-    'license': '(MIT AND Apache-2.0)',
+    'license': 'SEE LICENSE IN THIRD-PARTY-NOTICES.txt',
     'contributes': {
+        'themes': [{'label':'Forge One Dark Refined','uiTheme':'vs-dark','path':'./themes/forge-one-dark-refined-color-theme.json'}],
         'iconThemes': [
             {
                 'id': 'forge-icons-' + c,
@@ -674,6 +750,8 @@ package = {
         'test': 'python3 scripts/validate.py',
     },
 }
+
+generate_focus_theme(ROOT)
 
 (ROOT / 'package.json').write_text(
     json.dumps(package, ensure_ascii=False, indent=2) + '\n'
@@ -758,7 +836,7 @@ catalog = (
     '<header>'
     '<div><div class="eyebrow">FORGE / ICON SYSTEM</div>'
     '<h1>前端的颜色，业务的轮廓。</h1>'
-    '<p>圆角文件徽标 · 统一文件夹轮廓与业务图形 · 前端 / ArkTS / Flutter / 制造业 ERP'
+    '<p>透明语言图标 · 统一文件夹轮廓与业务图形 · 前端 / ArkTS / Flutter / 制造业 ERP'
     '<br>左侧 32px 预览，右侧为资源管理器中的 16px 实际尺寸。</p></div>'
     '<button id="mode">切换浅色 / 深色</button>'
     '</header>'
