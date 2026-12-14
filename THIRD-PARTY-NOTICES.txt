@@ -44,8 +44,9 @@ No affiliation or endorsement is implied.
 
 Language file icons and lettering (VS Code 1.5.0)
 ------------------------------------------------
-Python logos: Python Software Foundation. Official original artwork, uniformly
-scaled with an accompanying TM. Used only to identify Python source files.
+Python logos: Python Software Foundation. The current file icon is a
+project-drawn flat blue and yellow interpretation of the Python emblem.
+Original reference artwork is retained in the source tree.
 https://www.python.org/community/logos/
 https://www.python.org/psf/trademarks/
 Python and the Python logos are trademarks or registered trademarks of the
@@ -96,3 +97,21 @@ Retains upstream scope rules and language-specific semantic settings. Local
 changes: brighter text/comments/field red, selected states, consistent popup
 backgrounds, and explicit Python semantic role colors. Replaces the original
 Focus scheme described in the historical 1.7.0 note above.
+
+1.8.0: Docker file icon uses Devicon's docker-original.svg under the existing
+Devicon MIT notice, uniformly fitted without color changes. The Docker mark
+remains with its owner. TS and JS source-file tile corners were rounded; the
+letter paths and colors were retained. Original Forge Agent and backend motifs
+reference the general visual vocabulary of Material Icon Theme without copying
+its SVG paths. See assets/sources.json for the exact Docker source and checksum.
+
+Material Icon Theme 5.40.0
+https://github.com/material-extensions/vscode-material-icon-theme
+
+Normal bundles the referenced, unmodified file SVGs and file associations.
+Folder associations are excluded. Paths are relocated, Forge generic blue
+folders are used, existing Forge language/framework artwork is restored,
+and ArkTS/HarmonyOS and dotenv aliases are supplemented.
+The full upstream MIT copyright and license are retained in
+assets/material-icon-theme/LICENSE.txt; provenance in SOURCE.json.
+Brand rights remain with their respective owners.

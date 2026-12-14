@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-02",
+  "checked": "2026-11-06",
   "assets": [
     {
       "file": "logos/python.svg",
@@ -210,6 +210,12 @@
       "source": "https://raw.githubusercontent.com/astral-sh/ruff/main/docs/assets/bolt.svg",
       "terms": "Upstream brand artwork; local personal file-type identification. Devicon exports: MIT (LICENSE-devicon.txt); trademarks remain with respective owners.",
       "sha256": "16198727691c2f4f90c81dab0cf6d4e84924ffeec7a0642e7abcd7f8a595cf38"
+    },
+    {
+      "file": "logos/docker.svg",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg",
+      "terms": "Devicon SVG export; MIT (LICENSE-devicon.txt). Docker mark remains subject to its owner’s brand terms. File-type identification only.",
+      "sha256": "3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1"
     }
   ]
 }

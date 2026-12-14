@@ -35,7 +35,7 @@ Forge One Dark Refined 基于 One Dark Pro 3.20.6 的 MIT 主题文件改良。�
 
 | 文件标识 | 来源与权利人 | 使用依据 | 本次处理 |
 | --- | --- | --- | --- |
-| Python® `.py` / `.pyi` | [PSF 官网素材](https://www.python.org/community/logos/)；Python Software Foundation | [PSF 商标政策](https://www.python.org/psf/trademarks/)允许未改动标志用于标识 Python 语言及兼容文件 | 官方蓝黄双蛇 SVG；保留路径、渐变、阴影；等比缩小，外置 TM，不暗示官方背书 |
+| Python® `.py` / `.pyi` | [PSF 官网素材](https://www.python.org/community/logos/)；Python Software Foundation | [PSF 商标政策](https://www.python.org/psf/trademarks/)允许未改动标志用于标识 Python 语言及兼容文件 | 1.11.0 采用自绘扁平蓝黄双蛇，原始 SVG 保留在素材目录。该版本使用了改绘图形，原样使用条款不能作为改绘授权依据 |
 | Kotlin® `.kt` / `.kts` | [JetBrains 官方素材包](https://resources.jetbrains.com/storage/products/kotlin/docs/kotlin-logos.zip) | [Kotlin Foundation 指南](https://kotlinfoundation.org/guidelines/)的 III 节允许在语言图标组及源码文件中使用 icon | 使用独立 Kotlin icon，保留形状、颜色和比例；仅作为源码文件类型标识。不得移用为 Forge 插件自身图标、商标或商品标识 |
 | Rust `.rs` | [Ferris 作者网站](https://rustacean.net/)；Karen Rustad Tölva | 作者公开放弃 Ferris 版权及相关权利（公有领域献用） | 使用 Flat Ferris SVG，保留形状和颜色，按实际墨迹边界等比缩放。Ferris 是社区吉祥物，不是官方 Rust 齿轮商标 |
 | TS / JS / Go / Java / Swift / C 等字母标签 | [Barlow](https://github.com/google/fonts/tree/main/ofl/barlow)；Copyright 2017 The Barlow Project Authors | SIL Open Font License 1.1，完整文件见 LICENSE-OFL-Barlow.txt | 从 Barlow Bold 生成填充轮廓；不依赖系统字体，不把字母标签宣传为官方语言 Logo；替换旧 Helvetica 字形导出数据 |

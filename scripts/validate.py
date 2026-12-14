@@ -63,6 +63,13 @@ for variant in ['blue', 'yellow']:
     # ---- 代表性测试用例 ----
     cases = {
         'app.ts': 'typescript',
+        'AGENTS.md': 'ai-agent', 'CLAUDE.md': 'ai-agent', 'agent.py': 'ai-agent',
+        'review.agent.md': 'ai-agent', 'SKILL.md': 'ai-skill',
+        'review.prompt.md': 'ai-prompt', 'python.instructions.md': 'ai-prompt',
+        '.mcp.json': 'ai-mcp', 'mcp_server.py': 'ai-mcp',
+        'langgraph.json': 'ai-agent-flow', 'crewai.yaml': 'ai-agent-flow',
+        'compose.yaml': 'docker', 'compose.yml': 'docker',
+        'docker-compose.yaml': 'docker', 'docker-compose.yml': 'docker',
         'app.js': 'javascript',
         'App.tsx': 'react-ts',
         'App.jsx': 'react',
@@ -140,6 +147,9 @@ for variant in ['blue', 'yellow']:
 
     # ---- 文件夹别名测试 ----
     folder_cases = {
+        'app': 'app', 'src': 'source', '.agents': 'ai-agent',
+        'skills': 'ai-skill', 'prompts': 'ai-prompt', 'mcp': 'ai-mcp',
+        'agent_workflows': 'ai-agent-flow', 'repos': 'py-repositories',
         '采购': 'purchase',
         'purchaseOrders': 'purchase',
         'work-order': 'workorder',
@@ -180,7 +190,91 @@ for variant in ['blue', 'yellow']:
 # ---- 验证 package.json ----
 package = json.loads((ROOT / 'package.json').read_text())
 assert 'main' not in package and 'activationEvents' not in package
-assert len(package['contributes']['iconThemes']) == 2
+assert len(package['contributes']['iconThemes']) == 3
+assert any(t['id'] == 'forge-icons-normal' for t in package['contributes']['iconThemes'])
+
+# Normal retains Material file matching and uses generic blue folders everywhere.
+normal = json.loads((ROOT / 'themes/normal-icon-theme.json').read_text())
+for mapping in (normal, normal['light'], normal['highContrast']):
+    for field in ('folderNames', 'folderNamesExpanded', 'rootFolderNames', 'rootFolderNamesExpanded'):
+        assert not mapping.get(field), field
+    assert mapping['folder'] == mapping['rootFolder'] == 'folder-blue'
+    assert mapping['folderExpanded'] == mapping['rootFolderExpanded'] == 'folder-blue-open'
+    for field in ('fileExtensions', 'fileNames', 'languageIds'):
+        for alias, icon in mapping.get(field, {}).items():
+            assert icon in normal['iconDefinitions'], (alias, icon)
+for icon, definition in normal['iconDefinitions'].items():
+    asset = (ROOT / 'themes' / definition['iconPath']).resolve()
+    assert asset.is_relative_to(ROOT) and asset.is_file(), icon
+    svg = ET.parse(asset).getroot()
+    assert not any(n.tag.split('}')[-1] in ('script', 'foreignObject') for n in svg.iter()), icon
+
+def resolve_normal(filename):
+    directory, _, filename = filename.lower().rpartition('/')
+    parent = directory.split('/')[-1]
+    if parent and f'{parent}/{filename}' in normal['fileNames']:
+        return normal['fileNames'][f'{parent}/{filename}']
+    if filename in normal['fileNames']:
+        return normal['fileNames'][filename]
+    parts = filename.split('.')
+    for i in range(1, len(parts)):
+        suffix = '.'.join(parts[i:])
+        if parent and f'{parent}/{suffix}' in normal['fileExtensions']:
+            return normal['fileExtensions'][f'{parent}/{suffix}']
+        if suffix in normal['fileExtensions']:
+            return normal['fileExtensions'][suffix]
+    return normal['file']
+
+for filename, expected in {
+    'config.json':'normal-json', 'data.jsonc':'normal-json', 'data.json5':'normal-json',
+    'config.yaml':'normal-yaml', 'config.yml':'normal-yaml', 'config.toml':'normal-toml',
+    '.env':'normal-env', '.env.local':'normal-env', '.env.production.local':'normal-env',
+    'package.json':'normal-package', 'pyproject.toml':'normal-pyproject',
+    'config.ini':'normal-settings', 'config.xml':'normal-xml', 'app.lock':'normal-lock',
+    'user.schema.json':'normal-schema', 'oh-package.json5':'file-harmony',
+    'requirements-dev.txt':'normal-requirements', 'requirements.txt':'normal-requirements', 'compose.yaml':'docker', 'tsconfig.json':'normal-tsconfig',
+    'tsconfig.build.json':'normal-tsconfig', 'jsconfig.json':'normal-jsconfig',
+    'vite.config.ts':'vite', 'uv.lock':'uv', 'user_service.py':'file-python',
+    'cart.store.ts':'normal-store', 'user.service.ts':'normal-service',
+    'users.routes.ts':'normal-route', 'route.ts':'normal-route',
+    'router.tsx':'normal-route', 'store.ts':'normal-store', 'user.repository.ts':'normal-repository', 'auth.guard.ts':'normal-guard',
+    'product.resolver.ts':'graphql', 'middleware.ts':'routing', '+page.server.ts':'file-svelte',
+    'vitest.integration.config.ts':'vitest', 'user.service.spec.ts':'normal-spec',
+    'hooks/useCart.ts':'normal-hook', 'hooks/useCart.spec.ts':'normal-spec',
+    'composables/useFetch.ts':'normal-hook', 'plugins/db.ts':'normal-plugin',
+    'plugins/db.d.ts':'file-declaration', 'src/app/layout.tsx':'normal-layout',
+    'src/app/page.tsx':'normal-page', 'users.interceptor.ts':'normal-interceptor',
+    'app.module.ts':'normal-module', 'users.module.ts':'normal-module', 'nest-cli.json':'nest',
+    'app.controller.ts':'normal-controller', 'app.controller.spec.ts':'normal-spec',
+    'app.service.ts':'normal-service', 'errors.filter.ts':'normal-filter',
+    'validation.pipe.ts':'normal-pipe', 'auth.plugin.ts':'normal-plugin',
+    'vitest.config.e2e.ts':'vitest', 'Button.module.css':'file-css',
+    'Card.module.scss':'file-scss', 'main.ts':'file-typescript', 'main.js':'file-javascript',
+    'main.mts':'file-typescript', 'main.cjs':'file-javascript',
+    'index.vue':'file-vue-index', 'unknown.unrecognized':'file', 'Index.ets':'file-arkts',
+}.items():
+    assert resolve_normal(filename) == expected, (filename, resolve_normal(filename))
+assert normal['fileNames']['app/page.tsx'] == 'normal-page'
+assert normal['fileNames']['app/layout.tsx'] == 'normal-layout'
+for ext in ('json', 'jsonc', 'yaml', 'yml', 'toml', 'env', 'ini'):
+    icon = normal['fileExtensions'][ext]
+    assert normal['light']['fileExtensions'][ext] == icon + '-light'
+    assert normal['iconDefinitions'][icon]['iconPath'].startswith('../assets/normal/')
+python_svg = ET.parse(ROOT / 'icons/file-python.svg').getroot()
+assert not any(node.tag.endswith(('Gradient', 'filter')) for node in python_svg.iter())
+forge = json.loads((ROOT / 'themes/blue-icon-theme.json').read_text())
+for filename, original in {
+    'main.ts':'typescript', 'main.js':'javascript', 'App.vue':'vue',
+    'index.vue':'vue-index', 'App.jsx':'react', 'App.tsx':'react-ts',
+    'script.py':'python', 'main.go':'go', 'Main.java':'java', 'main.dart':'dart',
+    'lib.d.ts':'declaration', 'component.svelte':'svelte', 'page.astro':'astro',
+    'nuxt.config.ts':'nuxt', 'next.config.js':'next',
+}.items():
+    icon = resolve_normal(filename)
+    assert normal['iconDefinitions'][icon] == forge['iconDefinitions']['file-' + original], filename
+assert normal['light']['fileExtensions']['astro'] == 'file-astro-light'
+assert normal['iconDefinitions']['file-astro-light'] == forge['iconDefinitions']['file-astro-light']
+print('PASS: original Forge language/framework assets, Material configs and uniform blue folders')
 
 print(
     f'PASS: {count} file/folder matching checks; '
@@ -215,3 +309,59 @@ assert theme['semanticTokenColors']['function']['foreground']=='#61AFEF'
 assert theme['semanticTokenColors']['enumMember']['foreground']=='#56B6C2'
 assert theme['name']=='Forge One Dark Refined'
 print('PASS: all 275 upstream One Dark Pro scope rules and language-specific semantic overrides retained.')
+
+def check_light(file, editor, warm):
+    light = json.loads((ROOT/'themes'/file).read_text())
+    assert light['type']=='light' and light['semanticHighlighting'] is True
+    assert any(c['uiTheme']=='vs' and c['label']==light['name'] for c in package['contributes']['themes'])
+    inks=[rule['settings']['foreground'] for rule in light['tokenColors'] if 'foreground' in rule['settings']]
+    inks.extend(rule['foreground'] for rule in light['semanticTokenColors'].values())
+    for surface in ['editor.background','editor.selectionBackground','editorHoverWidget.background','editor.lineHighlightBackground']:
+        ratio=min(contrast(ink,light['colors'][surface]) for ink in inks)
+        assert ratio >= (6.0 if surface == 'editor.background' else 4.5), (surface,ratio)
+        print(f'PASS: {light["name"]} syntax contrast on {surface}: {ratio:.2f}:1 minimum')
+    assert light['colors']['editor.background'] == editor
+    for surface in ('sideBar.background','activityBar.background','editor.lineHighlightBackground',
+                    'editorHoverWidget.background','editorBracketMatch.background','editor.inactiveSelectionBackground'):
+        # Surfaces share one faint cast (cool or warm) with low chroma.
+        r,g,b=(int(light['colors'][surface][i:i+2],16) for i in (1,3,5))
+        if warm: r,b=b,r
+        assert r <= g <= b and b - r <= 14, (surface,light['colors'][surface])
+    for rule in light['tokenColors']:
+        scopes=rule.get('scope', [])
+        if isinstance(scopes,str):
+            scopes=[scope.strip() for scope in scopes.split(',')]
+        assert not {'meta.function-call', 'meta.function-call.python'}.intersection(scopes), rule['name']
+    for left,right in [('function','parameter'),('enumMember','enum'),('comment','variable')]:
+        assert light['semanticTokenColors'][left] != light['semanticTokenColors'][right]
+    assert len(light['tokenColors'])>=len(theme['tokenColors'])
+    assert light['semanticTokenColors']['property']==light['semanticTokenColors']['parameter']
+    assert light['semanticTokenColors']['function']==light['semanticTokenColors']['method']
+    for variant in ['blue','yellow']:
+        icon_theme=json.loads((ROOT/'themes'/f'{variant}-icon-theme.json').read_text())
+        assert icon_theme['light']['fileNames']['agents.md']=='file-ai-agent-light'
+
+    # Check the composed surface: word-level diff tint sits on the line tint.
+    def composite(overlay, base):
+        assert len(overlay)==9 and len(base)==7
+        alpha=int(overlay[7:9],16)/255
+        return '#' + ''.join(f'{round(int(overlay[i:i+2],16)*alpha+int(base[i:i+2],16)*(1-alpha)):02X}' for i in (1,3,5))
+    for kind in ('inserted','removed'):
+        colors=light['colors']
+        line=composite(colors[f'diffEditor.{kind}LineBackground'], colors['editor.background'])
+        word=composite(colors[f'diffEditor.{kind}TextBackground'], line)
+        ratio=min(contrast(ink,surface) for ink in inks for surface in (line,word))
+        assert ratio>=4.5,(kind,ratio)
+        print(f'PASS: {light["name"]} syntax contrast on {kind} diff lines/words: {ratio:.2f}:1 minimum')
+
+    # Unused hints use a border and never lower the contrast of their glyphs.
+    assert light['colors']['editorUnnecessaryCode.opacity']=='#000000FF'
+    assert light['colors']['editorUnnecessaryCode.border']
+    python_ink=light['semanticTokenColors']
+    assert python_ink['variable:python']['foreground']==light['colors']['editor.foreground']
+    assert python_ink['variable:python']!=python_ink['variable']
+    assert python_ink['class:python']!=python_ink['variable:python']
+    print(light['name']+': PASS: unused glyphs keep full opacity; Python variables and types remain distinct')
+
+check_light('forge-daylight-color-theme.json', '#FFFFFF', warm=False)
+check_light('forge-daylight-claude-color-theme.json', '#FAF9F5', warm=True)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""构建原始 SVG 图标及两个 VS Code 图标主题。
+"""构建原始 SVG 图标及 VS Code 图标主题。
 
 仅依赖 Python 标准库。编辑 FILES / FOLDERS 列表即可添加别名。
 """
@@ -13,6 +13,8 @@ from folder_design import render_folder
 from language_logos import LOGOS, artwork
 from flat_icons import render as render_flat
 from python_backend import configure as configure_python, associations as python_associations, ROLES as PYTHON_ROLES
+import agent_and_backend_art as refresh_art
+from generate_light_theme import FILE as LIGHT_THEME, NAME as LIGHT_NAME, generate as generate_light_theme, CLAUDE, CLAUDE_NAME, CLAUDE_FILE
 from generate_focus_theme import generate as generate_focus_theme
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,6 +149,12 @@ def badge(name, color, symbol, fg='#FFFFFF'):
     优先使用品牌图形数据（BRAND_ART），其次使用 Vue 徽标，
     最后使用通用字形（SOLID_ART 或 LETTERING）。
     """
+    if name.startswith('ai-') and name[3:] in refresh_art.ART:
+        write_icon('file-' + name, refresh_art.file_glyph(refresh_art.ART[name[3:]], fit_glyph))
+        return
+    if name.startswith('python-') and name[7:] in refresh_art.PYTHON_ROLES:
+        write_icon('file-' + name, refresh_art.file_glyph(refresh_art.PYTHON_ROLES[name[7:]], fit_glyph))
+        return
     if name.startswith('python-') and name[7:] in PYTHON_ROLES:
         role = name[7:]
         motif, role_color, _ = PYTHON_ROLES[role]
@@ -236,7 +244,7 @@ FOLDER_STYLE = 'layered'
 
 def folder(name, color, symbol=None, opened=False):
     """生成文件夹图标 SVG。"""
-    art = FOLDER_ART[name] if symbol else None
+    art = refresh_art.FOLDERS.get(name, FOLDER_ART[name]) if symbol else None
     body = render_folder(name, color, art, opened, FOLDER_STYLE)
     suffix = '-open' if opened else ''
     write_icon('folder-' + name + suffix, body)
@@ -384,7 +392,7 @@ FILES.extend([
 # ============================================================
 
 FOLDERS = [
-    ('source', '#66A9E8', 'code', 'src source sources app apps 源码'),
+    ('source', '#66A9E8', 'code', 'src source sources 源码'),
     ('components', '#6EBFC2', 'grid',
      'components component widgets ui controls 组件'),
     ('views', '#81B0E2', 'window',
@@ -537,6 +545,7 @@ FOLDERS = [
 for motif, solid in {'link':'link','bolt':'bolt','layers':'layers','clipboard':'clipboard','terminal':'terminal','clock':'clock','lock':'lock','shield':'shield'}.items():
     if motif not in FOLDER_ART: FOLDER_ART[motif]={**SOLID_ART[solid], 'color':'#95AEC5'}
 configure_python(FILES, FOLDERS, FOLDER_ART)
+refresh_art.configure(FILES, FOLDERS, FOLDER_ART)
 
 BUSINESS_CATEGORIES = 'api services hooks utils store router types config auth users dashboard reports workflow messages business sales purchase inventory warehouse inbound outbound transfer production bom planning workorder routing quality equipment maintenance materials products supplier customer finance invoice orders logistics traceability'.split()
 
@@ -628,7 +637,8 @@ for name, color in [('blue', '#70A8D8'), ('yellow', '#D9B76E')]:
         folder('root-' + name, color, 'code', opened)
 
 # Contrast variants retain the same geometry and transparent canvas.
-for name, swaps in {'astro': {'#F4F5FA':'#000014','#DCE3F0':'#150426'},
+for name, swaps in {'ai-agent': {'#A387EF':'#684CBF'},
+                    'astro': {'#F4F5FA':'#000014','#DCE3F0':'#150426'},
                     'ruff': {'#D7FF64':'#526A00'},
                     'pnpm': {'#A4ACB8':'#4E4E4E'},
                     'nuxt': {'#7CBAAD':'#2F495E'}}.items():
@@ -696,7 +706,7 @@ for name, _, _, aliases in FOLDERS:
     assign(base['folderNamesExpanded'], aliases, 'folder-' + name + '-open')
 
 # Native light overrides cover every exact name and extension, including configs.
-light_names = {'file-'+n for n in ['astro','ruff','pnpm','nuxt']}
+light_names = {'file-'+n for n in ['astro','ruff','pnpm','nuxt','ai-agent']}
 base['light'] = {field: {alias: icon+'-light' for alias,icon in base[field].items()
                         if icon in light_names}
                  for field in ['fileNames','fileExtensions','languageIds']}
@@ -719,14 +729,198 @@ for color in ['blue', 'yellow']:
 # 生成 package.json
 # ============================================================
 
+# Preserve Material's file/config associations, including its light/HC variants.
+normal = json.loads((ROOT / 'assets/material-icon-theme/base-icon-theme.json').read_text())
+for mapping in (normal, normal['light'], normal['highContrast']):
+    for field in ('folder', 'rootFolder'):
+        mapping[field] = 'folder-blue'
+    for field in ('folderExpanded', 'rootFolderExpanded'):
+        mapping[field] = 'folder-blue-open'
+normal['iconDefinitions'].update({
+    icon: definitions[icon] for icon in ('folder-blue', 'folder-blue-open')
+})
+# Keep Forge's language/framework artwork over Material's config coverage.
+forge_logos = set((
+    'typescript javascript declaration react react-ts vue vue-index html css scss '
+    'less arkts dart flutter harmony shell python java kotlin swift go rust c cpp '
+    'csharp graphql prisma nuxt next svelte astro angular tailwind uniapp django fastapi'
+).split())
+for name, _, _, exts, names, langs in FILES:
+    if name in forge_logos:
+        icon = 'file-' + name
+        for field, aliases in (('fileExtensions', exts), ('fileNames', names),
+                               ('languageIds', langs)):
+            for alias in aliases.split():
+                alias = alias.lower()
+                previous = normal[field].get(alias)
+                # Existing Material associations may use the same logo under
+                # additional suffixes or exact names. Restore their artwork too.
+                if previous and field != 'fileNames' and previous not in (
+                    'typescript', 'javascript', 'json', 'python-misc'
+                ):
+                    normal['iconDefinitions'][previous] = definitions[icon]
+                normal[field][alias] = icon
+                for variant in ('light', 'highContrast'):
+                    normal[variant].get(field, {}).pop(alias, None)
+                    if icon in light_names and variant == 'light':
+                        normal[variant].setdefault(field, {})[alias] = icon + '-light'
+                        normal['iconDefinitions'][icon + '-light'] = definitions[icon + '-light']
+        normal['iconDefinitions'][icon] = definitions[icon]
+normal['fileNames']['.env'] = 'tune'
+for stage in env_stages:
+    normal['fileNames']['.env.' + stage] = 'tune'
+    normal['fileNames']['.env.' + stage + '.local'] = 'tune'
+# Material also uses these IDs on more specific aliases. Anchor both to the
+# original logos explicitly (e.g. its ArkTS aliases can share the TS ID).
+for name in ('typescript', 'javascript'):
+    normal['iconDefinitions'][name] = definitions['file-' + name]
+
+# Normal's role icons sit alongside the framework artwork. Match both
+# standalone names and compound suffixes without replacing named tool configs.
+role_icons = {
+    'module': 'module',
+    'controller': 'controller',
+    'service': 'service',
+    'store': 'store slice reducer',
+    'route': 'route routes router routing',
+    'repository': 'repository',
+    'plugin': 'plugin',
+    'api': 'api request',
+    'hook': 'hook composable',
+    'dto': 'dto types interface',
+    'guard': 'guard',
+    'pipe': 'pipe',
+    'filter': 'filter',
+    'interceptor': 'interceptor',
+}
+for path in sorted((ROOT / 'assets/normal').glob('*.svg')):
+    normal['iconDefinitions']['normal-' + path.stem] = {
+        'iconPath': '../assets/normal/' + path.name
+    }
+
+# Reuse the full filename/extension/language coverage, including JSONC,
+# JSON5, staged dotenv files and YAML variants. Tool-specific matches win.
+config_icons = {
+    'json': 'json', 'yaml': 'yaml', 'toml': 'toml', 'tune': 'env',
+    'settings': 'settings', 'xml': 'xml', 'lock': 'lock', 'json_schema': 'schema',
+    'tsconfig': 'tsconfig', 'jsconfig': 'jsconfig',
+}
+for field in ('fileExtensions', 'fileNames', 'languageIds'):
+    for alias, previous in normal[field].items():
+        if previous in config_icons:
+            normal[field][alias] = 'normal-' + config_icons[previous]
+            for variant in ('light', 'highContrast'):
+                normal[variant].get(field, {}).pop(alias, None)
+normal['languageIds']['dotenv'] = 'normal-env'
+normal['fileNames'].update({
+    '.envrc': 'normal-env',
+    'package.json': 'normal-package',
+    'package-lock.json': 'normal-lock',
+    'pyproject.toml': 'normal-pyproject',
+    'tsconfig.base.jsonc': 'normal-tsconfig',
+    'tsconfig.jsonc': 'normal-tsconfig',
+    'jsconfig.jsonc': 'normal-jsconfig',
+    'pipfile': 'normal-pyproject',
+})
+for alias, icon in base['fileNames'].items():
+    if icon == 'file-python-deps':
+        normal['fileNames'][alias] = 'normal-requirements'
+normal['languageIds']['pip-requirements'] = 'normal-requirements'
+
+source_extensions = ('ts', 'mts', 'cts', 'js', 'mjs', 'cjs')
+for icon, roles in role_icons.items():
+    extensions = source_extensions
+    if icon in ('store', 'service', 'route', 'hook'):
+        extensions += ('tsx', 'jsx')
+    for role in roles.split():
+        for ext in extensions:
+            alias = f'{role}.{ext}'
+            normal['fileNames'][alias] = 'normal-' + icon
+            normal['fileExtensions'][alias] = 'normal-' + icon
+
+for suffix, icon in {
+    'middleware': 'routing', 'resolver': 'graphql', 'migration': 'database',
+    'schema': 'normal-schema',
+}.items():
+    for ext in source_extensions:
+        normal['fileExtensions'][f'{suffix}.{ext}'] = icon
+
+for suffix, icon in normal['fileExtensions'].items():
+    if icon in ('test-ts', 'test-js', 'test-jsx'):
+        normal['fileExtensions'][suffix] = 'normal-spec'
+
+# Parent-aware extensions tie with compound suffixes in VS Code's CSS.
+# Explicitly retain tests and declarations in hook and plugin directories.
+for directory, icon in [('hooks', 'hook'), ('composables', 'hook'), ('plugins', 'plugin')]:
+    for ext in ('ts', 'js'):
+        normal['fileExtensions'][f'{directory}/{ext}'] = 'normal-' + icon
+        for suffix in ('test', 'spec', 'e2e-spec'):
+            normal['fileExtensions'][f'{directory}/{suffix}.{ext}'] = 'normal-spec'
+    normal['fileExtensions'][f'{directory}/d.ts'] = 'file-declaration'
+
+for icon, aliases in {
+    'normal-page': 'app/page.tsx app/page.jsx',
+    'normal-layout': 'app/layout.tsx app/layout.jsx',
+    'file-next': 'app/loading.tsx app/error.tsx app/not-found.tsx next.config.mts',
+    'file-svelte': '+page.ts +page.server.ts +layout.ts +layout.server.ts +server.ts',
+    'routing': 'middleware.ts middleware.js',
+    'nodejs': 'entry-server.ts entry-server.tsx',
+    'prisma': 'prisma.config.mts prisma.config.cts',
+    'drizzle': 'drizzle-dev.config.ts drizzle-prod.config.ts',
+    'vitest': 'vitest.unit.config.ts vitest.integration.config.ts vitest.browser.config.ts vitest.config.e2e.ts vitest.e2e.config.ts',
+    'playwright': 'playwright.e2e.config.ts playwright.component.config.ts',
+}.items():
+    for alias in aliases.split():
+        normal['fileNames'][alias] = icon
+# Preserve the illustrated faces and cutouts on light backgrounds.
+light_palette = {
+    'json': {'#FFCD59': '#B66A05', '#FFA93C': '#D8790C'},
+    'yaml': {'#FF799B': '#C12E5F', '#FFB3C5': '#E55579'},
+    'toml': {'#AC8BFF': '#7451C2', '#D0BAFF': '#885CD8'},
+    'env': {'#24BB8D': '#08795E', '#64E1AF': '#0E9B73'},
+    'settings': {'#6296E9': '#5179BF', '#A4D7FF': '#195EB0'},
+    'xml': {'#F88257': '#C34927', '#FFBE89': '#D8702F'},
+    'schema': {'#9374EA': '#623BB0', '#C7AEFF': '#9066DA'},
+    'package': {'#95DC8E': '#52B678', '#46B97C': '#1A8650'},
+    'lock': {'#9FAEC4': '#8392AA', '#CCD6E6': '#566A86'},
+    'requirements': {'#FFCE4D': '#C38200', '#549FE4': '#307BC5'},
+    'pyproject': {'#FFCE4D': '#C38200', '#529FE6': '#307BC5'},
+    'route': {'#74E6CC': '#10947E', '#22B89C': '#116E63', '#38D5B1': '#087D66'},
+    'service': {'#FFCF52': '#ED960E', '#FF9B32': '#D56115'},
+    'spec': {'#A1DFEF': '#588FAE', '#14BDA3': '#008675'},
+    'api': {'#47D1BE': '#078979', '#A6EBDD': '#09675D'},
+    'hook': {'#81E1F2': '#109BB2', '#36BDD4': '#007A94'},
+    'controller': {'#74D7FF': '#179CD7', '#438EF5': '#2668CE'},
+    'guard': {'#43CA8E': '#199664', '#18A374': '#087348'},
+    'filter': {'#FFABC2': '#EF729C', '#EA78A4': '#BD3876'},
+}
+light_dir = ROOT / 'assets/normal-light'
+light_dir.mkdir(exist_ok=True)
+for name, colors in light_palette.items():
+    artwork_svg = (ROOT / 'assets/normal' / (name + '.svg')).read_text()
+    for original, replacement in colors.items():
+        artwork_svg = artwork_svg.replace(original, replacement)
+    (light_dir / (name + '.svg')).write_text(artwork_svg)
+    normal['iconDefinitions'][f'normal-{name}-light'] = {
+        'iconPath': f'../assets/normal-light/{name}.svg'
+    }
+for field in ('fileNames', 'fileExtensions'):
+    for alias, icon in normal[field].items():
+        if icon.startswith('normal-') and icon[7:] in light_palette:
+            normal['light'][field][alias] = icon + '-light'
+normal['hidesExplorerArrows'] = False
+(THEMES / 'normal-icon-theme.json').write_text(
+    json.dumps(normal, ensure_ascii=False, indent=2) + '\n'
+)
+
 package = {
     'name': 'forge-frontend-erp-icons',
     'displayName': 'Forge Icons · Frontend & ERP',
     'description': (
         'Transparent language file icons and semantic manufacturing ERP folders. '
-        'Blue and yellow folder variants. 前端与制造业 ERP 图标主题。'
+        'Blue, yellow and Material-based Normal variants. 前端与制造业 ERP 图标主题。'
     ),
-    'version': '1.7.1',
+    'version': '1.11.0',
     'publisher': 'guwei-local',
     'engines': {'vscode': '^1.80.0'},
     'categories': ['Themes'],
@@ -735,7 +929,9 @@ package = {
     ],
     'license': 'SEE LICENSE IN THIRD-PARTY-NOTICES.txt',
     'contributes': {
-        'themes': [{'label':'Forge One Dark Refined','uiTheme':'vs-dark','path':'./themes/forge-one-dark-refined-color-theme.json'}],
+        'themes': [{'label':'Forge One Dark Refined','uiTheme':'vs-dark','path':'./themes/forge-one-dark-refined-color-theme.json'},
+                   {'label':LIGHT_NAME,'uiTheme':'vs','path':'./themes/'+LIGHT_THEME},
+                   {'label':CLAUDE_NAME,'uiTheme':'vs','path':'./themes/'+CLAUDE_FILE}],
         'iconThemes': [
             {
                 'id': 'forge-icons-' + c,
@@ -743,7 +939,11 @@ package = {
                 'path': './themes/' + c + '-icon-theme.json',
             }
             for c in ['blue', 'yellow']
-        ],
+        ] + [{
+            'id': 'forge-icons-normal',
+            'label': 'Forge Icons · Normal',
+            'path': './themes/normal-icon-theme.json',
+        }],
     },
     'scripts': {
         'build': 'python3 scripts/build.py',
@@ -751,7 +951,9 @@ package = {
     },
 }
 
-generate_focus_theme(ROOT)
+dark_theme = generate_focus_theme(ROOT)
+generate_light_theme(ROOT, dark_theme)
+generate_light_theme(ROOT, dark_theme, CLAUDE, CLAUDE_NAME, CLAUDE_FILE)
 
 (ROOT / 'package.json').write_text(
     json.dumps(package, ensure_ascii=False, indent=2) + '\n'

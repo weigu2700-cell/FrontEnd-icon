@@ -1,5 +1,23 @@
 {
   "iconDefinitions": {
+    "file-ai-agent-flow": {
+      "iconPath": "../icons/file-ai-agent-flow.svg"
+    },
+    "file-ai-agent-light": {
+      "iconPath": "../icons/file-ai-agent-light.svg"
+    },
+    "file-ai-agent": {
+      "iconPath": "../icons/file-ai-agent.svg"
+    },
+    "file-ai-mcp": {
+      "iconPath": "../icons/file-ai-mcp.svg"
+    },
+    "file-ai-prompt": {
+      "iconPath": "../icons/file-ai-prompt.svg"
+    },
+    "file-ai-skill": {
+      "iconPath": "../icons/file-ai-skill.svg"
+    },
     "file-angular": {
       "iconPath": "../icons/file-angular.svg"
     },
@@ -210,6 +228,9 @@
     "file-html": {
       "iconPath": "../icons/file-html.svg"
     },
+    "file-http-controller": {
+      "iconPath": "../icons/file-http-controller.svg"
+    },
     "file-image": {
       "iconPath": "../icons/file-image.svg"
     },
@@ -354,6 +375,9 @@
     "file-react": {
       "iconPath": "../icons/file-react.svg"
     },
+    "file-route-split": {
+      "iconPath": "../icons/file-route-split.svg"
+    },
     "file-ruff-light": {
       "iconPath": "../icons/file-ruff-light.svg"
     },
@@ -366,11 +390,17 @@
     "file-scss": {
       "iconPath": "../icons/file-scss.svg"
     },
+    "file-service-gear": {
+      "iconPath": "../icons/file-service-gear.svg"
+    },
     "file-shell": {
       "iconPath": "../icons/file-shell.svg"
     },
     "file-sql": {
       "iconPath": "../icons/file-sql.svg"
+    },
+    "file-state-store": {
+      "iconPath": "../icons/file-state-store.svg"
     },
     "file-svelte": {
       "iconPath": "../icons/file-svelte.svg"
@@ -435,11 +465,47 @@
     "file-yarn": {
       "iconPath": "../icons/file-yarn.svg"
     },
+    "folder-ai-agent-flow-open": {
+      "iconPath": "../icons/folder-ai-agent-flow-open.svg"
+    },
+    "folder-ai-agent-flow": {
+      "iconPath": "../icons/folder-ai-agent-flow.svg"
+    },
+    "folder-ai-agent-open": {
+      "iconPath": "../icons/folder-ai-agent-open.svg"
+    },
+    "folder-ai-agent": {
+      "iconPath": "../icons/folder-ai-agent.svg"
+    },
+    "folder-ai-mcp-open": {
+      "iconPath": "../icons/folder-ai-mcp-open.svg"
+    },
+    "folder-ai-mcp": {
+      "iconPath": "../icons/folder-ai-mcp.svg"
+    },
+    "folder-ai-prompt-open": {
+      "iconPath": "../icons/folder-ai-prompt-open.svg"
+    },
+    "folder-ai-prompt": {
+      "iconPath": "../icons/folder-ai-prompt.svg"
+    },
+    "folder-ai-skill-open": {
+      "iconPath": "../icons/folder-ai-skill-open.svg"
+    },
+    "folder-ai-skill": {
+      "iconPath": "../icons/folder-ai-skill.svg"
+    },
     "folder-api-open": {
       "iconPath": "../icons/folder-api-open.svg"
     },
     "folder-api": {
       "iconPath": "../icons/folder-api.svg"
+    },
+    "folder-app-open": {
+      "iconPath": "../icons/folder-app-open.svg"
+    },
+    "folder-app": {
+      "iconPath": "../icons/folder-app.svg"
     },
     "folder-assets-open": {
       "iconPath": "../icons/folder-assets-open.svg"
@@ -1019,6 +1085,17 @@
     "uts": "file-uniapp",
     "lock": "file-lock",
     "ipynb": "file-jupyter",
+    "agent.md": "file-ai-agent",
+    "agent.json": "file-ai-agent",
+    "agent.yaml": "file-ai-agent",
+    "agent.yml": "file-ai-agent",
+    "skill.md": "file-ai-skill",
+    "prompt.md": "file-ai-prompt",
+    "prompt.txt": "file-ai-prompt",
+    "instructions.md": "file-ai-prompt",
+    "mcp.json": "file-ai-mcp",
+    "mcp.toml": "file-ai-mcp",
+    "langgraph.json": "file-ai-agent-flow",
     "api.ts": "file-business-api",
     "api.js": "file-business-api",
     "api.mts": "file-business-api",
@@ -2055,6 +2132,37 @@
     "jupyter_server_config.py": "file-jupyter",
     "manage.py": "file-django",
     "fastapi.toml": "file-fastapi",
+    "agents.md": "file-ai-agent",
+    "claude.md": "file-ai-agent",
+    "gemini.md": "file-ai-agent",
+    "copilot-instructions.md": "file-ai-agent",
+    ".cursorrules": "file-ai-agent",
+    "agent.py": "file-ai-agent",
+    "agents.py": "file-ai-agent",
+    "agent.ts": "file-ai-agent",
+    "agent.js": "file-ai-agent",
+    "agent.yaml": "file-ai-agent",
+    "agent.yml": "file-ai-agent",
+    "agent.json": "file-ai-agent",
+    "agent.toml": "file-ai-agent",
+    "skill.md": "file-ai-skill",
+    "prompt.md": "file-ai-prompt",
+    "prompts.md": "file-ai-prompt",
+    "prompt.py": "file-ai-prompt",
+    "prompts.py": "file-ai-prompt",
+    "prompt.yaml": "file-ai-prompt",
+    "prompts.yaml": "file-ai-prompt",
+    ".mcp.json": "file-ai-mcp",
+    "mcp.json": "file-ai-mcp",
+    "mcp.toml": "file-ai-mcp",
+    "mcp.yaml": "file-ai-mcp",
+    "mcp.yml": "file-ai-mcp",
+    "mcp_server.py": "file-ai-mcp",
+    "mcp_client.py": "file-ai-mcp",
+    "langgraph.json": "file-ai-agent-flow",
+    "langgraph.py": "file-ai-agent-flow",
+    "crewai.yaml": "file-ai-agent-flow",
+    "crewai.yml": "file-ai-agent-flow",
     "api.ts": "file-business-api",
     "api.js": "file-business-api",
     "api.mts": "file-business-api",
@@ -67385,8 +67493,6 @@
     "src": "folder-source",
     "source": "folder-source",
     "sources": "folder-source",
-    "app": "folder-source",
-    "apps": "folder-source",
     "源码": "folder-source",
     "components": "folder-components",
     "component": "folder-components",
@@ -68060,14 +68166,37 @@
     ".mypy_cache": "folder-py-cache",
     ".tox": "folder-py-cache",
     ".nox": "folder-py-cache",
-    ".hypothesis": "folder-py-cache"
+    ".hypothesis": "folder-py-cache",
+    "agent": "folder-ai-agent",
+    "agents": "folder-ai-agent",
+    ".agents": "folder-ai-agent",
+    ".codex": "folder-ai-agent",
+    ".claude": "folder-ai-agent",
+    ".cursor": "folder-ai-agent",
+    "skills": "folder-ai-skill",
+    "agent_skills": "folder-ai-skill",
+    "agent-skills": "folder-ai-skill",
+    "prompts": "folder-ai-prompt",
+    "agent_prompts": "folder-ai-prompt",
+    "agent-prompts": "folder-ai-prompt",
+    "mcp": "folder-ai-mcp",
+    "mcp_servers": "folder-ai-mcp",
+    "mcp-servers": "folder-ai-mcp",
+    "mcp_tools": "folder-ai-mcp",
+    "mcp-tools": "folder-ai-mcp",
+    "agent_workflows": "folder-ai-agent-flow",
+    "agent-workflows": "folder-ai-agent-flow",
+    "agent_graphs": "folder-ai-agent-flow",
+    "agent-graphs": "folder-ai-agent-flow",
+    "evals": "folder-ai-agent-flow",
+    "guardrails": "folder-ai-agent-flow",
+    "app": "folder-app",
+    "apps": "folder-app"
   },
   "folderNamesExpanded": {
     "src": "folder-source-open",
     "source": "folder-source-open",
     "sources": "folder-source-open",
-    "app": "folder-source-open",
-    "apps": "folder-source-open",
     "源码": "folder-source-open",
     "components": "folder-components-open",
     "component": "folder-components-open",
@@ -68741,7 +68870,32 @@
     ".mypy_cache": "folder-py-cache-open",
     ".tox": "folder-py-cache-open",
     ".nox": "folder-py-cache-open",
-    ".hypothesis": "folder-py-cache-open"
+    ".hypothesis": "folder-py-cache-open",
+    "agent": "folder-ai-agent-open",
+    "agents": "folder-ai-agent-open",
+    ".agents": "folder-ai-agent-open",
+    ".codex": "folder-ai-agent-open",
+    ".claude": "folder-ai-agent-open",
+    ".cursor": "folder-ai-agent-open",
+    "skills": "folder-ai-skill-open",
+    "agent_skills": "folder-ai-skill-open",
+    "agent-skills": "folder-ai-skill-open",
+    "prompts": "folder-ai-prompt-open",
+    "agent_prompts": "folder-ai-prompt-open",
+    "agent-prompts": "folder-ai-prompt-open",
+    "mcp": "folder-ai-mcp-open",
+    "mcp_servers": "folder-ai-mcp-open",
+    "mcp-servers": "folder-ai-mcp-open",
+    "mcp_tools": "folder-ai-mcp-open",
+    "mcp-tools": "folder-ai-mcp-open",
+    "agent_workflows": "folder-ai-agent-flow-open",
+    "agent-workflows": "folder-ai-agent-flow-open",
+    "agent_graphs": "folder-ai-agent-flow-open",
+    "agent-graphs": "folder-ai-agent-flow-open",
+    "evals": "folder-ai-agent-flow-open",
+    "guardrails": "folder-ai-agent-flow-open",
+    "app": "folder-app-open",
+    "apps": "folder-app-open"
   },
   "light": {
     "fileNames": {
@@ -68754,10 +68908,27 @@
       "astro.config.mjs": "file-astro-light",
       "astro.config.ts": "file-astro-light",
       "ruff.toml": "file-ruff-light",
-      ".ruff.toml": "file-ruff-light"
+      ".ruff.toml": "file-ruff-light",
+      "agents.md": "file-ai-agent-light",
+      "claude.md": "file-ai-agent-light",
+      "gemini.md": "file-ai-agent-light",
+      "copilot-instructions.md": "file-ai-agent-light",
+      ".cursorrules": "file-ai-agent-light",
+      "agent.py": "file-ai-agent-light",
+      "agents.py": "file-ai-agent-light",
+      "agent.ts": "file-ai-agent-light",
+      "agent.js": "file-ai-agent-light",
+      "agent.yaml": "file-ai-agent-light",
+      "agent.yml": "file-ai-agent-light",
+      "agent.json": "file-ai-agent-light",
+      "agent.toml": "file-ai-agent-light"
     },
     "fileExtensions": {
-      "astro": "file-astro-light"
+      "astro": "file-astro-light",
+      "agent.md": "file-ai-agent-light",
+      "agent.json": "file-ai-agent-light",
+      "agent.yaml": "file-ai-agent-light",
+      "agent.yml": "file-ai-agent-light"
     },
     "languageIds": {
       "astro": "file-astro-light"

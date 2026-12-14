@@ -1,0 +1,8 @@
+{
+  "project": "Material Icon Theme",
+  "version": "5.40.0",
+  "repository": "https://github.com/material-extensions/vscode-material-icon-theme",
+  "source": "dist/material-icons.json",
+  "sourceSha256": "4b43c31b9e54d99ac14afb36027cf1699167dc56fc33f524dcb0ef112fcd65c2",
+  "changes": "Only file associations and their original SVGs retained; folder associations excluded. Paths relocated for bundling."
+}

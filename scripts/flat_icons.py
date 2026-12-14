@@ -5,11 +5,10 @@ canvas is an export format, not a requirement to draw a square background.
 """
 from pathlib import Path
 import json
-import xml.etree.ElementTree as ET
 from language_logos import artwork
 ROOT = Path(__file__).resolve().parents[1]
 BOUNDS = json.loads((ROOT/'scripts/logo-bounds.json').read_text())
-SOURCES = {n:n for n in ['python','go','java','kotlin','swift','c','typescript','javascript','react','vue','dart','flutter','vite','svelte','html','css','scss','npm','pnpm','yarn','webpack','eslint','astro','angular','uv','ruff','poetry','pytest']}
+SOURCES = {n:n for n in ['docker','go','java','kotlin','swift','c','typescript','javascript','react','vue','dart','flutter','vite','svelte','html','css','scss','npm','pnpm','yarn','webpack','eslint','astro','angular','uv','ruff','poetry','pytest']}
 SOURCES.update({'rust':'ferris','cpp':'cplusplus','csharp':'csharp','nuxt':'nuxtjs','next':'nextjs','tailwind':'tailwindcss','react-ts':'react','vue-index':'vue','declaration':'typescript','tsconfig':'typescript'})
 CUSTOM = {
  'yaml': '<rect x="0" y="2" width="6" height="5" rx="1" fill="#CB9CB3"/><rect x="10" y="3" width="14" height="3" rx="1" fill="#A4ACB9"/><rect x="4" y="10" width="6" height="5" rx="1" fill="#CB9CB3"/><rect x="14" y="11" width="10" height="3" rx="1" fill="#A4ACB9"/><rect x="4" y="18" width="6" height="5" rx="1" fill="#CB9CB3"/><rect x="14" y="19" width="10" height="3" rx="1" fill="#A4ACB9"/>',
@@ -37,23 +36,43 @@ CUSTOM = {
  'less': '<path fill="#4C9BD6" d="M7 2H4v6q0 2-3 2v4q3 0 3 2v6h3v-8l-3-2 3-2Zm10 0h3v6q0 2 3 2v4q-3 0-3 2v6h-3v-8l3-2-3-2Z"/>',
 }
 
+# Both halves use the same silhouette. The wider gap and eye holes stay
+# visible at Explorer size without gradients or a cast shadow.
+PYTHON_HALF = (
+    'M7 6.25V5.5Q7 2 10.5 2h3Q17 2 17 5.5V8q0 3.35-3.35 3.35h-4.5'
+    'A3.5 3.5 0 0 0 5.65 14.85V17H5.4Q2 17 2 13.6v-2.7Q2 7.5 5.4 7.5H12V6.25Z'
+    'M10 3.55a1.05 1.05 0 1 0 0 2.1 1.05 1.05 0 1 0 0-2.1Z'
+)
+
+
 def render(name, fit, shape, letters, letter_bounds):
     box=(2,2,20,20)
+    if name == 'python':
+        return (
+            '<g data-role="file-glyph" data-safe-box="2 2 20 20" fill-rule="evenodd">'
+            f'<path fill="#409BE6" d="{PYTHON_HALF}"/>'
+            f'<path fill="#FFCE45" transform="rotate(180 12 12)" d="{PYTHON_HALF}"/></g>'
+        )
     if name in SOURCES and name not in CUSTOM:
         source=SOURCES[name]
         body=artwork(source)
+        # Replace the outer tile contour only. Keep all letter paths, paint
+        # and fit transforms intact, including the separate TS variants.
+        if name == 'typescript':
+            body = body.replace('M1.5 63.91v62.5h125v-125H1.5z',
+                'M1.5 63.91v48.5a14 14 0 0 0 14 14h97a14 14 0 0 0 14-14'
+                'v-97a14 14 0 0 0-14-14h-97a14 14 0 0 0-14 14Z', 1)
+        if name == 'javascript':
+            body = body.replace('M1.408 1.408h125.184v125.185H1.408z',
+                'M15.408 1.408h97.184a14 14 0 0 1 14 14v97.185'
+                'a14 14 0 0 1-14 14H15.408a14 14 0 0 1-14-14V15.408'
+                'a14 14 0 0 1 14-14Z', 1)
         if source=='astro':
             body=body.replace('#000014','#F4F5FA').replace('#150426','#DCE3F0')
         if source=='nuxtjs':
             body=body.replace('#2f495e','#7CBAAD')
         if source=='pnpm':
             body=body.replace('#4e4e4e','#A4ACB8')
-        if source=='python':
-            root=ET.fromstring('<g>'+body+'</g>')
-            for parent in root.iter():
-                for child in list(parent):
-                    if child.tag=='ellipse': parent.remove(child)
-            body=ET.tostring(root,encoding='unicode')
         # Keep the recognizable emblem large; entry/declaration variants use a
         # separate filled corner marker, never a panel behind the whole logo.
         if name in ('react-ts','vue-index','declaration','tsconfig'):

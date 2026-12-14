@@ -80,5 +80,11 @@ with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as z:
     for folder in ['icons', 'themes', 'previewIcon']:
         for f in sorted((ROOT / folder).iterdir()):
             z.write(f, 'extension/' + str(f.relative_to(ROOT)))
+    for folder in ('assets/normal', 'assets/normal-light'):
+        for f in sorted((ROOT / folder).glob('*.svg')):
+            z.write(f, 'extension/' + str(f.relative_to(ROOT)))
+    for f in sorted((ROOT / 'assets/material-icon-theme').rglob('*')):
+        if f.is_file():
+            z.write(f, 'extension/' + str(f.relative_to(ROOT)))
 
 print(output)

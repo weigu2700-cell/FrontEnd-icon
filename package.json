@@ -1,8 +1,8 @@
 {
   "name": "forge-frontend-erp-icons",
   "displayName": "Forge Icons · Frontend & ERP",
-  "description": "Transparent language file icons and semantic manufacturing ERP folders. Blue and yellow folder variants. 前端与制造业 ERP 图标主题。",
-  "version": "1.7.1",
+  "description": "Transparent language file icons and semantic manufacturing ERP folders. Blue, yellow and Material-based Normal variants. 前端与制造业 ERP 图标主题。",
+  "version": "1.11.0",
   "publisher": "guwei-local",
   "engines": {
     "vscode": "^1.80.0"
@@ -26,6 +26,16 @@
         "label": "Forge One Dark Refined",
         "uiTheme": "vs-dark",
         "path": "./themes/forge-one-dark-refined-color-theme.json"
+      },
+      {
+        "label": "Forge Daylight",
+        "uiTheme": "vs",
+        "path": "./themes/forge-daylight-color-theme.json"
+      },
+      {
+        "label": "Forge Daylight · Claude",
+        "uiTheme": "vs",
+        "path": "./themes/forge-daylight-claude-color-theme.json"
       }
     ],
     "iconThemes": [
@@ -38,6 +48,11 @@
         "id": "forge-icons-yellow",
         "label": "Forge Icons · Yellow Folders",
         "path": "./themes/yellow-icon-theme.json"
+      },
+      {
+        "id": "forge-icons-normal",
+        "label": "Forge Icons · Normal",
+        "path": "./themes/normal-icon-theme.json"
       }
     ]
   },

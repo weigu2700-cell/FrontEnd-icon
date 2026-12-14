@@ -2,14 +2,54 @@
 
 为 VS Code 提供透明语言图标、Python 后端职责图标、Layered 业务目录，以及基于 One Dark Pro 改良的代码配色。
 
-[![Version](https://img.shields.io/badge/version-1.7.1-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.11.0-blue.svg)](package.json)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.80.0-007ACC.svg)](https://code.visualstudio.com/)
-[![Icons](https://img.shields.io/badge/icons-295%20SVG-orange.svg)](icons)
+[![Icons](https://img.shields.io/badge/icons-317%20SVG-orange.svg)](icons)
 [![License](https://img.shields.io/badge/license-see%20notices-lightgrey.svg)](THIRD-PARTY-NOTICES.txt)
 
 > **独立第三方项目，非任何技术品牌的官方产品。** 原创代码、第三方图形、商标、字体与衍生配色分别适用各自条件。下载、个人使用或免责声明本身均不构成第三方授权；使用和再分发前请阅读[完整免责声明](#免责声明)、[第三方声明](THIRD-PARTY-NOTICES.txt)与[素材检查记录](ICON-LICENSE-AUDIT.md)。
 
+## Normal · TS 全栈文件图标与蓝色目录
+
+在「首选项：文件图标主题」选择 **Forge Icons · Normal**，对应设置为 `"workbench.iconTheme": "forge-icons-normal"`。
+
+Normal 保留原本 Forge 的语言与框架图标，包括 TS / JS、Vue / index.vue、React、Python、Go、Java、Dart 等。配置文件采用双色实心图形。文件名匹配规则和部分工具图标来自 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) **5.40.0**。所有目录统一使用 Forge 默认蓝色文件夹，保留展开与收起状态。另补充 ArkTS / HarmonyOS 以及常见 `.env.*` 名称。
+
+Normal 提供 17 个 TS 全栈职责图标和 13 个配置图标，其中 19 个配有浅色版。模块使用立方体，控制器使用双向箭头，服务使用闪电。状态管理用环形节点，数据仓库用分层圆柱。Next 的 `app/page.tsx`、SvelteKit 的 `+page.server.ts` 以及 Vitest 分环境配置也有对应图标。普通 TS / JS 文件使用原版 Forge Logo。
+
+本项目随包内置所用的 Material SVG 和静态规则，支持深浅色及高对比度主题。上游扩展的动态自定义设置仅作用于上游主题。来源版本和许可随源码保留在 `assets/material-icon-theme/`。
+
 ## 新版预览
+
+### 1.11.0 · 配置文件与扁平 Python 图标
+
+![深浅色背景下的 JSON、YAML、TOML、环境变量和 Python 配置图标](previewIcon/forge-config-1.11.0.png)
+
+### 1.10.0 · TS 全栈文件树
+
+![Nest、React、Vue、Next.js 和 Fastify 文件职责图标](previewIcon/forge-normal-1.10.0.png)
+
+以上预览按已安装的 Normal 主题资源和文件名匹配规则渲染。
+
+### 1.8.8 · Forge Daylight · Claude
+
+![Forge Daylight · Claude 暖色工作台配色](previewIcon/forge-daylight-claude-1.8.8.svg)
+
+参照 Claude 默认浅色界面：编辑区为奶油纸色 `#FAF9F5`，侧栏 `#F4F2EA`、标题栏 / 活动栏 `#EDEBE2`，正文为暖墨黑 `#1F1E1D`，强调色为陶土橙 `#C96442`（当前标签、光标、主按钮、徽标）。语法色相与 Daylight 一致，橙、绿、红三色略加深，保证在奶油底上仍有 6:1 以上对比度。可在颜色主题中与 **Forge Daylight** 切换对比。
+
+### 1.8.8 · Forge Daylight
+
+![Forge Daylight 浅色工作台配色](previewIcon/forge-daylight-1.8.8.svg)
+
+编辑区保持纯白；侧栏、标签栏、标题栏与当前行使用带极淡冷调的石板灰阶，逐层降低明度区分区域，不再是生硬的纯灰块。悬浮卡片与输入框为白底细边加柔和阴影，主按钮与徽标改用强调蓝。关键字红、函数紫、字符串绿、类型和布尔值蓝，Python 普通变量使用近黑。此图为配色示意，实际类型和函数识别由语言服务与语法规则共同决定。
+
+### 1.8.0 · Agent 与后端图标
+
+![TS / JS 圆角、AI Agent、Python 后端和 Compose 文件图标](previewIcon/agent-backend-1.8.png)
+
+[查看 SVG](previewIcon/agent-backend-1.8.svg)。TS / JS 只调整色块外轮廓的圆角，字形、配色和尺寸沿用原版。`app` 使用应用窗口，`src` 使用代码符号；service、router、repos 分别使用实心机架、分流箭头和数据库。Python model / schema 改用实心图形，`compose.yaml` 等使用 Docker 鲸鱼标志。
+
+新增 AI Agent 图标：`AGENTS.md`、`CLAUDE.md`、`.agents`、`.codex`、`SKILL.md`、`skills`、`*.prompt.md`、`prompts`、`mcp.json`、`mcp`、`langgraph.json` 等。造型参考 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) 的小尺寸语义图标，Agent 和后端 SVG 为本项目绘制。
 
 ### Python 后端与 One Dark Pro 改良配色
 
@@ -44,7 +84,7 @@
 | 后端目录 | repositories、routers、tasks、alembic、core / domain、CRUD、依赖注入、`.venv`、`__pycache__` 与工具缓存 |
 | 制造业 ERP | 采购、销售、库存、仓库、生产、BOM、MRP、工单、工艺、质检、设备、维护、供应商、财务、物流、追溯等中英文名称 |
 
-当前生成：**295 个 SVG、994 条扩展名 / 父目录规则、65,446 条精确文件名规则、679 个目录别名**。大量名称由有限的职责模板组合生成，不代表人工设计了同等数量的独立图标。
+当前生成：**317 个 SVG、1,005 条扩展名 / 父目录规则、65,477 条精确文件名规则、702 个目录别名**。大量名称由有限的职责模板组合生成，不代表人工设计了同等数量的独立图标。
 
 文件图标保持 24 × 24 画布、等比缩放和安全留白。文件夹继续采用 Layered 结构；语言标志的长宽比保持原样，不强行拉伸成方形。
 
@@ -66,7 +106,7 @@ python3 scripts/package.py
 最后一条命令会输出 VSIX 的实际位置。安装包生成在项目目录的上一级：
 
 ```sh
-code --install-extension ../forge-frontend-erp-icons-1.7.1.vsix --force
+code --install-extension ../forge-frontend-erp-icons-1.11.0.vsix --force
 ```
 
 也可以在 VS Code 命令面板执行 **Extensions: Install from VSIX… / 扩展：从 VSIX 安装…**。若没有 `code` 命令，可先执行 **Shell Command: Install 'code' command in PATH**。
@@ -75,8 +115,8 @@ code --install-extension ../forge-frontend-erp-icons-1.7.1.vsix --force
 
 ### 图标与代码配色分别选择
 
-1. 执行 **Preferences: File Icon Theme / 首选项：文件图标主题**，选择 **Forge Icons · Blue Folders** 或 **Forge Icons · Yellow Folders**。
-2. 执行 **Preferences: Color Theme / 首选项：颜色主题**，选择 **Forge One Dark Refined**。
+1. 执行 **Preferences: File Icon Theme / 首选项：文件图标主题**，选择 **Forge Icons · Normal**、**Forge Icons · Blue Folders** 或 **Forge Icons · Yellow Folders**。
+2. 执行 **Preferences: Color Theme / 首选项：颜色主题**，选择 **Forge Daylight**、**Forge Daylight · Claude**（浅色）或 **Forge One Dark Refined**（深色）。
 3. 安装更新后若菜单或资源仍未刷新，执行 **Developer: Reload Window / 开发人员：重新加载窗口**。
 
 ```json
@@ -215,6 +255,34 @@ Forge Icons 是独立第三方社区项目。除另有明确、可核实的书�
 
 ## 更新记录
 
+- **1.11.0**：Normal 重绘 JSON、YAML、TOML、dotenv、XML、INI、Schema、包清单、锁文件、TS / JS 配置和 Python 项目与依赖图标。修复普通 JSON 误用 HarmonyOS 图标的问题。三种文件图标主题共用蓝黄纯色 Python 双蛇。
+
+- **1.10.0**：重绘 Normal 的 17 个 TS 全栈职责图标，区分 Nest 模块、控制器和服务，补充 Next 页面与布局、React Hooks、Vue 组合函数及 Fastify 插件的目录匹配。
+
+- **1.9.2**：Normal 按 React、Vue、Nest、Next 和 Fastify 的项目习惯匹配。以 Nest 为默认解释，`*.module.ts` 显示 Nest 标志，`*.controller.ts` 显示请求入口，`*.plugin.ts` 显示连接图形。支持 `vitest.config.e2e.ts`。
+
+- **1.9.1**：Normal 的 store 使用双状态开关，service 使用齿轮，route 使用分岔箭头，repository 使用数据库图形。
+
+- **1.9.0**：Normal 增加 TS 全栈职责、页面入口、数据层和分环境测试配置的匹配。
+
+- **1.8.12**：恢复 Normal 中原本 Forge 的语言与框架图标，继续使用 Material 配置图标和统一蓝色目录。
+
+- **1.8.11**：Normal 改用 Material Icon Theme 文件与配置图标规则，所有目录继续使用默认蓝色文件夹。
+
+- **1.8.10**：Normal 的所有目录统一使用默认蓝色文件夹，展开状态使用对应的蓝色展开图标。
+
+- **1.8.9**：新增 Normal 图标主题，保留语言和框架 Logo，其余采用 VS Code Minimal 原生文件与目录图标。
+
+- **1.8.8**：Daylight 界面底色改为冷调石板灰阶（侧栏 `#F6F7F9`、标题栏 / 活动栏 `#EEF0F4`、当前行 `#F4F6FA`、边线 `#E2E5EB`），主按钮与徽标改用强调蓝，补齐分区标题、面包屑、阴影等表面字段；语法字色与图标未改动。新增 **Forge Daylight · Claude** 暖色浅色主题。
+- **1.8.7**：Daylight 改为纯白编辑区和中性灰界面，提高语法色的色相区分，修正 Python 调用参数继承函数色的问题。
+
+- **1.8.6**：Daylight 的未使用代码保留全不透明字色，改用细线标记；Python 普通变量用墨黑、类型用深蓝。
+- **1.8.5**：加深 Daylight 的所有主要字色和注释，强化选中与差异高亮上的可读性。
+- **1.8.4**：按参考图重配 Daylight 的语法角色色与近白编辑背景，完善 JS / TS 作用域映射。
+- **1.8.3**：加深 Daylight 正文、注释与语法色，增加低饱和的差异行和词级高亮。
+- **1.8.2**：Daylight 改为暖纸白与中性灰，降低冷蓝面积，保持语法角色区分。
+- **1.8.1**：增加 Forge Daylight 浅色配色；重绘 Agent 图标并提供深浅色适配。
+- **1.8.0**：TS / JS 色块圆角；新增 AI Agent 图标；重绘 app、src 和 Python 后端职责图形；Compose 配置改用 Docker 图标。
 - **1.7.1**：以 One Dark Pro 为基础改良正文、注释、字段、选中状态与提示框，保留上游语言规则；补齐来源和许可。
 - **1.7.0**：增加 Python 后端职责与目录规则，重构 YAML / dotenv 图标。
 - **1.6.0**：透明语言与前端图形；补齐 Python 工具链及深浅背景适配。
