@@ -68,6 +68,7 @@ for variant in ['blue', 'yellow']:
         'review.prompt.md': 'ai-prompt', 'python.instructions.md': 'ai-prompt',
         '.mcp.json': 'ai-mcp', 'mcp_server.py': 'ai-mcp',
         'langgraph.json': 'ai-agent-flow', 'crewai.yaml': 'ai-agent-flow',
+        'Dockerfile': 'docker', 'Containerfile': 'docker', '.dockerignore': 'docker',
         'compose.yaml': 'docker', 'compose.yml': 'docker',
         'docker-compose.yaml': 'docker', 'docker-compose.yml': 'docker',
         'app.js': 'javascript',
@@ -193,21 +194,61 @@ assert 'main' not in package and 'activationEvents' not in package
 assert len(package['contributes']['iconThemes']) == 3
 assert any(t['id'] == 'forge-icons-normal' for t in package['contributes']['iconThemes'])
 
-# Normal retains Material file matching and uses generic blue folders everywhere.
+# Normal uses layered symbols for common directories and a plain blue fallback.
 normal = json.loads((ROOT / 'themes/normal-icon-theme.json').read_text())
 for mapping in (normal, normal['light'], normal['highContrast']):
-    for field in ('folderNames', 'folderNamesExpanded', 'rootFolderNames', 'rootFolderNamesExpanded'):
+    for field in ('rootFolderNames', 'rootFolderNamesExpanded'):
         assert not mapping.get(field), field
     assert mapping['folder'] == mapping['rootFolder'] == 'folder-blue'
     assert mapping['folderExpanded'] == mapping['rootFolderExpanded'] == 'folder-blue-open'
     for field in ('fileExtensions', 'fileNames', 'languageIds'):
         for alias, icon in mapping.get(field, {}).items():
             assert icon in normal['iconDefinitions'], (alias, icon)
+# Closed/open and dark/light variants must resolve to the same role, even
+# when the role also has a file icon. Keep root and unknown folders plain.
+folder_names = normal['folderNames']
+for name, role in {
+    'src': 'source', 'components': 'components', 'app': 'app', 'hooks': 'hooks',
+    'composables': 'hooks', 'modules': 'module', 'services': 'service',
+    'routes': 'routes', 'stores': 'state', 'repos': 'repository',
+    'api': 'api', 'controllers': 'controller', 'tests': 'test', '.github': 'workflow',
+    'node_modules': 'node', '.venv': 'env', '配置': 'config', '组件': 'components',
+}.items():
+    assert folder_names[name] == 'folder-' + role, name
+assert 'unknown-directory' not in folder_names
+for light, mapping in ((False, normal), (True, normal['light'])):
+    assert mapping['folderNames'].keys() == mapping['folderNamesExpanded'].keys() == folder_names.keys()
+    for alias, key in folder_names.items():
+        assert alias == alias.lower() and '*' not in alias, alias
+        for field, suffix in (('folderNames', ''), ('folderNamesExpanded', '-open')):
+            icon = key + suffix + ('-light' if light else '')
+            assert mapping[field][alias] == icon, (field, alias, icon)
+            definition = normal['iconDefinitions'][icon]
+            assert definition['iconPath'] == f'../assets/normal-folders/{icon}.svg', icon
+for key in set(folder_names.values()):
+    for suffix in ('', '-light'):
+        closed, opened = [
+            ET.parse(ROOT / 'assets/normal-folders' / f'{key}{state}{suffix}.svg')
+            for state in ('', '-open')
+        ]
+        assert closed.find(".//*[@data-role='folder-front']").get('d') != opened.find(".//*[@data-role='folder-front']").get('d')
+        assert ET.tostring(closed.find(".//*[@data-role='business-motif']")) == ET.tostring(opened.find(".//*[@data-role='business-motif']"))
+print(f'PASS: Normal has {len(set(folder_names.values()))} folder designs for {len(folder_names)} aliases in four states')
 for icon, definition in normal['iconDefinitions'].items():
     asset = (ROOT / 'themes' / definition['iconPath']).resolve()
     assert asset.is_relative_to(ROOT) and asset.is_file(), icon
     svg = ET.parse(asset).getroot()
     assert not any(n.tag.split('}')[-1] in ('script', 'foreignObject') for n in svg.iter()), icon
+
+# The generic YAML icon must never override Docker Compose on light surfaces.
+for variant in ('blue', 'yellow', 'normal'):
+    data = json.loads((ROOT / 'themes' / f'{variant}-icon-theme.json').read_text())
+    for field in ('fileNames', 'fileExtensions', 'languageIds'):
+        for alias, icon in data[field].items():
+            if icon in ('docker', 'file-docker'):
+                light_icon = data['light'][field][alias]
+                assert data['iconDefinitions'][icon]['iconPath'] == '../icons/file-docker.svg'
+                assert data['iconDefinitions'][light_icon]['iconPath'] == '../icons/file-docker-light.svg'
 
 def resolve_normal(filename):
     directory, _, filename = filename.lower().rpartition('/')
@@ -232,6 +273,7 @@ for filename, expected in {
     'package.json':'normal-package', 'pyproject.toml':'normal-pyproject',
     'config.ini':'normal-settings', 'config.xml':'normal-xml', 'app.lock':'normal-lock',
     'user.schema.json':'normal-schema', 'oh-package.json5':'file-harmony',
+    'Dockerfile.dev':'docker', '.dockerignore':'docker', 'compose.override.yaml':'docker',
     'requirements-dev.txt':'normal-requirements', 'requirements.txt':'normal-requirements', 'compose.yaml':'docker', 'tsconfig.json':'normal-tsconfig',
     'tsconfig.build.json':'normal-tsconfig', 'jsconfig.json':'normal-jsconfig',
     'vite.config.ts':'vite', 'uv.lock':'uv', 'user_service.py':'file-python',
@@ -274,7 +316,7 @@ for filename, original in {
     assert normal['iconDefinitions'][icon] == forge['iconDefinitions']['file-' + original], filename
 assert normal['light']['fileExtensions']['astro'] == 'file-astro-light'
 assert normal['iconDefinitions']['file-astro-light'] == forge['iconDefinitions']['file-astro-light']
-print('PASS: original Forge language/framework assets, Material configs and uniform blue folders')
+print('PASS: original Forge language/framework assets, Material configs and default blue folders')
 
 print(
     f'PASS: {count} file/folder matching checks; '

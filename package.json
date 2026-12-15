@@ -2,7 +2,7 @@
   "name": "forge-frontend-erp-icons",
   "displayName": "Forge Icons · Frontend & ERP",
   "description": "Transparent language file icons and semantic manufacturing ERP folders. Blue, yellow and Material-based Normal variants. 前端与制造业 ERP 图标主题。",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "publisher": "guwei-local",
   "engines": {
     "vscode": "^1.80.0"

@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 paths = list((ROOT / 'icons').glob('*.svg'))
-for folder in ('assets/normal', 'assets/normal-light'):
+for folder in ('assets/normal', 'assets/normal-light', 'assets/normal-folders'):
     paths.extend((ROOT / folder).glob('*.svg'))
 
 for p in paths:

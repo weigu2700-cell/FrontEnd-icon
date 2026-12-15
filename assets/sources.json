@@ -213,9 +213,12 @@
     },
     {
       "file": "logos/docker.svg",
-      "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg",
-      "terms": "Devicon SVG export; MIT (LICENSE-devicon.txt). Docker mark remains subject to its owner’s brand terms. File-type identification only.",
-      "sha256": "3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1"
+      "source": "https://www.docker.com/app/uploads/brand/logo/docker-mark-zero.svg",
+      "terms": "Docker, Inc. brand symbol, used for file identification. https://www.docker.com/company/newsroom/media-resources/",
+      "sha256": "69699e5200f734df772f1f3661f4be5a8c09a55260ffb5d106c84b1f8dd2fd15",
+      "lightSource": "https://www.docker.com/app/uploads/brand/logo/docker-mark-ether.svg",
+      "lightSha256": "1dc3f65bc4255375fc6c2c6fc7ab6159eb7083b372ff5925d63e0ce28676c7d5",
+      "checked": "2026-12-14"
     }
   ]
 }

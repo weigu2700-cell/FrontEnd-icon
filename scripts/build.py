@@ -10,6 +10,7 @@ import zipfile
 import colorsys
 
 from folder_design import render_folder
+from normal_folders import FOLDERS as NORMAL_FOLDERS, configure as configure_normal_folders
 from language_logos import LOGOS, artwork
 from flat_icons import render as render_flat
 from python_backend import configure as configure_python, associations as python_associations, ROLES as PYTHON_ROLES
@@ -638,6 +639,7 @@ for name, color in [('blue', '#70A8D8'), ('yellow', '#D9B76E')]:
 
 # Contrast variants retain the same geometry and transparent canvas.
 for name, swaps in {'ai-agent': {'#A387EF':'#684CBF'},
+                    'docker': {'#fffdfa':'#101010'},
                     'astro': {'#F4F5FA':'#000014','#DCE3F0':'#150426'},
                     'ruff': {'#D7FF64':'#526A00'},
                     'pnpm': {'#A4ACB8':'#4E4E4E'},
@@ -706,7 +708,7 @@ for name, _, _, aliases in FOLDERS:
     assign(base['folderNamesExpanded'], aliases, 'folder-' + name + '-open')
 
 # Native light overrides cover every exact name and extension, including configs.
-light_names = {'file-'+n for n in ['astro','ruff','pnpm','nuxt','ai-agent']}
+light_names = {'file-'+n for n in ['astro','ruff','pnpm','nuxt','ai-agent','docker']}
 base['light'] = {field: {alias: icon+'-light' for alias,icon in base[field].items()
                         if icon in light_names}
                  for field in ['fileNames','fileExtensions','languageIds']}
@@ -739,6 +741,13 @@ for mapping in (normal, normal['light'], normal['highContrast']):
 normal['iconDefinitions'].update({
     icon: definitions[icon] for icon in ('folder-blue', 'folder-blue-open')
 })
+# Keep Material's full set of Docker aliases, including Compose overrides.
+normal['iconDefinitions']['docker'] = definitions['file-docker']
+normal['iconDefinitions']['docker-light'] = definitions['file-docker-light']
+for field in ('fileNames', 'fileExtensions', 'languageIds'):
+    for alias, icon in normal[field].items():
+        if icon == 'docker':
+            normal['light'][field][alias] = 'docker-light'
 # Keep Forge's language/framework artwork over Material's config coverage.
 forge_logos = set((
     'typescript javascript declaration react react-ts vue vue-index html css scss '
@@ -908,6 +917,7 @@ for field in ('fileNames', 'fileExtensions'):
     for alias, icon in normal[field].items():
         if icon.startswith('normal-') and icon[7:] in light_palette:
             normal['light'][field][alias] = icon + '-light'
+configure_normal_folders(ROOT, normal)
 normal['hidesExplorerArrows'] = False
 (THEMES / 'normal-icon-theme.json').write_text(
     json.dumps(normal, ensure_ascii=False, indent=2) + '\n'
@@ -920,7 +930,7 @@ package = {
         'Transparent language file icons and semantic manufacturing ERP folders. '
         'Blue, yellow and Material-based Normal variants. 前端与制造业 ERP 图标主题。'
     ),
-    'version': '1.11.0',
+    'version': '1.12.0',
     'publisher': 'guwei-local',
     'engines': {'vscode': '^1.80.0'},
     'categories': ['Themes'],
@@ -967,14 +977,34 @@ generate_light_theme(ROOT, dark_theme, CLAUDE, CLAUDE_NAME, CLAUDE_FILE)
 
 sections = []
 
+def normal_folder_sample(key):
+    folder = ROOT / 'assets/normal-folders'
+    dark = (folder / (key + '.svg')).read_text()
+    light = (folder / (key + '-light.svg')).read_text()
+    return f'<span class="dark-art">{dark}</span><span class="light-art">{light}</span>'
+
+
+cards = []
+for name, (_, aliases, _) in NORMAL_FOLDERS.items():
+    key = 'folder-' + name
+    cards.append(
+        f'<article data-search="{html.escape(name + " " + aliases)}">'
+        f'<div class="art">{normal_folder_sample(key)}</div>'
+        f'<div><b>{html.escape(aliases.split()[0])}</b><p>{html.escape(aliases)}</p></div>'
+        f'<div class="native">{normal_folder_sample(key + "-open")}</div></article>'
+    )
+sections.append('<h2>常用目录 · NORMAL · 收起 / 展开</h2><section>' + ''.join(cards) + '</section>')
+
 for title, rows, prefix in [
     ('前端与工具链 · FILES', FILES, 'file-'),
-    ('业务与制造业 · FOLDERS', FOLDERS, 'folder-'),
 ]:
     cards = []
     for row in rows:
         name = row[0]
         artwork = (ICONS / (prefix + name + '.svg')).read_text()
+        if prefix + name in light_names:
+            light_art = (ICONS / (prefix + name + '-light.svg')).read_text()
+            artwork = f'<span class="dark-art">{artwork}</span><span class="light-art">{light_art}</span>'
         aliases = ' '.join(row[3:])
         cards.append(
             f'<article data-search="{html.escape(name + " " + aliases)}">'
@@ -1022,6 +1052,7 @@ catalog = (
     'gap:1px;background:var(--line);border:1px solid var(--line)}'
     'article{display:flex;gap:14px;align-items:center;background:var(--bg);'
     'padding:16px;min-width:0}'
+    'body.light .dark-art,body:not(.light) .light-art{display:none}'
     '.art svg{width:32px;height:32px}'
     '.native{margin-left:auto;flex-shrink:0}'
     '.native svg{width:16px;height:16px}'
@@ -1043,7 +1074,7 @@ catalog = (
     '<button id="mode">切换浅色 / 深色</button>'
     '</header>'
     '<div class="variants">' + folder_samples + '</div>'
-    '<input id="search" placeholder="搜索图标、扩展名或业务目录，例如：采购 / tsx / work-order">'
+    '<input id="search" placeholder="搜索图标、扩展名或目录，例如：components / tsx / routes">'
     + ''.join(sections)
     + '<footer>文件名和目录名使用 VS Code 原生精确匹配，不支持通配符。'
     '打开源码 scripts/build.py 可扩充名称。图标均为独立 SVG 矢量路径。</footer>'

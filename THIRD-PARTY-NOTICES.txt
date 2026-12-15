@@ -98,12 +98,16 @@ changes: brighter text/comments/field red, selected states, consistent popup
 backgrounds, and explicit Python semantic role colors. Replaces the original
 Focus scheme described in the historical 1.7.0 note above.
 
-1.8.0: Docker file icon uses Devicon's docker-original.svg under the existing
-Devicon MIT notice, uniformly fitted without color changes. The Docker mark
-remains with its owner. TS and JS source-file tile corners were rounded; the
+1.11.1: Docker's symbol is a trademark of Docker, Inc. The official Zero and
+Ether variants share one path and are scaled uniformly to fit VS Code's file
+icons. This replaces the Devicon Docker asset used in 1.8.0.
+https://www.docker.com/company/newsroom/media-resources/
+See assets/sources.json for the Docker sources and checksums.
+
+1.8.0: TS and JS source-file tile corners were rounded; the
 letter paths and colors were retained. Original Forge Agent and backend motifs
 reference the general visual vocabulary of Material Icon Theme without copying
-its SVG paths. See assets/sources.json for the exact Docker source and checksum.
+its SVG paths.
 
 Material Icon Theme 5.40.0
 https://github.com/material-extensions/vscode-material-icon-theme

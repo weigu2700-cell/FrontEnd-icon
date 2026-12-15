@@ -189,6 +189,9 @@
     "file-django": {
       "iconPath": "../icons/file-django.svg"
     },
+    "file-docker-light": {
+      "iconPath": "../icons/file-docker-light.svg"
+    },
     "file-docker": {
       "iconPath": "../icons/file-docker.svg"
     },
@@ -68907,6 +68910,13 @@
       ".nuxtrc": "file-nuxt-light",
       "astro.config.mjs": "file-astro-light",
       "astro.config.ts": "file-astro-light",
+      "dockerfile": "file-docker-light",
+      "containerfile": "file-docker-light",
+      ".dockerignore": "file-docker-light",
+      "docker-compose.yml": "file-docker-light",
+      "docker-compose.yaml": "file-docker-light",
+      "compose.yaml": "file-docker-light",
+      "compose.yml": "file-docker-light",
       "ruff.toml": "file-ruff-light",
       ".ruff.toml": "file-ruff-light",
       "agents.md": "file-ai-agent-light",
@@ -68925,13 +68935,15 @@
     },
     "fileExtensions": {
       "astro": "file-astro-light",
+      "dockerfile": "file-docker-light",
       "agent.md": "file-ai-agent-light",
       "agent.json": "file-ai-agent-light",
       "agent.yaml": "file-ai-agent-light",
       "agent.yml": "file-ai-agent-light"
     },
     "languageIds": {
-      "astro": "file-astro-light"
+      "astro": "file-astro-light",
+      "dockerfile": "file-docker-light"
     }
   },
   "folder": "folder-yellow",

@@ -2,24 +2,36 @@
 
 为 VS Code 提供透明语言图标、Python 后端职责图标、Layered 业务目录，以及基于 One Dark Pro 改良的代码配色。
 
-[![Version](https://img.shields.io/badge/version-1.11.0-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.12.0-blue.svg)](package.json)
 [![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.80.0-007ACC.svg)](https://code.visualstudio.com/)
-[![Icons](https://img.shields.io/badge/icons-317%20SVG-orange.svg)](icons)
+[![Icons](https://img.shields.io/badge/icons-535%20SVG-orange.svg)](#新版预览)
 [![License](https://img.shields.io/badge/license-see%20notices-lightgrey.svg)](THIRD-PARTY-NOTICES.txt)
 
 > **独立第三方项目，非任何技术品牌的官方产品。** 原创代码、第三方图形、商标、字体与衍生配色分别适用各自条件。下载、个人使用或免责声明本身均不构成第三方授权；使用和再分发前请阅读[完整免责声明](#免责声明)、[第三方声明](THIRD-PARTY-NOTICES.txt)与[素材检查记录](ICON-LICENSE-AUDIT.md)。
 
-## Normal · TS 全栈文件图标与蓝色目录
+## Normal · TS 全栈文件与目录图标
 
 在「首选项：文件图标主题」选择 **Forge Icons · Normal**，对应设置为 `"workbench.iconTheme": "forge-icons-normal"`。
 
-Normal 保留原本 Forge 的语言与框架图标，包括 TS / JS、Vue / index.vue、React、Python、Go、Java、Dart 等。配置文件采用双色实心图形。文件名匹配规则和部分工具图标来自 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) **5.40.0**。所有目录统一使用 Forge 默认蓝色文件夹，保留展开与收起状态。另补充 ArkTS / HarmonyOS 以及常见 `.env.*` 名称。
+Normal 保留原本 Forge 的语言与框架图标，包括 TS / JS、Vue / index.vue、React、Python、Go、Java、Dart 等。配置文件采用双色实心图形。文件名匹配规则和部分工具图标来自 [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) **5.40.0**。常用目录使用分层实心图标，其他目录和项目根目录保留蓝色文件夹。另补充 ArkTS / HarmonyOS 以及常见 `.env.*` 名称。
 
 Normal 提供 17 个 TS 全栈职责图标和 13 个配置图标，其中 19 个配有浅色版。模块使用立方体，控制器使用双向箭头，服务使用闪电。状态管理用环形节点，数据仓库用分层圆柱。Next 的 `app/page.tsx`、SvelteKit 的 `+page.server.ts` 以及 Vitest 分环境配置也有对应图标。普通 TS / JS 文件使用原版 Forge Logo。
 
 本项目随包内置所用的 Material SVG 和静态规则，支持深浅色及高对比度主题。上游扩展的动态自定义设置仅作用于上游主题。来源版本和许可随源码保留在 `assets/material-icon-theme/`。
 
 ## 新版预览
+
+### 1.12.0 · 常用目录
+
+![Normal 深浅色文件树，展示组件、状态、路由、模块和服务目录](previewIcon/forge-folders-1.12.0.png)
+
+Normal 为 296 个目录名称提供 42 种图形，每种都有深浅色和展开、收起版本。目录展开时，右下角的图形位置保持不变。
+
+- `src`、`app`、`components`、`pages`、`hooks`、`composables` 和 `layouts` 用于快速定位源码和界面。
+- `stores` 使用状态环，`repositories` 使用分层圆柱，`routes` 使用分支，`services` 使用闪电。
+- `node_modules`、`.github`、`.vscode`、`.venv`、`__pycache__`、`docs` 和 `tests` 也有独立图形。
+
+目录按名称精确匹配，完整规则见 [normal_folders.py](scripts/normal_folders.py)。Blue Folders 与 Yellow Folders 继续沿用原有业务目录规则。
 
 ### 1.11.0 · 配置文件与扁平 Python 图标
 
@@ -63,12 +75,6 @@ Normal 提供 17 个 TS 全栈职责图标和 13 个配置图标，其中 19 个
 
 [查看 SVG](previewIcon/languages-1.6.svg)。大图标旁附 16px 实际尺寸示意。语言 Logo 采用透明底；TS / JS 等标志本身的色块保留，不再额外套圆角底板。
 
-### 文件夹与制造业业务图标
-
-![前端、跨端及制造业 ERP 的 Layered 文件夹图标预览](previewIcon/forge-icons-preview.png)
-
-上图保留早期目录设计示例，部分语言图标以本页新版预览为准。所有目录保留文件夹页签及外轮廓，普通目录有蓝色、黄色两套主题。
-
 完整可搜索目录：[下载并打开 preview.html](https://raw.githubusercontent.com/weigu2700-cell/FrontEnd-icon/main/preview.html)。页面内嵌 SVG，可离线查看并切换深浅背景。
 
 ## 覆盖范围
@@ -84,7 +90,7 @@ Normal 提供 17 个 TS 全栈职责图标和 13 个配置图标，其中 19 个
 | 后端目录 | repositories、routers、tasks、alembic、core / domain、CRUD、依赖注入、`.venv`、`__pycache__` 与工具缓存 |
 | 制造业 ERP | 采购、销售、库存、仓库、生产、BOM、MRP、工单、工艺、质检、设备、维护、供应商、财务、物流、追溯等中英文名称 |
 
-当前生成：**317 个 SVG、1,005 条扩展名 / 父目录规则、65,477 条精确文件名规则、702 个目录别名**。大量名称由有限的职责模板组合生成，不代表人工设计了同等数量的独立图标。
+Blue / Yellow 共用 **318 个 SVG、1,005 条扩展名 / 父目录规则、65,477 条精确文件名规则、702 个目录别名**。大量名称由有限的职责模板组合生成，不代表人工设计了同等数量的独立图标。
 
 文件图标保持 24 × 24 画布、等比缩放和安全留白。文件夹继续采用 Layered 结构；语言标志的长宽比保持原样，不强行拉伸成方形。
 
@@ -106,7 +112,7 @@ python3 scripts/package.py
 最后一条命令会输出 VSIX 的实际位置。安装包生成在项目目录的上一级：
 
 ```sh
-code --install-extension ../forge-frontend-erp-icons-1.11.0.vsix --force
+code --install-extension ../forge-frontend-erp-icons-1.12.0.vsix --force
 ```
 
 也可以在 VS Code 命令面板执行 **Extensions: Install from VSIX… / 扩展：从 VSIX 安装…**。若没有 `code` 命令，可先执行 **Shell Command: Install 'code' command in PATH**。
@@ -255,6 +261,8 @@ Forge Icons 是独立第三方社区项目。除另有明确、可核实的书�
 
 ## 更新记录
 
+- **1.12.0** Normal 新增 42 种常用目录图形，覆盖 296 个目录名，支持深浅色与展开、收起状态。
+- **1.11.1** 三套图标主题统一使用 [Docker 新版鲸鱼标志](https://www.docker.com/company/newsroom/media-resources/)。Dockerfile、Compose 和 `.dockerignore` 随深浅背景切换浅色和黑色图标。
 - **1.11.0**：Normal 重绘 JSON、YAML、TOML、dotenv、XML、INI、Schema、包清单、锁文件、TS / JS 配置和 Python 项目与依赖图标。修复普通 JSON 误用 HarmonyOS 图标的问题。三种文件图标主题共用蓝黄纯色 Python 双蛇。
 
 - **1.10.0**：重绘 Normal 的 17 个 TS 全栈职责图标，区分 Nest 模块、控制器和服务，补充 Next 页面与布局、React Hooks、Vue 组合函数及 Fastify 插件的目录匹配。

@@ -490,7 +490,7 @@
       "iconPath": "../assets/material-icon-theme/icons/dll.svg"
     },
     "docker": {
-      "iconPath": "../assets/material-icon-theme/icons/docker.svg"
+      "iconPath": "../icons/file-docker.svg"
     },
     "doctex": {
       "iconPath": "../assets/material-icon-theme/icons/doctex.clone.svg"
@@ -1944,6 +1944,9 @@
     "folder-blue-open": {
       "iconPath": "../icons/folder-blue-open.svg"
     },
+    "docker-light": {
+      "iconPath": "../icons/file-docker-light.svg"
+    },
     "file-typescript": {
       "iconPath": "../icons/file-typescript.svg"
     },
@@ -2204,6 +2207,510 @@
     },
     "normal-filter-light": {
       "iconPath": "../assets/normal-light/filter.svg"
+    },
+    "folder-source": {
+      "iconPath": "../assets/normal-folders/folder-source.svg"
+    },
+    "folder-source-open": {
+      "iconPath": "../assets/normal-folders/folder-source-open.svg"
+    },
+    "folder-source-light": {
+      "iconPath": "../assets/normal-folders/folder-source-light.svg"
+    },
+    "folder-source-open-light": {
+      "iconPath": "../assets/normal-folders/folder-source-open-light.svg"
+    },
+    "folder-app": {
+      "iconPath": "../assets/normal-folders/folder-app.svg"
+    },
+    "folder-app-open": {
+      "iconPath": "../assets/normal-folders/folder-app-open.svg"
+    },
+    "folder-app-light": {
+      "iconPath": "../assets/normal-folders/folder-app-light.svg"
+    },
+    "folder-app-open-light": {
+      "iconPath": "../assets/normal-folders/folder-app-open-light.svg"
+    },
+    "folder-components": {
+      "iconPath": "../assets/normal-folders/folder-components.svg"
+    },
+    "folder-components-open": {
+      "iconPath": "../assets/normal-folders/folder-components-open.svg"
+    },
+    "folder-components-light": {
+      "iconPath": "../assets/normal-folders/folder-components-light.svg"
+    },
+    "folder-components-open-light": {
+      "iconPath": "../assets/normal-folders/folder-components-open-light.svg"
+    },
+    "folder-pages": {
+      "iconPath": "../assets/normal-folders/folder-pages.svg"
+    },
+    "folder-pages-open": {
+      "iconPath": "../assets/normal-folders/folder-pages-open.svg"
+    },
+    "folder-pages-light": {
+      "iconPath": "../assets/normal-folders/folder-pages-light.svg"
+    },
+    "folder-pages-open-light": {
+      "iconPath": "../assets/normal-folders/folder-pages-open-light.svg"
+    },
+    "folder-layout": {
+      "iconPath": "../assets/normal-folders/folder-layout.svg"
+    },
+    "folder-layout-open": {
+      "iconPath": "../assets/normal-folders/folder-layout-open.svg"
+    },
+    "folder-layout-light": {
+      "iconPath": "../assets/normal-folders/folder-layout-light.svg"
+    },
+    "folder-layout-open-light": {
+      "iconPath": "../assets/normal-folders/folder-layout-open-light.svg"
+    },
+    "folder-hooks": {
+      "iconPath": "../assets/normal-folders/folder-hooks.svg"
+    },
+    "folder-hooks-open": {
+      "iconPath": "../assets/normal-folders/folder-hooks-open.svg"
+    },
+    "folder-hooks-light": {
+      "iconPath": "../assets/normal-folders/folder-hooks-light.svg"
+    },
+    "folder-hooks-open-light": {
+      "iconPath": "../assets/normal-folders/folder-hooks-open-light.svg"
+    },
+    "folder-state": {
+      "iconPath": "../assets/normal-folders/folder-state.svg"
+    },
+    "folder-state-open": {
+      "iconPath": "../assets/normal-folders/folder-state-open.svg"
+    },
+    "folder-state-light": {
+      "iconPath": "../assets/normal-folders/folder-state-light.svg"
+    },
+    "folder-state-open-light": {
+      "iconPath": "../assets/normal-folders/folder-state-open-light.svg"
+    },
+    "folder-routes": {
+      "iconPath": "../assets/normal-folders/folder-routes.svg"
+    },
+    "folder-routes-open": {
+      "iconPath": "../assets/normal-folders/folder-routes-open.svg"
+    },
+    "folder-routes-light": {
+      "iconPath": "../assets/normal-folders/folder-routes-light.svg"
+    },
+    "folder-routes-open-light": {
+      "iconPath": "../assets/normal-folders/folder-routes-open-light.svg"
+    },
+    "folder-api": {
+      "iconPath": "../assets/normal-folders/folder-api.svg"
+    },
+    "folder-api-open": {
+      "iconPath": "../assets/normal-folders/folder-api-open.svg"
+    },
+    "folder-api-light": {
+      "iconPath": "../assets/normal-folders/folder-api-light.svg"
+    },
+    "folder-api-open-light": {
+      "iconPath": "../assets/normal-folders/folder-api-open-light.svg"
+    },
+    "folder-service": {
+      "iconPath": "../assets/normal-folders/folder-service.svg"
+    },
+    "folder-service-open": {
+      "iconPath": "../assets/normal-folders/folder-service-open.svg"
+    },
+    "folder-service-light": {
+      "iconPath": "../assets/normal-folders/folder-service-light.svg"
+    },
+    "folder-service-open-light": {
+      "iconPath": "../assets/normal-folders/folder-service-open-light.svg"
+    },
+    "folder-controller": {
+      "iconPath": "../assets/normal-folders/folder-controller.svg"
+    },
+    "folder-controller-open": {
+      "iconPath": "../assets/normal-folders/folder-controller-open.svg"
+    },
+    "folder-controller-light": {
+      "iconPath": "../assets/normal-folders/folder-controller-light.svg"
+    },
+    "folder-controller-open-light": {
+      "iconPath": "../assets/normal-folders/folder-controller-open-light.svg"
+    },
+    "folder-module": {
+      "iconPath": "../assets/normal-folders/folder-module.svg"
+    },
+    "folder-module-open": {
+      "iconPath": "../assets/normal-folders/folder-module-open.svg"
+    },
+    "folder-module-light": {
+      "iconPath": "../assets/normal-folders/folder-module-light.svg"
+    },
+    "folder-module-open-light": {
+      "iconPath": "../assets/normal-folders/folder-module-open-light.svg"
+    },
+    "folder-repository": {
+      "iconPath": "../assets/normal-folders/folder-repository.svg"
+    },
+    "folder-repository-open": {
+      "iconPath": "../assets/normal-folders/folder-repository-open.svg"
+    },
+    "folder-repository-light": {
+      "iconPath": "../assets/normal-folders/folder-repository-light.svg"
+    },
+    "folder-repository-open-light": {
+      "iconPath": "../assets/normal-folders/folder-repository-open-light.svg"
+    },
+    "folder-types": {
+      "iconPath": "../assets/normal-folders/folder-types.svg"
+    },
+    "folder-types-open": {
+      "iconPath": "../assets/normal-folders/folder-types-open.svg"
+    },
+    "folder-types-light": {
+      "iconPath": "../assets/normal-folders/folder-types-light.svg"
+    },
+    "folder-types-open-light": {
+      "iconPath": "../assets/normal-folders/folder-types-open-light.svg"
+    },
+    "folder-dto": {
+      "iconPath": "../assets/normal-folders/folder-dto.svg"
+    },
+    "folder-dto-open": {
+      "iconPath": "../assets/normal-folders/folder-dto-open.svg"
+    },
+    "folder-dto-light": {
+      "iconPath": "../assets/normal-folders/folder-dto-light.svg"
+    },
+    "folder-dto-open-light": {
+      "iconPath": "../assets/normal-folders/folder-dto-open-light.svg"
+    },
+    "folder-plugin": {
+      "iconPath": "../assets/normal-folders/folder-plugin.svg"
+    },
+    "folder-plugin-open": {
+      "iconPath": "../assets/normal-folders/folder-plugin-open.svg"
+    },
+    "folder-plugin-light": {
+      "iconPath": "../assets/normal-folders/folder-plugin-light.svg"
+    },
+    "folder-plugin-open-light": {
+      "iconPath": "../assets/normal-folders/folder-plugin-open-light.svg"
+    },
+    "folder-auth": {
+      "iconPath": "../assets/normal-folders/folder-auth.svg"
+    },
+    "folder-auth-open": {
+      "iconPath": "../assets/normal-folders/folder-auth-open.svg"
+    },
+    "folder-auth-light": {
+      "iconPath": "../assets/normal-folders/folder-auth-light.svg"
+    },
+    "folder-auth-open-light": {
+      "iconPath": "../assets/normal-folders/folder-auth-open-light.svg"
+    },
+    "folder-config": {
+      "iconPath": "../assets/normal-folders/folder-config.svg"
+    },
+    "folder-config-open": {
+      "iconPath": "../assets/normal-folders/folder-config-open.svg"
+    },
+    "folder-config-light": {
+      "iconPath": "../assets/normal-folders/folder-config-light.svg"
+    },
+    "folder-config-open-light": {
+      "iconPath": "../assets/normal-folders/folder-config-open-light.svg"
+    },
+    "folder-utils": {
+      "iconPath": "../assets/normal-folders/folder-utils.svg"
+    },
+    "folder-utils-open": {
+      "iconPath": "../assets/normal-folders/folder-utils-open.svg"
+    },
+    "folder-utils-light": {
+      "iconPath": "../assets/normal-folders/folder-utils-light.svg"
+    },
+    "folder-utils-open-light": {
+      "iconPath": "../assets/normal-folders/folder-utils-open-light.svg"
+    },
+    "folder-shared": {
+      "iconPath": "../assets/normal-folders/folder-shared.svg"
+    },
+    "folder-shared-open": {
+      "iconPath": "../assets/normal-folders/folder-shared-open.svg"
+    },
+    "folder-shared-light": {
+      "iconPath": "../assets/normal-folders/folder-shared-light.svg"
+    },
+    "folder-shared-open-light": {
+      "iconPath": "../assets/normal-folders/folder-shared-open-light.svg"
+    },
+    "folder-assets": {
+      "iconPath": "../assets/normal-folders/folder-assets.svg"
+    },
+    "folder-assets-open": {
+      "iconPath": "../assets/normal-folders/folder-assets-open.svg"
+    },
+    "folder-assets-light": {
+      "iconPath": "../assets/normal-folders/folder-assets-light.svg"
+    },
+    "folder-assets-open-light": {
+      "iconPath": "../assets/normal-folders/folder-assets-open-light.svg"
+    },
+    "folder-styles": {
+      "iconPath": "../assets/normal-folders/folder-styles.svg"
+    },
+    "folder-styles-open": {
+      "iconPath": "../assets/normal-folders/folder-styles-open.svg"
+    },
+    "folder-styles-light": {
+      "iconPath": "../assets/normal-folders/folder-styles-light.svg"
+    },
+    "folder-styles-open-light": {
+      "iconPath": "../assets/normal-folders/folder-styles-open-light.svg"
+    },
+    "folder-public": {
+      "iconPath": "../assets/normal-folders/folder-public.svg"
+    },
+    "folder-public-open": {
+      "iconPath": "../assets/normal-folders/folder-public-open.svg"
+    },
+    "folder-public-light": {
+      "iconPath": "../assets/normal-folders/folder-public-light.svg"
+    },
+    "folder-public-open-light": {
+      "iconPath": "../assets/normal-folders/folder-public-open-light.svg"
+    },
+    "folder-icons": {
+      "iconPath": "../assets/normal-folders/folder-icons.svg"
+    },
+    "folder-icons-open": {
+      "iconPath": "../assets/normal-folders/folder-icons-open.svg"
+    },
+    "folder-icons-light": {
+      "iconPath": "../assets/normal-folders/folder-icons-light.svg"
+    },
+    "folder-icons-open-light": {
+      "iconPath": "../assets/normal-folders/folder-icons-open-light.svg"
+    },
+    "folder-fonts": {
+      "iconPath": "../assets/normal-folders/folder-fonts.svg"
+    },
+    "folder-fonts-open": {
+      "iconPath": "../assets/normal-folders/folder-fonts-open.svg"
+    },
+    "folder-fonts-light": {
+      "iconPath": "../assets/normal-folders/folder-fonts-light.svg"
+    },
+    "folder-fonts-open-light": {
+      "iconPath": "../assets/normal-folders/folder-fonts-open-light.svg"
+    },
+    "folder-test": {
+      "iconPath": "../assets/normal-folders/folder-test.svg"
+    },
+    "folder-test-open": {
+      "iconPath": "../assets/normal-folders/folder-test-open.svg"
+    },
+    "folder-test-light": {
+      "iconPath": "../assets/normal-folders/folder-test-light.svg"
+    },
+    "folder-test-open-light": {
+      "iconPath": "../assets/normal-folders/folder-test-open-light.svg"
+    },
+    "folder-docs": {
+      "iconPath": "../assets/normal-folders/folder-docs.svg"
+    },
+    "folder-docs-open": {
+      "iconPath": "../assets/normal-folders/folder-docs-open.svg"
+    },
+    "folder-docs-light": {
+      "iconPath": "../assets/normal-folders/folder-docs-light.svg"
+    },
+    "folder-docs-open-light": {
+      "iconPath": "../assets/normal-folders/folder-docs-open-light.svg"
+    },
+    "folder-scripts": {
+      "iconPath": "../assets/normal-folders/folder-scripts.svg"
+    },
+    "folder-scripts-open": {
+      "iconPath": "../assets/normal-folders/folder-scripts-open.svg"
+    },
+    "folder-scripts-light": {
+      "iconPath": "../assets/normal-folders/folder-scripts-light.svg"
+    },
+    "folder-scripts-open-light": {
+      "iconPath": "../assets/normal-folders/folder-scripts-open-light.svg"
+    },
+    "folder-packages": {
+      "iconPath": "../assets/normal-folders/folder-packages.svg"
+    },
+    "folder-packages-open": {
+      "iconPath": "../assets/normal-folders/folder-packages-open.svg"
+    },
+    "folder-packages-light": {
+      "iconPath": "../assets/normal-folders/folder-packages-light.svg"
+    },
+    "folder-packages-open-light": {
+      "iconPath": "../assets/normal-folders/folder-packages-open-light.svg"
+    },
+    "folder-node": {
+      "iconPath": "../assets/normal-folders/folder-node.svg"
+    },
+    "folder-node-open": {
+      "iconPath": "../assets/normal-folders/folder-node-open.svg"
+    },
+    "folder-node-light": {
+      "iconPath": "../assets/normal-folders/folder-node-light.svg"
+    },
+    "folder-node-open-light": {
+      "iconPath": "../assets/normal-folders/folder-node-open-light.svg"
+    },
+    "folder-build": {
+      "iconPath": "../assets/normal-folders/folder-build.svg"
+    },
+    "folder-build-open": {
+      "iconPath": "../assets/normal-folders/folder-build-open.svg"
+    },
+    "folder-build-light": {
+      "iconPath": "../assets/normal-folders/folder-build-light.svg"
+    },
+    "folder-build-open-light": {
+      "iconPath": "../assets/normal-folders/folder-build-open-light.svg"
+    },
+    "folder-git": {
+      "iconPath": "../assets/normal-folders/folder-git.svg"
+    },
+    "folder-git-open": {
+      "iconPath": "../assets/normal-folders/folder-git-open.svg"
+    },
+    "folder-git-light": {
+      "iconPath": "../assets/normal-folders/folder-git-light.svg"
+    },
+    "folder-git-open-light": {
+      "iconPath": "../assets/normal-folders/folder-git-open-light.svg"
+    },
+    "folder-editor": {
+      "iconPath": "../assets/normal-folders/folder-editor.svg"
+    },
+    "folder-editor-open": {
+      "iconPath": "../assets/normal-folders/folder-editor-open.svg"
+    },
+    "folder-editor-light": {
+      "iconPath": "../assets/normal-folders/folder-editor-light.svg"
+    },
+    "folder-editor-open-light": {
+      "iconPath": "../assets/normal-folders/folder-editor-open-light.svg"
+    },
+    "folder-workflow": {
+      "iconPath": "../assets/normal-folders/folder-workflow.svg"
+    },
+    "folder-workflow-open": {
+      "iconPath": "../assets/normal-folders/folder-workflow-open.svg"
+    },
+    "folder-workflow-light": {
+      "iconPath": "../assets/normal-folders/folder-workflow-light.svg"
+    },
+    "folder-workflow-open-light": {
+      "iconPath": "../assets/normal-folders/folder-workflow-open-light.svg"
+    },
+    "folder-server": {
+      "iconPath": "../assets/normal-folders/folder-server.svg"
+    },
+    "folder-server-open": {
+      "iconPath": "../assets/normal-folders/folder-server-open.svg"
+    },
+    "folder-server-light": {
+      "iconPath": "../assets/normal-folders/folder-server-light.svg"
+    },
+    "folder-server-open-light": {
+      "iconPath": "../assets/normal-folders/folder-server-open-light.svg"
+    },
+    "folder-i18n": {
+      "iconPath": "../assets/normal-folders/folder-i18n.svg"
+    },
+    "folder-i18n-open": {
+      "iconPath": "../assets/normal-folders/folder-i18n-open.svg"
+    },
+    "folder-i18n-light": {
+      "iconPath": "../assets/normal-folders/folder-i18n-light.svg"
+    },
+    "folder-i18n-open-light": {
+      "iconPath": "../assets/normal-folders/folder-i18n-open-light.svg"
+    },
+    "folder-constant": {
+      "iconPath": "../assets/normal-folders/folder-constant.svg"
+    },
+    "folder-constant-open": {
+      "iconPath": "../assets/normal-folders/folder-constant-open.svg"
+    },
+    "folder-constant-light": {
+      "iconPath": "../assets/normal-folders/folder-constant-light.svg"
+    },
+    "folder-constant-open-light": {
+      "iconPath": "../assets/normal-folders/folder-constant-open-light.svg"
+    },
+    "folder-migration": {
+      "iconPath": "../assets/normal-folders/folder-migration.svg"
+    },
+    "folder-migration-open": {
+      "iconPath": "../assets/normal-folders/folder-migration-open.svg"
+    },
+    "folder-migration-light": {
+      "iconPath": "../assets/normal-folders/folder-migration-light.svg"
+    },
+    "folder-migration-open-light": {
+      "iconPath": "../assets/normal-folders/folder-migration-open-light.svg"
+    },
+    "folder-cache": {
+      "iconPath": "../assets/normal-folders/folder-cache.svg"
+    },
+    "folder-cache-open": {
+      "iconPath": "../assets/normal-folders/folder-cache-open.svg"
+    },
+    "folder-cache-light": {
+      "iconPath": "../assets/normal-folders/folder-cache-light.svg"
+    },
+    "folder-cache-open-light": {
+      "iconPath": "../assets/normal-folders/folder-cache-open-light.svg"
+    },
+    "folder-env": {
+      "iconPath": "../assets/normal-folders/folder-env.svg"
+    },
+    "folder-env-open": {
+      "iconPath": "../assets/normal-folders/folder-env-open.svg"
+    },
+    "folder-env-light": {
+      "iconPath": "../assets/normal-folders/folder-env-light.svg"
+    },
+    "folder-env-open-light": {
+      "iconPath": "../assets/normal-folders/folder-env-open-light.svg"
+    },
+    "folder-logs": {
+      "iconPath": "../assets/normal-folders/folder-logs.svg"
+    },
+    "folder-logs-open": {
+      "iconPath": "../assets/normal-folders/folder-logs-open.svg"
+    },
+    "folder-logs-light": {
+      "iconPath": "../assets/normal-folders/folder-logs-light.svg"
+    },
+    "folder-logs-open-light": {
+      "iconPath": "../assets/normal-folders/folder-logs-open-light.svg"
+    },
+    "folder-agent": {
+      "iconPath": "../assets/normal-folders/folder-agent.svg"
+    },
+    "folder-agent-open": {
+      "iconPath": "../assets/normal-folders/folder-agent-open.svg"
+    },
+    "folder-agent-light": {
+      "iconPath": "../assets/normal-folders/folder-agent-light.svg"
+    },
+    "folder-agent-open-light": {
+      "iconPath": "../assets/normal-folders/folder-agent-open-light.svg"
     }
   },
   "fileExtensions": {
@@ -6403,6 +6910,14 @@
       "tldr": "tldraw_light",
       "verse": "verse_light",
       "zeabur": "zeabur_light",
+      "dockerignore": "docker-light",
+      "dockerfile": "docker-light",
+      "docker-compose.yml": "docker-light",
+      "docker-compose.yaml": "docker-light",
+      "containerignore": "docker-light",
+      "containerfile": "docker-light",
+      "compose.yaml": "docker-light",
+      "compose.yml": "docker-light",
       "astro": "file-astro-light",
       "json": "normal-json-light",
       "jsonc": "normal-json-light",
@@ -6838,6 +7353,101 @@
       "warp.md": "warp_light",
       "eas.json": "expo_light",
       ".easignore": "expo_light",
+      "dockerfile": "docker-light",
+      "dockerfile.prod": "docker-light",
+      "dockerfile.production": "docker-light",
+      "dockerfile.alpha": "docker-light",
+      "dockerfile.beta": "docker-light",
+      "dockerfile.stage": "docker-light",
+      "dockerfile.staging": "docker-light",
+      "dockerfile.dev": "docker-light",
+      "dockerfile.development": "docker-light",
+      "dockerfile.local": "docker-light",
+      "dockerfile.test": "docker-light",
+      "dockerfile.testing": "docker-light",
+      "dockerfile.ci": "docker-light",
+      "dockerfile.web": "docker-light",
+      "dockerfile.windows": "docker-light",
+      "dockerfile.worker": "docker-light",
+      "docker-compose.yml": "docker-light",
+      "docker-compose.override.yml": "docker-light",
+      "docker-compose.prod.yml": "docker-light",
+      "docker-compose.production.yml": "docker-light",
+      "docker-compose.alpha.yml": "docker-light",
+      "docker-compose.beta.yml": "docker-light",
+      "docker-compose.stage.yml": "docker-light",
+      "docker-compose.staging.yml": "docker-light",
+      "docker-compose.dev.yml": "docker-light",
+      "docker-compose.development.yml": "docker-light",
+      "docker-compose.local.yml": "docker-light",
+      "docker-compose.test.yml": "docker-light",
+      "docker-compose.testing.yml": "docker-light",
+      "docker-compose.ci.yml": "docker-light",
+      "docker-compose.web.yml": "docker-light",
+      "docker-compose.worker.yml": "docker-light",
+      "docker-compose.yaml": "docker-light",
+      "docker-compose.override.yaml": "docker-light",
+      "docker-compose.prod.yaml": "docker-light",
+      "docker-compose.production.yaml": "docker-light",
+      "docker-compose.alpha.yaml": "docker-light",
+      "docker-compose.beta.yaml": "docker-light",
+      "docker-compose.stage.yaml": "docker-light",
+      "docker-compose.staging.yaml": "docker-light",
+      "docker-compose.dev.yaml": "docker-light",
+      "docker-compose.development.yaml": "docker-light",
+      "docker-compose.local.yaml": "docker-light",
+      "docker-compose.test.yaml": "docker-light",
+      "docker-compose.testing.yaml": "docker-light",
+      "docker-compose.ci.yaml": "docker-light",
+      "docker-compose.web.yaml": "docker-light",
+      "docker-compose.worker.yaml": "docker-light",
+      "containerfile": "docker-light",
+      "containerfile.prod": "docker-light",
+      "containerfile.production": "docker-light",
+      "containerfile.alpha": "docker-light",
+      "containerfile.beta": "docker-light",
+      "containerfile.stage": "docker-light",
+      "containerfile.staging": "docker-light",
+      "containerfile.dev": "docker-light",
+      "containerfile.development": "docker-light",
+      "containerfile.local": "docker-light",
+      "containerfile.test": "docker-light",
+      "containerfile.testing": "docker-light",
+      "containerfile.ci": "docker-light",
+      "containerfile.web": "docker-light",
+      "containerfile.worker": "docker-light",
+      "compose.yaml": "docker-light",
+      "compose.override.yaml": "docker-light",
+      "compose.prod.yaml": "docker-light",
+      "compose.production.yaml": "docker-light",
+      "compose.alpha.yaml": "docker-light",
+      "compose.beta.yaml": "docker-light",
+      "compose.stage.yaml": "docker-light",
+      "compose.staging.yaml": "docker-light",
+      "compose.dev.yaml": "docker-light",
+      "compose.development.yaml": "docker-light",
+      "compose.local.yaml": "docker-light",
+      "compose.test.yaml": "docker-light",
+      "compose.testing.yaml": "docker-light",
+      "compose.ci.yaml": "docker-light",
+      "compose.web.yaml": "docker-light",
+      "compose.worker.yaml": "docker-light",
+      "compose.yml": "docker-light",
+      "compose.override.yml": "docker-light",
+      "compose.prod.yml": "docker-light",
+      "compose.production.yml": "docker-light",
+      "compose.alpha.yml": "docker-light",
+      "compose.beta.yml": "docker-light",
+      "compose.stage.yml": "docker-light",
+      "compose.staging.yml": "docker-light",
+      "compose.dev.yml": "docker-light",
+      "compose.development.yml": "docker-light",
+      "compose.local.yml": "docker-light",
+      "compose.test.yml": "docker-light",
+      "compose.testing.yml": "docker-light",
+      "compose.ci.yml": "docker-light",
+      "compose.web.yml": "docker-light",
+      "compose.worker.yml": "docker-light",
       "nuxt.config.ts": "file-nuxt-light",
       "nuxt.config.js": "file-nuxt-light",
       ".nuxtrc": "file-nuxt-light",
@@ -7021,12 +7631,611 @@
     "languageIds": {
       "systemd-conf": "systemd_light",
       "systemd-unit-file": "systemd_light",
+      "dockerfile": "docker-light",
+      "dockercompose": "docker-light",
+      "dockerbake": "docker-light",
       "astro": "file-astro-light"
     },
     "folder": "folder-blue",
     "rootFolder": "folder-blue",
     "folderExpanded": "folder-blue-open",
-    "rootFolderExpanded": "folder-blue-open"
+    "rootFolderExpanded": "folder-blue-open",
+    "folderNames": {
+      "src": "folder-source-light",
+      "source": "folder-source-light",
+      "sources": "folder-source-light",
+      "源码": "folder-source-light",
+      "app": "folder-app-light",
+      "apps": "folder-app-light",
+      "application": "folder-app-light",
+      "applications": "folder-app-light",
+      "应用": "folder-app-light",
+      "component": "folder-components-light",
+      "components": "folder-components-light",
+      "widgets": "folder-components-light",
+      "ui": "folder-components-light",
+      "partials": "folder-components-light",
+      "组件": "folder-components-light",
+      "pages": "folder-pages-light",
+      "page": "folder-pages-light",
+      "views": "folder-pages-light",
+      "view": "folder-pages-light",
+      "screens": "folder-pages-light",
+      "screen": "folder-pages-light",
+      "frontend": "folder-pages-light",
+      "front-end": "folder-pages-light",
+      "client": "folder-pages-light",
+      "web": "folder-pages-light",
+      "页面": "folder-pages-light",
+      "视图": "folder-pages-light",
+      "layout": "folder-layout-light",
+      "layouts": "folder-layout-light",
+      "templates": "folder-layout-light",
+      "布局": "folder-layout-light",
+      "hooks": "folder-hooks-light",
+      "hook": "folder-hooks-light",
+      "composables": "folder-hooks-light",
+      "composable": "folder-hooks-light",
+      "store": "folder-state-light",
+      "stores": "folder-state-light",
+      "state": "folder-state-light",
+      "redux": "folder-state-light",
+      "pinia": "folder-state-light",
+      "zustand": "folder-state-light",
+      "vuex": "folder-state-light",
+      "状态管理": "folder-state-light",
+      "route": "folder-routes-light",
+      "routes": "folder-routes-light",
+      "router": "folder-routes-light",
+      "routers": "folder-routes-light",
+      "routing": "folder-routes-light",
+      "navigation": "folder-routes-light",
+      "路由": "folder-routes-light",
+      "api": "folder-api-light",
+      "apis": "folder-api-light",
+      "http": "folder-api-light",
+      "requests": "folder-api-light",
+      "clients": "folder-api-light",
+      "sdk": "folder-api-light",
+      "grpc": "folder-api-light",
+      "接口": "folder-api-light",
+      "service": "folder-service-light",
+      "services": "folder-service-light",
+      "服务": "folder-service-light",
+      "controller": "folder-controller-light",
+      "controllers": "folder-controller-light",
+      "handler": "folder-controller-light",
+      "handlers": "folder-controller-light",
+      "控制器": "folder-controller-light",
+      "module": "folder-module-light",
+      "modules": "folder-module-light",
+      "feature": "folder-module-light",
+      "features": "folder-module-light",
+      "模块": "folder-module-light",
+      "repositories": "folder-repository-light",
+      "repository": "folder-repository-light",
+      "repos": "folder-repository-light",
+      "repo": "folder-repository-light",
+      "dao": "folder-repository-light",
+      "db": "folder-repository-light",
+      "database": "folder-repository-light",
+      "databases": "folder-repository-light",
+      "prisma": "folder-repository-light",
+      "drizzle": "folder-repository-light",
+      "sql": "folder-repository-light",
+      "数据库": "folder-repository-light",
+      "types": "folder-types-light",
+      "typings": "folder-types-light",
+      "type": "folder-types-light",
+      "interfaces": "folder-types-light",
+      "interface": "folder-types-light",
+      "declarations": "folder-types-light",
+      "@types": "folder-types-light",
+      "protocols": "folder-types-light",
+      "类型": "folder-types-light",
+      "dto": "folder-dto-light",
+      "dtos": "folder-dto-light",
+      "schemas": "folder-dto-light",
+      "schema": "folder-dto-light",
+      "models": "folder-dto-light",
+      "model": "folder-dto-light",
+      "entities": "folder-dto-light",
+      "entity": "folder-dto-light",
+      "domain": "folder-dto-light",
+      "模型": "folder-dto-light",
+      "plugins": "folder-plugin-light",
+      "plugin": "folder-plugin-light",
+      "extensions": "folder-plugin-light",
+      "addons": "folder-plugin-light",
+      "middlewares": "folder-plugin-light",
+      "middleware": "folder-plugin-light",
+      "插件": "folder-plugin-light",
+      "中间件": "folder-plugin-light",
+      "auth": "folder-auth-light",
+      "authentication": "folder-auth-light",
+      "authorization": "folder-auth-light",
+      "guards": "folder-auth-light",
+      "guard": "folder-auth-light",
+      "security": "folder-auth-light",
+      "permissions": "folder-auth-light",
+      "权限": "folder-auth-light",
+      "认证": "folder-auth-light",
+      "config": "folder-config-light",
+      "configs": "folder-config-light",
+      "configuration": "folder-config-light",
+      "settings": "folder-config-light",
+      ".config": "folder-config-light",
+      "配置": "folder-config-light",
+      "utils": "folder-utils-light",
+      "util": "folder-utils-light",
+      "utilities": "folder-utils-light",
+      "helpers": "folder-utils-light",
+      "helper": "folder-utils-light",
+      "tools": "folder-utils-light",
+      "toolkits": "folder-utils-light",
+      "工具": "folder-utils-light",
+      "shared": "folder-shared-light",
+      "common": "folder-shared-light",
+      "commons": "folder-shared-light",
+      "core": "folder-shared-light",
+      "lib": "folder-shared-light",
+      "libs": "folder-shared-light",
+      "libraries": "folder-shared-light",
+      "公共": "folder-shared-light",
+      "通用": "folder-shared-light",
+      "asset": "folder-assets-light",
+      "assets": "folder-assets-light",
+      "images": "folder-assets-light",
+      "image": "folder-assets-light",
+      "img": "folder-assets-light",
+      "media": "folder-assets-light",
+      "pictures": "folder-assets-light",
+      "photos": "folder-assets-light",
+      "res": "folder-assets-light",
+      "resources": "folder-assets-light",
+      "资源": "folder-assets-light",
+      "图片": "folder-assets-light",
+      "styles": "folder-styles-light",
+      "style": "folder-styles-light",
+      "css": "folder-styles-light",
+      "scss": "folder-styles-light",
+      "sass": "folder-styles-light",
+      "less": "folder-styles-light",
+      "theme": "folder-styles-light",
+      "themes": "folder-styles-light",
+      "stylesheets": "folder-styles-light",
+      "tokens": "folder-styles-light",
+      "样式": "folder-styles-light",
+      "主题": "folder-styles-light",
+      "public": "folder-public-light",
+      "static": "folder-public-light",
+      "www": "folder-public-light",
+      "wwwroot": "folder-public-light",
+      "public_html": "folder-public-light",
+      "静态资源": "folder-public-light",
+      "icons": "folder-icons-light",
+      "icon": "folder-icons-light",
+      "svg": "folder-icons-light",
+      "symbols": "folder-icons-light",
+      "图标": "folder-icons-light",
+      "fonts": "folder-fonts-light",
+      "font": "folder-fonts-light",
+      "typography": "folder-fonts-light",
+      "字体": "folder-fonts-light",
+      "test": "folder-test-light",
+      "tests": "folder-test-light",
+      "testing": "folder-test-light",
+      "__tests__": "folder-test-light",
+      "__mocks__": "folder-test-light",
+      "mocks": "folder-test-light",
+      "mock": "folder-test-light",
+      "fixtures": "folder-test-light",
+      "specs": "folder-test-light",
+      "spec": "folder-test-light",
+      "e2e": "folder-test-light",
+      "cypress": "folder-test-light",
+      "playwright": "folder-test-light",
+      "测试": "folder-test-light",
+      "doc": "folder-docs-light",
+      "docs": "folder-docs-light",
+      "documentation": "folder-docs-light",
+      "wiki": "folder-docs-light",
+      "guides": "folder-docs-light",
+      "文档": "folder-docs-light",
+      "scripts": "folder-scripts-light",
+      "script": "folder-scripts-light",
+      "bin": "folder-scripts-light",
+      "cli": "folder-scripts-light",
+      "commands": "folder-scripts-light",
+      "脚本": "folder-scripts-light",
+      "packages": "folder-packages-light",
+      "package": "folder-packages-light",
+      "workspaces": "folder-packages-light",
+      "workspace": "folder-packages-light",
+      "包": "folder-packages-light",
+      "node_modules": "folder-node-light",
+      ".pnpm": "folder-node-light",
+      ".yarn": "folder-node-light",
+      "dist": "folder-build-light",
+      "build": "folder-build-light",
+      "out": "folder-build-light",
+      "output": "folder-build-light",
+      ".output": "folder-build-light",
+      ".next": "folder-build-light",
+      ".nuxt": "folder-build-light",
+      "target": "folder-build-light",
+      "构建": "folder-build-light",
+      ".git": "folder-git-light",
+      ".vscode": "folder-editor-light",
+      ".vscode-test": "folder-editor-light",
+      ".cursor": "folder-editor-light",
+      ".idea": "folder-editor-light",
+      ".zed": "folder-editor-light",
+      ".github": "folder-workflow-light",
+      "workflows": "folder-workflow-light",
+      ".gitlab": "folder-workflow-light",
+      ".circleci": "folder-workflow-light",
+      "ci": "folder-workflow-light",
+      "server": "folder-server-light",
+      "servers": "folder-server-light",
+      "backend": "folder-server-light",
+      "back-end": "folder-server-light",
+      "infrastructure": "folder-server-light",
+      "infra": "folder-server-light",
+      "后端": "folder-server-light",
+      "i18n": "folder-i18n-light",
+      "l10n": "folder-i18n-light",
+      "locales": "folder-i18n-light",
+      "locale": "folder-i18n-light",
+      "lang": "folder-i18n-light",
+      "langs": "folder-i18n-light",
+      "languages": "folder-i18n-light",
+      "translations": "folder-i18n-light",
+      "locales-zh": "folder-i18n-light",
+      "国际化": "folder-i18n-light",
+      "constants": "folder-constant-light",
+      "constant": "folder-constant-light",
+      "enums": "folder-constant-light",
+      "enum": "folder-constant-light",
+      "flags": "folder-constant-light",
+      "常量": "folder-constant-light",
+      "枚举": "folder-constant-light",
+      "migrations": "folder-migration-light",
+      "migration": "folder-migration-light",
+      "alembic": "folder-migration-light",
+      "迁移": "folder-migration-light",
+      ".cache": "folder-cache-light",
+      "cache": "folder-cache-light",
+      "__pycache__": "folder-cache-light",
+      ".pytest_cache": "folder-cache-light",
+      ".mypy_cache": "folder-cache-light",
+      ".ruff_cache": "folder-cache-light",
+      ".turbo": "folder-cache-light",
+      ".vite": "folder-cache-light",
+      "缓存": "folder-cache-light",
+      "venv": "folder-env-light",
+      ".venv": "folder-env-light",
+      "env": "folder-env-light",
+      ".env": "folder-env-light",
+      "envs": "folder-env-light",
+      "environments": "folder-env-light",
+      "environments.d": "folder-env-light",
+      ".conda": "folder-env-light",
+      "环境": "folder-env-light",
+      "logs": "folder-logs-light",
+      "log": "folder-logs-light",
+      "logging": "folder-logs-light",
+      "日志": "folder-logs-light",
+      "agents": "folder-agent-light",
+      "agent": "folder-agent-light",
+      ".agents": "folder-agent-light",
+      ".claude": "folder-agent-light",
+      ".skills": "folder-agent-light",
+      ".codex": "folder-agent-light",
+      ".ai": "folder-agent-light",
+      "ai": "folder-agent-light",
+      "skills": "folder-agent-light",
+      "prompts": "folder-agent-light",
+      "智能体": "folder-agent-light"
+    },
+    "folderNamesExpanded": {
+      "src": "folder-source-open-light",
+      "source": "folder-source-open-light",
+      "sources": "folder-source-open-light",
+      "源码": "folder-source-open-light",
+      "app": "folder-app-open-light",
+      "apps": "folder-app-open-light",
+      "application": "folder-app-open-light",
+      "applications": "folder-app-open-light",
+      "应用": "folder-app-open-light",
+      "component": "folder-components-open-light",
+      "components": "folder-components-open-light",
+      "widgets": "folder-components-open-light",
+      "ui": "folder-components-open-light",
+      "partials": "folder-components-open-light",
+      "组件": "folder-components-open-light",
+      "pages": "folder-pages-open-light",
+      "page": "folder-pages-open-light",
+      "views": "folder-pages-open-light",
+      "view": "folder-pages-open-light",
+      "screens": "folder-pages-open-light",
+      "screen": "folder-pages-open-light",
+      "frontend": "folder-pages-open-light",
+      "front-end": "folder-pages-open-light",
+      "client": "folder-pages-open-light",
+      "web": "folder-pages-open-light",
+      "页面": "folder-pages-open-light",
+      "视图": "folder-pages-open-light",
+      "layout": "folder-layout-open-light",
+      "layouts": "folder-layout-open-light",
+      "templates": "folder-layout-open-light",
+      "布局": "folder-layout-open-light",
+      "hooks": "folder-hooks-open-light",
+      "hook": "folder-hooks-open-light",
+      "composables": "folder-hooks-open-light",
+      "composable": "folder-hooks-open-light",
+      "store": "folder-state-open-light",
+      "stores": "folder-state-open-light",
+      "state": "folder-state-open-light",
+      "redux": "folder-state-open-light",
+      "pinia": "folder-state-open-light",
+      "zustand": "folder-state-open-light",
+      "vuex": "folder-state-open-light",
+      "状态管理": "folder-state-open-light",
+      "route": "folder-routes-open-light",
+      "routes": "folder-routes-open-light",
+      "router": "folder-routes-open-light",
+      "routers": "folder-routes-open-light",
+      "routing": "folder-routes-open-light",
+      "navigation": "folder-routes-open-light",
+      "路由": "folder-routes-open-light",
+      "api": "folder-api-open-light",
+      "apis": "folder-api-open-light",
+      "http": "folder-api-open-light",
+      "requests": "folder-api-open-light",
+      "clients": "folder-api-open-light",
+      "sdk": "folder-api-open-light",
+      "grpc": "folder-api-open-light",
+      "接口": "folder-api-open-light",
+      "service": "folder-service-open-light",
+      "services": "folder-service-open-light",
+      "服务": "folder-service-open-light",
+      "controller": "folder-controller-open-light",
+      "controllers": "folder-controller-open-light",
+      "handler": "folder-controller-open-light",
+      "handlers": "folder-controller-open-light",
+      "控制器": "folder-controller-open-light",
+      "module": "folder-module-open-light",
+      "modules": "folder-module-open-light",
+      "feature": "folder-module-open-light",
+      "features": "folder-module-open-light",
+      "模块": "folder-module-open-light",
+      "repositories": "folder-repository-open-light",
+      "repository": "folder-repository-open-light",
+      "repos": "folder-repository-open-light",
+      "repo": "folder-repository-open-light",
+      "dao": "folder-repository-open-light",
+      "db": "folder-repository-open-light",
+      "database": "folder-repository-open-light",
+      "databases": "folder-repository-open-light",
+      "prisma": "folder-repository-open-light",
+      "drizzle": "folder-repository-open-light",
+      "sql": "folder-repository-open-light",
+      "数据库": "folder-repository-open-light",
+      "types": "folder-types-open-light",
+      "typings": "folder-types-open-light",
+      "type": "folder-types-open-light",
+      "interfaces": "folder-types-open-light",
+      "interface": "folder-types-open-light",
+      "declarations": "folder-types-open-light",
+      "@types": "folder-types-open-light",
+      "protocols": "folder-types-open-light",
+      "类型": "folder-types-open-light",
+      "dto": "folder-dto-open-light",
+      "dtos": "folder-dto-open-light",
+      "schemas": "folder-dto-open-light",
+      "schema": "folder-dto-open-light",
+      "models": "folder-dto-open-light",
+      "model": "folder-dto-open-light",
+      "entities": "folder-dto-open-light",
+      "entity": "folder-dto-open-light",
+      "domain": "folder-dto-open-light",
+      "模型": "folder-dto-open-light",
+      "plugins": "folder-plugin-open-light",
+      "plugin": "folder-plugin-open-light",
+      "extensions": "folder-plugin-open-light",
+      "addons": "folder-plugin-open-light",
+      "middlewares": "folder-plugin-open-light",
+      "middleware": "folder-plugin-open-light",
+      "插件": "folder-plugin-open-light",
+      "中间件": "folder-plugin-open-light",
+      "auth": "folder-auth-open-light",
+      "authentication": "folder-auth-open-light",
+      "authorization": "folder-auth-open-light",
+      "guards": "folder-auth-open-light",
+      "guard": "folder-auth-open-light",
+      "security": "folder-auth-open-light",
+      "permissions": "folder-auth-open-light",
+      "权限": "folder-auth-open-light",
+      "认证": "folder-auth-open-light",
+      "config": "folder-config-open-light",
+      "configs": "folder-config-open-light",
+      "configuration": "folder-config-open-light",
+      "settings": "folder-config-open-light",
+      ".config": "folder-config-open-light",
+      "配置": "folder-config-open-light",
+      "utils": "folder-utils-open-light",
+      "util": "folder-utils-open-light",
+      "utilities": "folder-utils-open-light",
+      "helpers": "folder-utils-open-light",
+      "helper": "folder-utils-open-light",
+      "tools": "folder-utils-open-light",
+      "toolkits": "folder-utils-open-light",
+      "工具": "folder-utils-open-light",
+      "shared": "folder-shared-open-light",
+      "common": "folder-shared-open-light",
+      "commons": "folder-shared-open-light",
+      "core": "folder-shared-open-light",
+      "lib": "folder-shared-open-light",
+      "libs": "folder-shared-open-light",
+      "libraries": "folder-shared-open-light",
+      "公共": "folder-shared-open-light",
+      "通用": "folder-shared-open-light",
+      "asset": "folder-assets-open-light",
+      "assets": "folder-assets-open-light",
+      "images": "folder-assets-open-light",
+      "image": "folder-assets-open-light",
+      "img": "folder-assets-open-light",
+      "media": "folder-assets-open-light",
+      "pictures": "folder-assets-open-light",
+      "photos": "folder-assets-open-light",
+      "res": "folder-assets-open-light",
+      "resources": "folder-assets-open-light",
+      "资源": "folder-assets-open-light",
+      "图片": "folder-assets-open-light",
+      "styles": "folder-styles-open-light",
+      "style": "folder-styles-open-light",
+      "css": "folder-styles-open-light",
+      "scss": "folder-styles-open-light",
+      "sass": "folder-styles-open-light",
+      "less": "folder-styles-open-light",
+      "theme": "folder-styles-open-light",
+      "themes": "folder-styles-open-light",
+      "stylesheets": "folder-styles-open-light",
+      "tokens": "folder-styles-open-light",
+      "样式": "folder-styles-open-light",
+      "主题": "folder-styles-open-light",
+      "public": "folder-public-open-light",
+      "static": "folder-public-open-light",
+      "www": "folder-public-open-light",
+      "wwwroot": "folder-public-open-light",
+      "public_html": "folder-public-open-light",
+      "静态资源": "folder-public-open-light",
+      "icons": "folder-icons-open-light",
+      "icon": "folder-icons-open-light",
+      "svg": "folder-icons-open-light",
+      "symbols": "folder-icons-open-light",
+      "图标": "folder-icons-open-light",
+      "fonts": "folder-fonts-open-light",
+      "font": "folder-fonts-open-light",
+      "typography": "folder-fonts-open-light",
+      "字体": "folder-fonts-open-light",
+      "test": "folder-test-open-light",
+      "tests": "folder-test-open-light",
+      "testing": "folder-test-open-light",
+      "__tests__": "folder-test-open-light",
+      "__mocks__": "folder-test-open-light",
+      "mocks": "folder-test-open-light",
+      "mock": "folder-test-open-light",
+      "fixtures": "folder-test-open-light",
+      "specs": "folder-test-open-light",
+      "spec": "folder-test-open-light",
+      "e2e": "folder-test-open-light",
+      "cypress": "folder-test-open-light",
+      "playwright": "folder-test-open-light",
+      "测试": "folder-test-open-light",
+      "doc": "folder-docs-open-light",
+      "docs": "folder-docs-open-light",
+      "documentation": "folder-docs-open-light",
+      "wiki": "folder-docs-open-light",
+      "guides": "folder-docs-open-light",
+      "文档": "folder-docs-open-light",
+      "scripts": "folder-scripts-open-light",
+      "script": "folder-scripts-open-light",
+      "bin": "folder-scripts-open-light",
+      "cli": "folder-scripts-open-light",
+      "commands": "folder-scripts-open-light",
+      "脚本": "folder-scripts-open-light",
+      "packages": "folder-packages-open-light",
+      "package": "folder-packages-open-light",
+      "workspaces": "folder-packages-open-light",
+      "workspace": "folder-packages-open-light",
+      "包": "folder-packages-open-light",
+      "node_modules": "folder-node-open-light",
+      ".pnpm": "folder-node-open-light",
+      ".yarn": "folder-node-open-light",
+      "dist": "folder-build-open-light",
+      "build": "folder-build-open-light",
+      "out": "folder-build-open-light",
+      "output": "folder-build-open-light",
+      ".output": "folder-build-open-light",
+      ".next": "folder-build-open-light",
+      ".nuxt": "folder-build-open-light",
+      "target": "folder-build-open-light",
+      "构建": "folder-build-open-light",
+      ".git": "folder-git-open-light",
+      ".vscode": "folder-editor-open-light",
+      ".vscode-test": "folder-editor-open-light",
+      ".cursor": "folder-editor-open-light",
+      ".idea": "folder-editor-open-light",
+      ".zed": "folder-editor-open-light",
+      ".github": "folder-workflow-open-light",
+      "workflows": "folder-workflow-open-light",
+      ".gitlab": "folder-workflow-open-light",
+      ".circleci": "folder-workflow-open-light",
+      "ci": "folder-workflow-open-light",
+      "server": "folder-server-open-light",
+      "servers": "folder-server-open-light",
+      "backend": "folder-server-open-light",
+      "back-end": "folder-server-open-light",
+      "infrastructure": "folder-server-open-light",
+      "infra": "folder-server-open-light",
+      "后端": "folder-server-open-light",
+      "i18n": "folder-i18n-open-light",
+      "l10n": "folder-i18n-open-light",
+      "locales": "folder-i18n-open-light",
+      "locale": "folder-i18n-open-light",
+      "lang": "folder-i18n-open-light",
+      "langs": "folder-i18n-open-light",
+      "languages": "folder-i18n-open-light",
+      "translations": "folder-i18n-open-light",
+      "locales-zh": "folder-i18n-open-light",
+      "国际化": "folder-i18n-open-light",
+      "constants": "folder-constant-open-light",
+      "constant": "folder-constant-open-light",
+      "enums": "folder-constant-open-light",
+      "enum": "folder-constant-open-light",
+      "flags": "folder-constant-open-light",
+      "常量": "folder-constant-open-light",
+      "枚举": "folder-constant-open-light",
+      "migrations": "folder-migration-open-light",
+      "migration": "folder-migration-open-light",
+      "alembic": "folder-migration-open-light",
+      "迁移": "folder-migration-open-light",
+      ".cache": "folder-cache-open-light",
+      "cache": "folder-cache-open-light",
+      "__pycache__": "folder-cache-open-light",
+      ".pytest_cache": "folder-cache-open-light",
+      ".mypy_cache": "folder-cache-open-light",
+      ".ruff_cache": "folder-cache-open-light",
+      ".turbo": "folder-cache-open-light",
+      ".vite": "folder-cache-open-light",
+      "缓存": "folder-cache-open-light",
+      "venv": "folder-env-open-light",
+      ".venv": "folder-env-open-light",
+      "env": "folder-env-open-light",
+      ".env": "folder-env-open-light",
+      "envs": "folder-env-open-light",
+      "environments": "folder-env-open-light",
+      "environments.d": "folder-env-open-light",
+      ".conda": "folder-env-open-light",
+      "环境": "folder-env-open-light",
+      "logs": "folder-logs-open-light",
+      "log": "folder-logs-open-light",
+      "logging": "folder-logs-open-light",
+      "日志": "folder-logs-open-light",
+      "agents": "folder-agent-open-light",
+      "agent": "folder-agent-open-light",
+      ".agents": "folder-agent-open-light",
+      ".claude": "folder-agent-open-light",
+      ".skills": "folder-agent-open-light",
+      ".codex": "folder-agent-open-light",
+      ".ai": "folder-agent-open-light",
+      "ai": "folder-agent-open-light",
+      "skills": "folder-agent-open-light",
+      "prompts": "folder-agent-open-light",
+      "智能体": "folder-agent-open-light"
+    }
   },
   "highContrast": {
     "fileExtensions": {},
@@ -7041,5 +8250,601 @@
   "folder": "folder-blue",
   "rootFolder": "folder-blue",
   "folderExpanded": "folder-blue-open",
-  "rootFolderExpanded": "folder-blue-open"
+  "rootFolderExpanded": "folder-blue-open",
+  "folderNames": {
+    "src": "folder-source",
+    "source": "folder-source",
+    "sources": "folder-source",
+    "源码": "folder-source",
+    "app": "folder-app",
+    "apps": "folder-app",
+    "application": "folder-app",
+    "applications": "folder-app",
+    "应用": "folder-app",
+    "component": "folder-components",
+    "components": "folder-components",
+    "widgets": "folder-components",
+    "ui": "folder-components",
+    "partials": "folder-components",
+    "组件": "folder-components",
+    "pages": "folder-pages",
+    "page": "folder-pages",
+    "views": "folder-pages",
+    "view": "folder-pages",
+    "screens": "folder-pages",
+    "screen": "folder-pages",
+    "frontend": "folder-pages",
+    "front-end": "folder-pages",
+    "client": "folder-pages",
+    "web": "folder-pages",
+    "页面": "folder-pages",
+    "视图": "folder-pages",
+    "layout": "folder-layout",
+    "layouts": "folder-layout",
+    "templates": "folder-layout",
+    "布局": "folder-layout",
+    "hooks": "folder-hooks",
+    "hook": "folder-hooks",
+    "composables": "folder-hooks",
+    "composable": "folder-hooks",
+    "store": "folder-state",
+    "stores": "folder-state",
+    "state": "folder-state",
+    "redux": "folder-state",
+    "pinia": "folder-state",
+    "zustand": "folder-state",
+    "vuex": "folder-state",
+    "状态管理": "folder-state",
+    "route": "folder-routes",
+    "routes": "folder-routes",
+    "router": "folder-routes",
+    "routers": "folder-routes",
+    "routing": "folder-routes",
+    "navigation": "folder-routes",
+    "路由": "folder-routes",
+    "api": "folder-api",
+    "apis": "folder-api",
+    "http": "folder-api",
+    "requests": "folder-api",
+    "clients": "folder-api",
+    "sdk": "folder-api",
+    "grpc": "folder-api",
+    "接口": "folder-api",
+    "service": "folder-service",
+    "services": "folder-service",
+    "服务": "folder-service",
+    "controller": "folder-controller",
+    "controllers": "folder-controller",
+    "handler": "folder-controller",
+    "handlers": "folder-controller",
+    "控制器": "folder-controller",
+    "module": "folder-module",
+    "modules": "folder-module",
+    "feature": "folder-module",
+    "features": "folder-module",
+    "模块": "folder-module",
+    "repositories": "folder-repository",
+    "repository": "folder-repository",
+    "repos": "folder-repository",
+    "repo": "folder-repository",
+    "dao": "folder-repository",
+    "db": "folder-repository",
+    "database": "folder-repository",
+    "databases": "folder-repository",
+    "prisma": "folder-repository",
+    "drizzle": "folder-repository",
+    "sql": "folder-repository",
+    "数据库": "folder-repository",
+    "types": "folder-types",
+    "typings": "folder-types",
+    "type": "folder-types",
+    "interfaces": "folder-types",
+    "interface": "folder-types",
+    "declarations": "folder-types",
+    "@types": "folder-types",
+    "protocols": "folder-types",
+    "类型": "folder-types",
+    "dto": "folder-dto",
+    "dtos": "folder-dto",
+    "schemas": "folder-dto",
+    "schema": "folder-dto",
+    "models": "folder-dto",
+    "model": "folder-dto",
+    "entities": "folder-dto",
+    "entity": "folder-dto",
+    "domain": "folder-dto",
+    "模型": "folder-dto",
+    "plugins": "folder-plugin",
+    "plugin": "folder-plugin",
+    "extensions": "folder-plugin",
+    "addons": "folder-plugin",
+    "middlewares": "folder-plugin",
+    "middleware": "folder-plugin",
+    "插件": "folder-plugin",
+    "中间件": "folder-plugin",
+    "auth": "folder-auth",
+    "authentication": "folder-auth",
+    "authorization": "folder-auth",
+    "guards": "folder-auth",
+    "guard": "folder-auth",
+    "security": "folder-auth",
+    "permissions": "folder-auth",
+    "权限": "folder-auth",
+    "认证": "folder-auth",
+    "config": "folder-config",
+    "configs": "folder-config",
+    "configuration": "folder-config",
+    "settings": "folder-config",
+    ".config": "folder-config",
+    "配置": "folder-config",
+    "utils": "folder-utils",
+    "util": "folder-utils",
+    "utilities": "folder-utils",
+    "helpers": "folder-utils",
+    "helper": "folder-utils",
+    "tools": "folder-utils",
+    "toolkits": "folder-utils",
+    "工具": "folder-utils",
+    "shared": "folder-shared",
+    "common": "folder-shared",
+    "commons": "folder-shared",
+    "core": "folder-shared",
+    "lib": "folder-shared",
+    "libs": "folder-shared",
+    "libraries": "folder-shared",
+    "公共": "folder-shared",
+    "通用": "folder-shared",
+    "asset": "folder-assets",
+    "assets": "folder-assets",
+    "images": "folder-assets",
+    "image": "folder-assets",
+    "img": "folder-assets",
+    "media": "folder-assets",
+    "pictures": "folder-assets",
+    "photos": "folder-assets",
+    "res": "folder-assets",
+    "resources": "folder-assets",
+    "资源": "folder-assets",
+    "图片": "folder-assets",
+    "styles": "folder-styles",
+    "style": "folder-styles",
+    "css": "folder-styles",
+    "scss": "folder-styles",
+    "sass": "folder-styles",
+    "less": "folder-styles",
+    "theme": "folder-styles",
+    "themes": "folder-styles",
+    "stylesheets": "folder-styles",
+    "tokens": "folder-styles",
+    "样式": "folder-styles",
+    "主题": "folder-styles",
+    "public": "folder-public",
+    "static": "folder-public",
+    "www": "folder-public",
+    "wwwroot": "folder-public",
+    "public_html": "folder-public",
+    "静态资源": "folder-public",
+    "icons": "folder-icons",
+    "icon": "folder-icons",
+    "svg": "folder-icons",
+    "symbols": "folder-icons",
+    "图标": "folder-icons",
+    "fonts": "folder-fonts",
+    "font": "folder-fonts",
+    "typography": "folder-fonts",
+    "字体": "folder-fonts",
+    "test": "folder-test",
+    "tests": "folder-test",
+    "testing": "folder-test",
+    "__tests__": "folder-test",
+    "__mocks__": "folder-test",
+    "mocks": "folder-test",
+    "mock": "folder-test",
+    "fixtures": "folder-test",
+    "specs": "folder-test",
+    "spec": "folder-test",
+    "e2e": "folder-test",
+    "cypress": "folder-test",
+    "playwright": "folder-test",
+    "测试": "folder-test",
+    "doc": "folder-docs",
+    "docs": "folder-docs",
+    "documentation": "folder-docs",
+    "wiki": "folder-docs",
+    "guides": "folder-docs",
+    "文档": "folder-docs",
+    "scripts": "folder-scripts",
+    "script": "folder-scripts",
+    "bin": "folder-scripts",
+    "cli": "folder-scripts",
+    "commands": "folder-scripts",
+    "脚本": "folder-scripts",
+    "packages": "folder-packages",
+    "package": "folder-packages",
+    "workspaces": "folder-packages",
+    "workspace": "folder-packages",
+    "包": "folder-packages",
+    "node_modules": "folder-node",
+    ".pnpm": "folder-node",
+    ".yarn": "folder-node",
+    "dist": "folder-build",
+    "build": "folder-build",
+    "out": "folder-build",
+    "output": "folder-build",
+    ".output": "folder-build",
+    ".next": "folder-build",
+    ".nuxt": "folder-build",
+    "target": "folder-build",
+    "构建": "folder-build",
+    ".git": "folder-git",
+    ".vscode": "folder-editor",
+    ".vscode-test": "folder-editor",
+    ".cursor": "folder-editor",
+    ".idea": "folder-editor",
+    ".zed": "folder-editor",
+    ".github": "folder-workflow",
+    "workflows": "folder-workflow",
+    ".gitlab": "folder-workflow",
+    ".circleci": "folder-workflow",
+    "ci": "folder-workflow",
+    "server": "folder-server",
+    "servers": "folder-server",
+    "backend": "folder-server",
+    "back-end": "folder-server",
+    "infrastructure": "folder-server",
+    "infra": "folder-server",
+    "后端": "folder-server",
+    "i18n": "folder-i18n",
+    "l10n": "folder-i18n",
+    "locales": "folder-i18n",
+    "locale": "folder-i18n",
+    "lang": "folder-i18n",
+    "langs": "folder-i18n",
+    "languages": "folder-i18n",
+    "translations": "folder-i18n",
+    "locales-zh": "folder-i18n",
+    "国际化": "folder-i18n",
+    "constants": "folder-constant",
+    "constant": "folder-constant",
+    "enums": "folder-constant",
+    "enum": "folder-constant",
+    "flags": "folder-constant",
+    "常量": "folder-constant",
+    "枚举": "folder-constant",
+    "migrations": "folder-migration",
+    "migration": "folder-migration",
+    "alembic": "folder-migration",
+    "迁移": "folder-migration",
+    ".cache": "folder-cache",
+    "cache": "folder-cache",
+    "__pycache__": "folder-cache",
+    ".pytest_cache": "folder-cache",
+    ".mypy_cache": "folder-cache",
+    ".ruff_cache": "folder-cache",
+    ".turbo": "folder-cache",
+    ".vite": "folder-cache",
+    "缓存": "folder-cache",
+    "venv": "folder-env",
+    ".venv": "folder-env",
+    "env": "folder-env",
+    ".env": "folder-env",
+    "envs": "folder-env",
+    "environments": "folder-env",
+    "environments.d": "folder-env",
+    ".conda": "folder-env",
+    "环境": "folder-env",
+    "logs": "folder-logs",
+    "log": "folder-logs",
+    "logging": "folder-logs",
+    "日志": "folder-logs",
+    "agents": "folder-agent",
+    "agent": "folder-agent",
+    ".agents": "folder-agent",
+    ".claude": "folder-agent",
+    ".skills": "folder-agent",
+    ".codex": "folder-agent",
+    ".ai": "folder-agent",
+    "ai": "folder-agent",
+    "skills": "folder-agent",
+    "prompts": "folder-agent",
+    "智能体": "folder-agent"
+  },
+  "folderNamesExpanded": {
+    "src": "folder-source-open",
+    "source": "folder-source-open",
+    "sources": "folder-source-open",
+    "源码": "folder-source-open",
+    "app": "folder-app-open",
+    "apps": "folder-app-open",
+    "application": "folder-app-open",
+    "applications": "folder-app-open",
+    "应用": "folder-app-open",
+    "component": "folder-components-open",
+    "components": "folder-components-open",
+    "widgets": "folder-components-open",
+    "ui": "folder-components-open",
+    "partials": "folder-components-open",
+    "组件": "folder-components-open",
+    "pages": "folder-pages-open",
+    "page": "folder-pages-open",
+    "views": "folder-pages-open",
+    "view": "folder-pages-open",
+    "screens": "folder-pages-open",
+    "screen": "folder-pages-open",
+    "frontend": "folder-pages-open",
+    "front-end": "folder-pages-open",
+    "client": "folder-pages-open",
+    "web": "folder-pages-open",
+    "页面": "folder-pages-open",
+    "视图": "folder-pages-open",
+    "layout": "folder-layout-open",
+    "layouts": "folder-layout-open",
+    "templates": "folder-layout-open",
+    "布局": "folder-layout-open",
+    "hooks": "folder-hooks-open",
+    "hook": "folder-hooks-open",
+    "composables": "folder-hooks-open",
+    "composable": "folder-hooks-open",
+    "store": "folder-state-open",
+    "stores": "folder-state-open",
+    "state": "folder-state-open",
+    "redux": "folder-state-open",
+    "pinia": "folder-state-open",
+    "zustand": "folder-state-open",
+    "vuex": "folder-state-open",
+    "状态管理": "folder-state-open",
+    "route": "folder-routes-open",
+    "routes": "folder-routes-open",
+    "router": "folder-routes-open",
+    "routers": "folder-routes-open",
+    "routing": "folder-routes-open",
+    "navigation": "folder-routes-open",
+    "路由": "folder-routes-open",
+    "api": "folder-api-open",
+    "apis": "folder-api-open",
+    "http": "folder-api-open",
+    "requests": "folder-api-open",
+    "clients": "folder-api-open",
+    "sdk": "folder-api-open",
+    "grpc": "folder-api-open",
+    "接口": "folder-api-open",
+    "service": "folder-service-open",
+    "services": "folder-service-open",
+    "服务": "folder-service-open",
+    "controller": "folder-controller-open",
+    "controllers": "folder-controller-open",
+    "handler": "folder-controller-open",
+    "handlers": "folder-controller-open",
+    "控制器": "folder-controller-open",
+    "module": "folder-module-open",
+    "modules": "folder-module-open",
+    "feature": "folder-module-open",
+    "features": "folder-module-open",
+    "模块": "folder-module-open",
+    "repositories": "folder-repository-open",
+    "repository": "folder-repository-open",
+    "repos": "folder-repository-open",
+    "repo": "folder-repository-open",
+    "dao": "folder-repository-open",
+    "db": "folder-repository-open",
+    "database": "folder-repository-open",
+    "databases": "folder-repository-open",
+    "prisma": "folder-repository-open",
+    "drizzle": "folder-repository-open",
+    "sql": "folder-repository-open",
+    "数据库": "folder-repository-open",
+    "types": "folder-types-open",
+    "typings": "folder-types-open",
+    "type": "folder-types-open",
+    "interfaces": "folder-types-open",
+    "interface": "folder-types-open",
+    "declarations": "folder-types-open",
+    "@types": "folder-types-open",
+    "protocols": "folder-types-open",
+    "类型": "folder-types-open",
+    "dto": "folder-dto-open",
+    "dtos": "folder-dto-open",
+    "schemas": "folder-dto-open",
+    "schema": "folder-dto-open",
+    "models": "folder-dto-open",
+    "model": "folder-dto-open",
+    "entities": "folder-dto-open",
+    "entity": "folder-dto-open",
+    "domain": "folder-dto-open",
+    "模型": "folder-dto-open",
+    "plugins": "folder-plugin-open",
+    "plugin": "folder-plugin-open",
+    "extensions": "folder-plugin-open",
+    "addons": "folder-plugin-open",
+    "middlewares": "folder-plugin-open",
+    "middleware": "folder-plugin-open",
+    "插件": "folder-plugin-open",
+    "中间件": "folder-plugin-open",
+    "auth": "folder-auth-open",
+    "authentication": "folder-auth-open",
+    "authorization": "folder-auth-open",
+    "guards": "folder-auth-open",
+    "guard": "folder-auth-open",
+    "security": "folder-auth-open",
+    "permissions": "folder-auth-open",
+    "权限": "folder-auth-open",
+    "认证": "folder-auth-open",
+    "config": "folder-config-open",
+    "configs": "folder-config-open",
+    "configuration": "folder-config-open",
+    "settings": "folder-config-open",
+    ".config": "folder-config-open",
+    "配置": "folder-config-open",
+    "utils": "folder-utils-open",
+    "util": "folder-utils-open",
+    "utilities": "folder-utils-open",
+    "helpers": "folder-utils-open",
+    "helper": "folder-utils-open",
+    "tools": "folder-utils-open",
+    "toolkits": "folder-utils-open",
+    "工具": "folder-utils-open",
+    "shared": "folder-shared-open",
+    "common": "folder-shared-open",
+    "commons": "folder-shared-open",
+    "core": "folder-shared-open",
+    "lib": "folder-shared-open",
+    "libs": "folder-shared-open",
+    "libraries": "folder-shared-open",
+    "公共": "folder-shared-open",
+    "通用": "folder-shared-open",
+    "asset": "folder-assets-open",
+    "assets": "folder-assets-open",
+    "images": "folder-assets-open",
+    "image": "folder-assets-open",
+    "img": "folder-assets-open",
+    "media": "folder-assets-open",
+    "pictures": "folder-assets-open",
+    "photos": "folder-assets-open",
+    "res": "folder-assets-open",
+    "resources": "folder-assets-open",
+    "资源": "folder-assets-open",
+    "图片": "folder-assets-open",
+    "styles": "folder-styles-open",
+    "style": "folder-styles-open",
+    "css": "folder-styles-open",
+    "scss": "folder-styles-open",
+    "sass": "folder-styles-open",
+    "less": "folder-styles-open",
+    "theme": "folder-styles-open",
+    "themes": "folder-styles-open",
+    "stylesheets": "folder-styles-open",
+    "tokens": "folder-styles-open",
+    "样式": "folder-styles-open",
+    "主题": "folder-styles-open",
+    "public": "folder-public-open",
+    "static": "folder-public-open",
+    "www": "folder-public-open",
+    "wwwroot": "folder-public-open",
+    "public_html": "folder-public-open",
+    "静态资源": "folder-public-open",
+    "icons": "folder-icons-open",
+    "icon": "folder-icons-open",
+    "svg": "folder-icons-open",
+    "symbols": "folder-icons-open",
+    "图标": "folder-icons-open",
+    "fonts": "folder-fonts-open",
+    "font": "folder-fonts-open",
+    "typography": "folder-fonts-open",
+    "字体": "folder-fonts-open",
+    "test": "folder-test-open",
+    "tests": "folder-test-open",
+    "testing": "folder-test-open",
+    "__tests__": "folder-test-open",
+    "__mocks__": "folder-test-open",
+    "mocks": "folder-test-open",
+    "mock": "folder-test-open",
+    "fixtures": "folder-test-open",
+    "specs": "folder-test-open",
+    "spec": "folder-test-open",
+    "e2e": "folder-test-open",
+    "cypress": "folder-test-open",
+    "playwright": "folder-test-open",
+    "测试": "folder-test-open",
+    "doc": "folder-docs-open",
+    "docs": "folder-docs-open",
+    "documentation": "folder-docs-open",
+    "wiki": "folder-docs-open",
+    "guides": "folder-docs-open",
+    "文档": "folder-docs-open",
+    "scripts": "folder-scripts-open",
+    "script": "folder-scripts-open",
+    "bin": "folder-scripts-open",
+    "cli": "folder-scripts-open",
+    "commands": "folder-scripts-open",
+    "脚本": "folder-scripts-open",
+    "packages": "folder-packages-open",
+    "package": "folder-packages-open",
+    "workspaces": "folder-packages-open",
+    "workspace": "folder-packages-open",
+    "包": "folder-packages-open",
+    "node_modules": "folder-node-open",
+    ".pnpm": "folder-node-open",
+    ".yarn": "folder-node-open",
+    "dist": "folder-build-open",
+    "build": "folder-build-open",
+    "out": "folder-build-open",
+    "output": "folder-build-open",
+    ".output": "folder-build-open",
+    ".next": "folder-build-open",
+    ".nuxt": "folder-build-open",
+    "target": "folder-build-open",
+    "构建": "folder-build-open",
+    ".git": "folder-git-open",
+    ".vscode": "folder-editor-open",
+    ".vscode-test": "folder-editor-open",
+    ".cursor": "folder-editor-open",
+    ".idea": "folder-editor-open",
+    ".zed": "folder-editor-open",
+    ".github": "folder-workflow-open",
+    "workflows": "folder-workflow-open",
+    ".gitlab": "folder-workflow-open",
+    ".circleci": "folder-workflow-open",
+    "ci": "folder-workflow-open",
+    "server": "folder-server-open",
+    "servers": "folder-server-open",
+    "backend": "folder-server-open",
+    "back-end": "folder-server-open",
+    "infrastructure": "folder-server-open",
+    "infra": "folder-server-open",
+    "后端": "folder-server-open",
+    "i18n": "folder-i18n-open",
+    "l10n": "folder-i18n-open",
+    "locales": "folder-i18n-open",
+    "locale": "folder-i18n-open",
+    "lang": "folder-i18n-open",
+    "langs": "folder-i18n-open",
+    "languages": "folder-i18n-open",
+    "translations": "folder-i18n-open",
+    "locales-zh": "folder-i18n-open",
+    "国际化": "folder-i18n-open",
+    "constants": "folder-constant-open",
+    "constant": "folder-constant-open",
+    "enums": "folder-constant-open",
+    "enum": "folder-constant-open",
+    "flags": "folder-constant-open",
+    "常量": "folder-constant-open",
+    "枚举": "folder-constant-open",
+    "migrations": "folder-migration-open",
+    "migration": "folder-migration-open",
+    "alembic": "folder-migration-open",
+    "迁移": "folder-migration-open",
+    ".cache": "folder-cache-open",
+    "cache": "folder-cache-open",
+    "__pycache__": "folder-cache-open",
+    ".pytest_cache": "folder-cache-open",
+    ".mypy_cache": "folder-cache-open",
+    ".ruff_cache": "folder-cache-open",
+    ".turbo": "folder-cache-open",
+    ".vite": "folder-cache-open",
+    "缓存": "folder-cache-open",
+    "venv": "folder-env-open",
+    ".venv": "folder-env-open",
+    "env": "folder-env-open",
+    ".env": "folder-env-open",
+    "envs": "folder-env-open",
+    "environments": "folder-env-open",
+    "environments.d": "folder-env-open",
+    ".conda": "folder-env-open",
+    "环境": "folder-env-open",
+    "logs": "folder-logs-open",
+    "log": "folder-logs-open",
+    "logging": "folder-logs-open",
+    "日志": "folder-logs-open",
+    "agents": "folder-agent-open",
+    "agent": "folder-agent-open",
+    ".agents": "folder-agent-open",
+    ".claude": "folder-agent-open",
+    ".skills": "folder-agent-open",
+    ".codex": "folder-agent-open",
+    ".ai": "folder-agent-open",
+    "ai": "folder-agent-open",
+    "skills": "folder-agent-open",
+    "prompts": "folder-agent-open",
+    "智能体": "folder-agent-open"
+  }
 }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path data-role="folder-shell" fill="#4B419D" d="M1.5 5A2 2 0 0 1 3.5 3H8Q9 3 9.7 3.7L11.5 5.5H18.5Q20.5 5.5 20.5 7.5V18Q20.5 20 18.5 20H3.5Q1.5 20 1.5 18Z"/>
+  <g opacity=".52"><rect x="3.5" y="7.5" width="14" height="5" rx="1" fill="#F1E4FF"/></g><path data-role="folder-front" fill="#6859CE" d="M1.5 18 3.8 11.3Q4.2 10 5.7 10H20.3Q22.3 10 21.8 11.8L19.5 20H3.5Q1.5 20 1.5 18Z"/>
+  <g data-role="business-motif" transform="translate(8.5 8)"><path fill="#D4B4FF" fill-rule="evenodd" d="M1 0H9L13 4V14H1Z"/><path fill="#F1E4FF" fill-rule="evenodd" d="M9 0V4H13Z"/><path fill="#6859CE" fill-rule="evenodd" d="M3 6H5V8H3ZM6.5 6H11V8H6.5ZM3 9.5H5V11.5H3ZM6.5 9.5H10V11.5H6.5Z"/></g>
+</svg>
